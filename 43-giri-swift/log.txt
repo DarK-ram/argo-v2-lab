@@ -84,3 +84,8 @@ total 17724788
    7 swift    giri/09                                      seme 813   pensa stop     1223 token    2.7/s -         LOOP thinking_consecutive,thinking_circling
    8 swift    giri/00                                      seme 813   pensa stop     3308 token    2.6/s -         LOOP thinking_circling
    9 swift    giri/08                                      seme 813   pensa stop     2449 token    2.7/s -         
+  10 swift    giri/10                                      seme 813   pensa stop     2632 token    2.6/s -         
+  11 swift    giri/13                                      seme 813   pensa stop     2453 token    2.6/s -         
+  12 swift    giri/16                                      seme 813   pensa stop     1126 token    2.5/s -         
+  13 swift    giri/17                                      seme 813   pensa stop     1087 token    2.4/s -         
+  14 swift    giri/14                                      seme 813   pensa stop     2912 token    2.6/s -         
