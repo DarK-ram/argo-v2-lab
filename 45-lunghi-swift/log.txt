@@ -35,3 +35,6 @@ presi i risultati di 43-giri-argo1: 8 file
   80/170 swift      1650 s
   88/170 swift      1867 s
   96/170 swift      2150 s
+ 104/170 swift      2440 s
+ 112/170 swift      2692 s
+ 120/170 swift      3028 s
