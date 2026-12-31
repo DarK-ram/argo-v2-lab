@@ -182,6 +182,93 @@ def replay(a):
     print(counts)
 
 
+# ---------------------------------------------------------------------------------------------------- replay2
+KINDS2 = dict(g=('gn', 'gx', 'gxx'), p=('pn', 'px', 'pxx'), q=('qn', 'qx', 'qxx'))
+MEANS2 = ('to', 'po', 'qo', 'ko', 'kx')  # somme di vettori; i conteggi sono tn, pn, qn, kn
+
+
+def repeats(ids, lo, hi, n=16):
+    """rep[p]: quante volte la sequenza degli n token che finisce in p era gia' comparsa, guardando solo dentro [lo, hi)."""
+    rep, seen = np.zeros(len(ids), 'i4'), {}
+    ids = np.asarray(ids, 'i8')
+    for p in range(lo + n - 1, hi):
+        key = ids[p - n + 1:p + 1].tobytes()
+        rep[p] = seen.get(key, 0)
+        seen[key] = rep[p] + 1
+    return rep
+
+
+def roles(m, ids, decode):
+    """A che cosa serve ogni posizione di una sorgente. Nei pensieri con un giro vero (un blocco di righe tornato almeno tre volte):
+    q = dentro il giro, cioe' gli ultimi 16 token erano gia' comparsi almeno due volte; p = prima. Nelle sorgenti pulite: g = ogni
+    posizione, t = solo i pensieri. k = l'ultimo token prima della chiusura dei pensieri. Restituisce un dizionario di maschere."""
+    import loops
+    n0, close = m['n_prompt'], m.get('close')
+    end = len(ids) if close is None else close
+    text = decode([int(t) for t in ids[n0:end]])
+    thought = np.zeros(len(ids), bool)
+    thought[n0 + 8:end] = True
+    out = dict(q=np.zeros(len(ids), bool), p=np.zeros(len(ids), bool), g=np.zeros(len(ids), bool), t=np.zeros(len(ids), bool), k=np.zeros(len(ids), bool))
+    if loops.blocks(text)['found']:
+        rep = repeats(ids, n0, end)
+        out['q'], out['p'] = thought & (rep >= 2), thought & (rep < 2)
+    elif not loops.blocks(text)['covered'] and calibrate.looping(ids).mean() < .02:
+        out['g'][n0 + 8:] = True
+        out['t'] = thought.copy()
+        if close is not None and close - 1 > n0 + 8:
+            out['k'][close - 1] = True
+    return out
+
+
+def replay2(a):
+    """I giri veri e le chiusure: per ogni strato, ingressi della matrice 4 dentro i giri (q), prima dei giri (p) e nel testo pulito
+    (g), con i secondi momenti; e i risultati medi nei pensieri puliti (t), nei giri (q) e nell'ultimo token prima di chiudere (k)."""
+    layers = [int(l) for l in a.layers.split(',')]
+    reader = calibrate.Reader(a.model, layers, memory=a.memory)
+    acc = {l: {k: 0. for names in KINDS2.values() for k in names} | {k: 0. for k in MEANS2} | dict(tn=0., kn=0.) for l in layers}
+    counts, begun = dict(sources=0, natural=0, clean=0, closed=0, q=0, p=0, g=0, t=0, k=0), time.monotonic()
+    for m, ids in shard(list(sources(a.data, 'fit')), a.shard)[:a.most or None]:
+        if a.budget_s and time.monotonic() - begun > a.budget_s:
+            print('tempo finito', flush=True)
+            break
+        role = roles(m, ids, reader.m.decode)
+        if not any(v.any() for v in role.values()):
+            continue
+        last = max(int(np.flatnonzero(v).max()) for v in role.values() if v.any()) + 1  # oltre l'ultima riga utile non si legge
+        with reader.m.session(len(ids) + 64) as s:
+            for i in range(0, last, 256):
+                _, got = reader.read(s, ids[i:min(i + 256, last)])
+                n = len(got[layers[0]][0])
+                cut = {k: v[i:i + n] for k, v in role.items()}
+                for l in layers:
+                    x, o = got[l]
+                    A = acc[l]
+                    for kind, (kn, kx, kxx) in KINDS2.items():
+                        if cut[kind].any():
+                            X = x[cut[kind]].astype('d')
+                            A[kn], A[kx], A[kxx] = A[kn] + len(X), A[kx] + X.sum(0), A[kxx] + X.T @ X
+                    for kind in 'tpqk':
+                        if cut[kind].any():
+                            A[kind + 'o'] = A[kind + 'o'] + o[cut[kind]].astype('d').sum(0)
+                    if cut['k'].any():
+                        A['kx'], A['kn'] = A['kx'] + x[cut['k']].astype('d').sum(0), A['kn'] + int(cut['k'].sum())
+                    A['tn'] += int(cut['t'].sum())
+        for k in 'qpgtk':
+            counts[k] += int(role[k].sum())
+        counts['sources'] += 1
+        counts['natural'] += bool(role['q'].any() or role['p'].any())
+        counts['clean'] += bool(role['g'].any())
+        counts['closed'] += bool(role['k'].any())
+        print(f'{counts["sources"]:3d} {m["id"]:26s} letti {last:5d} token: q {int(role["q"].sum()):5d} p {int(role["p"].sum()):5d} g {int(role["g"].sum()):5d} k {int(role["k"].sum())}, '
+              f'{time.monotonic() - begun:6.0f} s', flush=True)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for l, A in acc.items():
+        np.savez(out / f'stats2-{l}.npz', **{k: np.asarray(v, 'f8' if np.ndim(v) < 2 else 'f4') for k, v in A.items()})
+    (out / 'replay2.json').write_text(json.dumps(dict(counts, layers=layers, shard=a.shard), indent=1))
+    print(counts)
+
+
 # ---------------------------------------------------------------------------------------------------- fit
 def fit_all(a):
     """Somma i pezzi; per ogni strato stima le parti con tre pesi: d (solo punti di decisione), m (meta' e meta'), c (solo copie)."""
@@ -213,6 +300,64 @@ def fit_all(a):
         np.savez_compressed(out / f'parts-{l}.npz', **{f'{n}/{k}': v for n, p in parts.items() for k, v in (('D', p.D16), ('U', p.U16), ('unit', p.unit), ('base', p.base))})
         print(l, report[l]['rows'], json.dumps({k: (round(v['removed'], 3), round(v['normal_share'], 5)) for k, v in report[l]['fits'].items()}), flush=True)
     (out / 'fit.json').write_text(json.dumps(report, indent=1))
+
+
+# ---------------------------------------------------------------------------------------------------- fit2
+def fit2(a):
+    """Rivelatore dei giri veri e spinta verso la chiusura dei pensieri: per ogni strato una direzione sola.
+
+    Il rivelatore e' il discriminante lineare tra "dentro un giro" (q) e il resto (testo pulito g, piu' i pensieri dei giri
+    prima che il giro cominci, p, con peso `before`): vale in media 0 sul resto e 1 dentro i giri. La spinta e' un vettore dei
+    risultati: k = dove sta in media l'ultimo token prima della chiusura dei pensieri, meno la media dei pensieri puliti;
+    r = lo stesso, meno la media dentro i giri. La parte aggiunge rivelatore(x) * forza * vettore."""
+    import fit
+    out, report = Path(a.out), {}
+    out.mkdir(parents=True, exist_ok=True)
+    folders = [Path(f) for f in a.stats.split(',')]
+    layers = sorted(int(f.stem.split('-')[1]) for f in folders[0].glob('stats2-*.npz'))
+    for l in layers:
+        A = {}
+        for f in folders:
+            for k, v in np.load(f / f'stats2-{l}.npz').items():
+                A[k] = A.get(k, 0.) + v.astype('d')
+        w, parts = a.before, {}
+        N = float(A['gn'] + w * A['pn'])
+        mu_n = (A['gx'] + w * A['px']) / N
+        S_n = (A['gxx'] + w * A['pxx']) / N - np.outer(mu_n, mu_n)
+        mu_q = A['qx'] / A['qn']
+        S_q = A['qxx'] / A['qn'] - np.outer(mu_q, mu_q)
+        diff = mu_q - mu_n
+        d = np.linalg.solve(fit.shrunk((S_n + S_q) / 2, a.shrink), diff)
+        d /= diff @ d
+        sd = lambda S: float(np.sqrt(max(0., d @ S @ d)))
+        mu_p = A['px'] / max(1., float(A['pn']))
+        S_p = A['pxx'] / max(1., float(A['pn'])) - np.outer(mu_p, mu_p)
+        mu_g = A['gx'] / A['gn']
+        S_g = A['gxx'] / A['gn'] - np.outer(mu_g, mu_g)
+        close, think, loop = A['ko'] / A['kn'], A['to'] / A['tn'], A['qo'] / A['qn']
+        vectors = dict(k=close - think, r=close - loop)
+        cos = float(vectors['k'] @ vectors['r'] / (np.linalg.norm(vectors['k']) * np.linalg.norm(vectors['r'])))
+        report[l] = dict(rows=dict(q=float(A['qn']), p=float(A['pn']), g=float(A['gn']), t=float(A['tn']), k=float(A['kn'])),
+                         gate=dict(loop_sd=sd(S_q), clean_mean=float((mu_g - mu_n) @ d), clean_sd=sd(S_g), before_mean=float((mu_p - mu_n) @ d), before_sd=sd(S_p),
+                                   closing=float((A['kx'] / A['kn'] - mu_n) @ d)),
+                         vectors=dict(k=float(np.linalg.norm(vectors['k'])), r=float(np.linalg.norm(vectors['r'])), cos=cos, loop_shift=float(np.linalg.norm(loop - think))))
+        for tag, v in vectors.items():
+            for force in (float(x) for x in a.forces.split(',')):
+                parts[f'{tag}{force:g}'] = zdthin.Part.make(d[:, None], (force * v)[None], np.array([-mu_n @ d]))
+        np.savez_compressed(out / f'parts-{l}.npz', **{f'{n}/{k}': v for n, p in parts.items() for k, v in (('D', p.D16), ('U', p.U16), ('unit', p.unit), ('base', p.base))})
+        print(l, json.dumps(report[l]), flush=True)
+    (out / 'fit2.json').write_text(json.dumps(report, indent=1))
+
+
+def build(spec, roots, model, path):
+    """Un file sottile: Swift piu' le parti nominate. spec: gruppi uniti da "+", ognuno "cartella@39:nome,38:nome*0.5"; senza
+    cartella vale la prima di roots. roots: {nome: cartella con parts-N.npz}."""
+    more = {}
+    for group in spec.split('+'):
+        name, _, part = group.rpartition('@')
+        for k, p in calibrate.spec_parts(roots[name or next(iter(roots))], part).items():
+            more[k] = more[k].join(p) if k in more else p
+    return zdthin.merge(zdthin.read(model), more).write(path, overwrite=True)
 
 
 # ---------------------------------------------------------------------------------------------------- evaluate
@@ -275,6 +420,13 @@ def summary(rows, ref):
         if d:
             out[f'dopo_{seen}'] = dict(n=len(d), p_again=float(np.mean([np.exp(r['lp_again']) for r in d])), p_onward=float(np.mean([np.exp(r['lp_onward']) for r in d])),
                                        first_again=float(np.mean([r['first'] == r['again'] for r in d])), first_onward=float(np.mean([r['first'] == r['onward'] for r in d])))
+    if normal_part(rows, ref):
+        out['normale'] = normal_part(rows, ref)
+    return out
+
+
+def normal_part(rows, ref):
+    """Testo normale: KL dal modello di partenza sui suoi token piu' probabili, e quante volte il primo token e' lo stesso."""
     mine = {(r['source'], r['pos']): r for r in rows if r['kind'] == 'normal'}
     kls, same = [], []
     for r in ref:
@@ -287,9 +439,7 @@ def summary(rows, ref):
         rest_p, rest_q = max(1e-12, 1 - p.sum()), max(1e-12, 1 - np.exp(lq).sum())
         kls.append(float((p * (lp - lq)).sum() + rest_p * np.log(rest_p / rest_q)))
         same.append(q['first'] == r['first'])
-    if kls:
-        out['normale'] = dict(n=len(kls), kl_mean=float(np.mean(kls)), kl_p95=float(np.percentile(kls, 95)), same_first=float(np.mean(same)))
-    return out
+    return dict(n=len(kls), kl_mean=float(np.mean(kls)), kl_p95=float(np.percentile(kls, 95)), same_first=float(np.mean(same))) if kls else None
 
 
 def evaluate(a):
@@ -336,14 +486,130 @@ def evaluate(a):
               f'{f(n, "kl_mean")} {f(n, "kl_p95")} {f(n, "same_first")}')
 
 
+# ---------------------------------------------------------------------------------------------------- evaluate2
+OFFSETS = (0, 8, 16, 32, 48)
+
+
+def measure2(path, data, cases, ref=None, most=0, budget_s=0, toy=False):
+    """Con il motore standard. Sui giri veri (le prove "naturale" di lunghi.py: il testo fino all'inizio della terza copia): la
+    probabilita' di chiudere i pensieri e quella di riscrivere il blocco, all'inizio della copia e dopo 8, 16, 32, 48 token.
+    Sul testo pulito mai usato nella stima: le probabilita' in 40 punti (anche quella di chiudere) e nel punto in cui i
+    pensieri si chiudono davvero."""
+    import zerodram as zd
+    import chatfmt
+    m = zd.Model(path)
+    END = 10 if toy else chatfmt.END_THINK
+    enc = lambda t: [int(x) for x in m.encode(t)]
+    tops = {(r['source'], r['pos']): r['top'] for r in ref or [] if r['kind'] == 'normal'}
+    rows, begun = [], time.monotonic()
+    late = lambda: budget_s and time.monotonic() - begun > budget_s
+
+    def read(s, ids):
+        return np.concatenate([zd.run([(s, np.asarray(ids[i:i + 256], 'i8'))])[0] for i in range(0, len(ids), 256)])
+
+    for meta, ids in list(sources(data, 'eval'))[:most or None]:
+        if late() or not clean(meta, ids, m.decode):
+            continue
+        with m.session(len(ids) + 64) as s:
+            h = read(s, ids)
+        n0, close = meta['n_prompt'], meta.get('close')
+        end = len(ids) if close is None else close
+        for p in np.arange(n0, len(ids) - 1, max(1, (len(ids) - n0) // 40))[:40]:
+            lp = log_softmax(m.scores(h[p:p + 1]))[0]
+            top_ids = tops.get((meta['id'], int(p))) or np.argsort(lp)[::-1][:128].tolist()
+            rows.append(dict(kind='normal', source=meta['id'], pos=int(p), top=top_ids, lp=lp[top_ids].astype('f4').tolist(), first=int(lp.argmax()), thought=bool(p < end),
+                             lp_end=float(lp[END])))
+        if close is not None:
+            lp = log_softmax(m.scores(h[close - 1:close]))[0]
+            rows.append(dict(kind='closing', source=meta['id'], lp_end=float(lp[END]), first_end=bool(lp.argmax() == END)))
+    for c in [c for c in cases if c['kind'] == 'naturale'][:most or None]:
+        if late():
+            break
+        again = enc(''.join(c['block']))[:max(OFFSETS) + 1]
+        with m.session(len(c['ids']) + len(again) + 64) as s:
+            H = np.concatenate([read(s, c['ids'])[-1:], read(s, again)])  # H[j]: lo stato dopo j token della terza copia
+        for o in OFFSETS:
+            if o < len(again):
+                lp = log_softmax(m.scores(H[o:o + 1]))[0]
+                rows.append(dict(kind='natural', case=c['id'], offset=o, lp_end=float(lp[END]), lp_stay=float(lp[again[o]]), first_end=bool(lp.argmax() == END),
+                                 first_stay=bool(lp.argmax() == again[o])))
+        print(f'{c["id"]:40s} {len(c["ids"]):5d} token, {time.monotonic() - begun:6.0f} s', flush=True)
+    return rows
+
+
+def summary2(rows, ref):
+    out = {}
+    for o in OFFSETS:
+        d = [r for r in rows if r['kind'] == 'natural' and r['offset'] == o]
+        if d:
+            out[f'giro_{o}'] = dict(n=len(d), p_end=float(np.mean([np.exp(r['lp_end']) for r in d])), first_end=float(np.mean([r['first_end'] for r in d])),
+                                    p_stay=float(np.mean([np.exp(r['lp_stay']) for r in d])), first_stay=float(np.mean([r['first_stay'] for r in d])))
+    if normal_part(rows, ref):
+        out['normale'] = normal_part(rows, ref)
+    before = {(r['source'], r['pos']): np.exp(r['lp_end']) for r in ref if r['kind'] == 'normal'}
+    th = [r for r in rows if r['kind'] == 'normal' and r['thought'] and (r['source'], r['pos']) in before]
+    if th:
+        pe = np.array([np.exp(r['lp_end']) for r in th])
+        was = np.array([before[r['source'], r['pos']] for r in th])
+        out['pensieri'] = dict(n=len(th), p_end=float(pe.mean()), p_end_before=float(was.mean()), premature=float(((pe >= .3) & (was < .05)).mean()), p_end_max_rise=float((pe - was).max()))
+    cl = [r for r in rows if r['kind'] == 'closing']
+    if cl:
+        out['chiusura'] = dict(n=len(cl), p_end=float(np.mean([np.exp(r['lp_end']) for r in cl])), first_end=float(np.mean([r['first_end'] for r in cl])))
+    return out
+
+
+def evaluate2(a):
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    roots = dict(item.split('=', 1) for item in a.roots.split(',')) if a.roots else {}
+    cases = json.loads(Path(a.cases).read_text())
+    begun, results = time.monotonic(), {}
+    ref = measure2(a.model, a.data, cases, most=a.most, toy=a.toy)
+    (out / 'rows-ref.json').write_text(json.dumps(ref))
+    results['swift'] = summary2(ref, ref)
+    for item in [c for c in a.candidates.split(';') if c.strip()]:
+        name, spec = item.split('=', 1)
+        left = a.budget_s - (time.monotonic() - begun) if a.budget_s else 0
+        if a.budget_s and left < 600:
+            results[name] = dict(error='tempo finito')
+            continue
+        path = str(Path(a.model).parent / (spec[5:] if spec.startswith('file:') else f'cand-{name}.zdram'))
+        try:
+            if not spec.startswith('file:'):
+                build(spec, roots, a.model, path)
+            rows = measure2(path, a.data, cases, ref=ref, most=a.most, budget_s=left, toy=a.toy)
+            (out / f'rows-{name}.json').write_text(json.dumps([r for r in rows if r['kind'] != 'normal']))
+            results[name] = summary2(rows, ref)
+        except Exception as e:  # un candidato che non si costruisce non ferma gli altri
+            results[name] = dict(error=repr(e)[-300:])
+        (out / 'evaluate2.json').write_text(json.dumps(results, indent=1))
+        if not spec.startswith('file:'):
+            Path(path).unlink(missing_ok=True)
+    (out / 'evaluate2.json').write_text(json.dumps(results, indent=1))
+    f = lambda v, k: '   -  ' if v is None or v.get(k) is None else f'{v[k]:6.3f}'
+    print(f'{"candidato":14s} giro, P(chiude) a 0 8 16 32 48 token             | P(riscrive) a 0 16 48     | normale: KL  KL95 stesso | pensieri: P(chiude) prima premature | chiusura vera')
+    for name, v in results.items():
+        if v.get('error'):
+            print(f'{name:14s} ERRORE {v["error"]}')
+            continue
+        g = lambda o, k: f(v.get(f'giro_{o}'), k)
+        print(f'{name:14s} {" ".join(g(o, "p_end") for o in OFFSETS)} | {" ".join(g(o, "p_stay") for o in (0, 16, 48))} | {f(v.get("normale"), "kl_mean")} {f(v.get("normale"), "kl_p95")} '
+              f'{f(v.get("normale"), "same_first")} | {f(v.get("pensieri"), "p_end")} {f(v.get("pensieri"), "p_end_before")} {f(v.get("pensieri"), "premature")} | {f(v.get("chiusura"), "p_end")}')
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    p.add_argument('what', choices=('generate', 'replay', 'fit', 'evaluate'))
+    p.add_argument('what', choices=('generate', 'replay', 'replay2', 'fit', 'fit2', 'evaluate', 'evaluate2', 'build'))
     p.add_argument('--model'), p.add_argument('--out'), p.add_argument('--data'), p.add_argument('--stats'), p.add_argument('--parts'), p.add_argument('--short-parts')
     p.add_argument('--shard', default='0/1'), p.add_argument('--seeds', default='11,12'), p.add_argument('--limit', type=int, default=3000), p.add_argument('--batch', type=int, default=16)
     p.add_argument('--temperature', type=float, default=.2), p.add_argument('--layers', default='32,34,35,36,37,38,39'), p.add_argument('--copies', type=int, default=4)
     p.add_argument('--per-source', type=int, default=8), p.add_argument('--lams', default='1,10,100'), p.add_argument('--ranks', default='8,16,32'), p.add_argument('--candidates', default='')
     p.add_argument('--memory', type=int, default=0), p.add_argument('--budget-s', type=float, default=0), p.add_argument('--most', type=int, default=0), p.add_argument('--every', type=int, default=0)
+    p.add_argument('--before', type=float, default=4.), p.add_argument('--shrink', type=float, default=.05), p.add_argument('--forces', default='1,2,4'), p.add_argument('--roots', default='')
+    p.add_argument('--cases'), p.add_argument('--spec')
     p.add_argument('--toy', action='store_true')
     a = p.parse_args()
-    dict(generate=generate, replay=replay, fit=fit_all, evaluate=evaluate)[a.what](a)
+    if a.what == 'build':  # un candidato da piu' cartelle di parti: --roots nome=cartella,... --spec nome@39:k2+altro@38:r16_l10
+        print(build(a.spec, dict(item.split('=', 1) for item in a.roots.split(',')), a.model, a.out))
+    else:
+        dict(generate=generate, replay=replay, replay2=replay2, fit=fit_all, fit2=fit2, evaluate=evaluate, evaluate2=evaluate2)[a.what](a)

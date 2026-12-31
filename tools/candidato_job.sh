@@ -3,13 +3,18 @@
 # per Qwen4, Swift e Argo v1.
 #
 #   tools/candidato_job.sh NOME SPEC COSA
-#     SPEC  "39:r16_l10,38:r16_l10*0.5"  parti stimate da 20-calibra (strato:variante[*scala])
+#     SPEC  "39:r16_l10,38:r16_l10*0.5" (parti dei loop corti), o gruppi con prefisso uniti da "+": vedi sotto
 #     COSA  indotti | lunghi | serpente | sfida-a | sfida-b | sfida-c | giri | primi-senza | primi-pensa | volute
 set -euo pipefail
 name=$1 spec=$2 what=$3
 file=qwen4-35b-$name.zdram
-tools/results.sh "${CAL:-20-calibra}" "$WORK/cal"
-python3 "$KIT/calibrate.py" candidate --parts "$WORK/cal/parts" --model "$M/swift-qwen4-35b.zdram" --spec "$spec" --target "$M/$file"
+# Le parti stanno nei risultati di tre stime: loop corti (20-calibra), blocchi indotti (lunghi-fit), giri veri (25-veri-fit).
+# SPEC: gruppi uniti da "+", ognuno "corte@39:r16_l10,38:r16_l10*0.5", "lunghe@39:d16_l10" o "veri@39:k2"; senza prefisso: corte.
+tools/results.sh 20-calibra "$WORK/cal"
+for pair in lunghi-fit:lf 25-veri-fit:vf; do
+    tools/results.sh "${pair%%:*}" "$WORK/${pair##*:}" > /dev/null 2>&1 || mkdir -p "$WORK/${pair##*:}/parts"
+done
+python3 "$KIT/longcal.py" build --roots "corte=$WORK/cal/parts,lunghe=$WORK/lf/parts,veri=$WORK/vf/parts" --model "$M/swift-qwen4-35b.zdram" --spec "$spec" --out "$M/$file"
 { echo "candidato $name = Swift + $spec"; sha256sum "$M/$file"; stat -c '%s byte' "$M/$file"; } | tee -a "$OUT/setup.txt"
 mkdir -p "$WORK/keep" && cp "$M/$file" "$WORK/keep/"   # il file intero resta nell'artefatto keep-...
 case $what in
