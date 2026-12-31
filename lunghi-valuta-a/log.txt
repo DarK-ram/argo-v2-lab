@@ -57,3 +57,12 @@ eval/lunga/51/12           8 blocchi,   5118 s
 eval/lunga/31/12           8 blocchi,   5502 s
 eval/lunga/35/12           8 blocchi,   5910 s
 eval/lunga/07/12           8 blocchi,   6372 s
+eval/lunga/11/12           8 blocchi,   7030 s
+eval/lunga/19/12           8 blocchi,   7522 s
+candidato        dopo 2 copie: ricomincia riprende (primo: ric. ripr.) | dopo 3: ricomincia riprende (primo: ric. ripr.) | normale: KL  KL95 stesso
+swift             0.140  0.793 ( 0.136  0.870) |  0.324  0.577 ( 0.353  0.658) |  0.000  0.000  1.000
+L39               0.129  0.800 ( 0.132  0.862) |  0.240  0.666 ( 0.230  0.757) |  0.000  0.000  0.997
+L38              ERRORE tempo finito
+L37              ERRORE tempo finito
+L36              ERRORE tempo finito
+L35              ERRORE tempo finito
