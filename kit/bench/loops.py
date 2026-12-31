@@ -80,16 +80,18 @@ def circling(text, least=200, share=3):
     return dict(found=False, at_word=None, of_words=len(w))
 
 
-def paragraphs(text, least_words=8):
-    """Paragrafi (fuori dal codice) che compaiono piu' di una volta, uguali a parte spazi e maiuscole."""
-    seen, repeated = {}, []
+def paragraphs(text, least_words=8, least_times=2):
+    """Paragrafi (fuori dal codice) che compaiono piu' volte, uguali a parte spazi e maiuscole. `least_times`: quante volte lo
+    stesso paragrafo deve comparire per contare. In una risposta bastano due; nei pensieri rifare un conto una volta e' una
+    verifica, non un giro a vuoto, e ne servono tre."""
+    seen, first = {}, {}
     for p in re.split(r'\n\s*\n', outside_code(text)):
         key = ' '.join(words(p))
         if len(key.split()) < least_words:
             continue
         seen[key] = seen.get(key, 0) + 1
-        if seen[key] == 2:
-            repeated.append(p.strip()[:160])
+        first.setdefault(key, p.strip()[:160])
+    repeated = [first[k] for k, n in seen.items() if n >= least_times]
     return dict(found=bool(repeated), count=len(repeated), most=max(seen.values(), default=0), examples=repeated[:3])
 
 
@@ -207,7 +209,7 @@ def analyse(text, thinking='', state='stop', limit=None, tokens=None, needs_code
              circling=circling(text, 400, 8), paraphrase=paraphrase(text), compression=compression(text), premature=premature(text, state, needs_code),
              words=len(words(text)), thinking_words=len(words(thinking)))
     if thinking:
-        r['thinking'] = dict(consecutive=consecutive(thinking), circling=circling(thinking, 200, 3), paragraphs=paragraphs(thinking), paraphrase=paraphrase(thinking))
+        r['thinking'] = dict(consecutive=consecutive(thinking), circling=circling(thinking, 200, 3), paragraphs=paragraphs(thinking, least_times=3), paraphrase=paraphrase(thinking))
     r['engine_stopped_loop'] = bool(state == 'length' and limit and tokens is not None and tokens < limit)
     kinds = [k for k in ('runs', 'consecutive', 'paragraphs', 'code_lines', 'restart', 'circling') if r[k]['found']]
     kinds += ['thinking_' + k for k in ('consecutive', 'circling', 'paragraphs') if thinking and r['thinking'][k]['found']]

@@ -50,7 +50,9 @@ def make(a):
     m = zd.Model(a.model)
     if a.check:
         print('prompt uguali a quelli registrati dal motore: %d su %d' % chatfmt.check(m, a.check), flush=True)
-    srcs = [dict(id=f'{k:02d}{"p" if think else "s"}', question=q, think=think) for k, q in enumerate(PROMPTS[:a.most or None]) for think in (False, True)]
+    # --split test: le domande tenute da parte per la prova finale (data/prova-finale.json), mai usate per scegliere qualcosa
+    asked, tag = (json.loads((Path(__file__).resolve().parent / 'data' / 'prova-finale.json').read_text(encoding='utf-8'))['indotti'], 't') if a.split == 'test' else (PROMPTS, '')
+    srcs = [dict(id=f'{tag}{k:02d}{"p" if think else "s"}', question=q, think=think) for k, q in enumerate(asked[:a.most or None]) for think in (False, True)]
     ask = (lambda q, think: [int(t) for t in m.chat([dict(role='user', content=q)])]) if a.toy else (lambda q, think: chatfmt.prompt(m, q, think))
     got = gen.generate(m, [ask(s['question'], s['think']) for s in srcs], limit=a.limit, seed=4242, batch=a.batch, log=lambda x: print(x, flush=True))
     cases, sources = [], []
@@ -179,6 +181,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('what', choices=('make', 'run', 'table'))
     p.add_argument('files', nargs='*'), p.add_argument('--model'), p.add_argument('--name', default='modello'), p.add_argument('--out'), p.add_argument('--cases'), p.add_argument('--check')
+    p.add_argument('--split', choices=('validazione', 'test'), default='validazione')
     p.add_argument('--limit', type=int, default=0), p.add_argument('--batch', type=int, default=16), p.add_argument('--per-source', type=int, default=3), p.add_argument('--copies', type=int, default=4)
     p.add_argument('--seeds', default='813,7'), p.add_argument('--temperature', type=float, default=.2), p.add_argument('--most', type=int, default=0), p.add_argument('--budget-s', type=float, default=0), p.add_argument('--toy', action='store_true', help='per le prove su un modello sintetico: il prompt e\' quello senza pensieri')
     a = p.parse_args()

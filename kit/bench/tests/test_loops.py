@@ -116,6 +116,14 @@ class Kinds(unittest.TestCase):
         self.assertFalse(loops.analyse('testo', state='length', limit=900, tokens=900)['engine_stopped_loop'])
         think = loops.analyse('La risposta e 4.', thinking='Wait. Let me check again whether it is right. ' * 30)
         self.assertIn('thinking_consecutive', think['loop_kinds'])
+        # nei pensieri rifare un conto una volta e' una verifica; lo stesso paragrafo tre volte e' un giro a vuoto
+        step = 'So the total is 3 times 24 plus 7 times 6, which gives 72 plus 42 = 114.'
+        other = ['First I count the subsets that contain zero.', 'Then I count the others, there are three.', 'Wait, let me verify the count once more.']
+        once = loops.analyse('114', thinking='\n\n'.join([other[0], step, other[1], step]))
+        self.assertNotIn('thinking_paragraphs', once['loop_kinds'])
+        thrice = loops.analyse('114', thinking='\n\n'.join([other[0], step, other[1], step, other[2], step]))
+        self.assertIn('thinking_paragraphs', thrice['loop_kinds'])
+        self.assertTrue(loops.analyse('\n\n'.join([other[0], step, other[1], step]))['paragraphs']['found'])  # in una risposta bastano due
 
     @unittest.skipUnless(SNAKE, 'ARGO_V1_SNAKE non indicato')
     def test_argo_v1_snake_answer(self):

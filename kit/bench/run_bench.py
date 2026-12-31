@@ -81,8 +81,9 @@ def items(suite):
         kind, _, split = part.partition(':')
         if kind == 'math':
             out += [dict(i, kind='math', limit=64, think_limit=1536) for i in mathgen.make(split or 'validazione')]
-        elif kind == 'giri':  # il sondaggio dei loop spontanei
-            out += [dict(id=f'giri/{k:02d}', kind='loops', family='loop_spontanei', question=q, needs_code=False, limit=4096, think_limit=8192) for k, q in enumerate(SURVEY)]
+        elif kind == 'giri':  # il sondaggio dei loop spontanei; giri:test e' la serie tenuta da parte per la prova finale
+            qs, tag = (json.loads((HERE / 'data' / 'prova-finale.json').read_text(encoding='utf-8'))['giri'], 'giri-test') if split == 'test' else (SURVEY, 'giri')
+            out += [dict(id=f'{tag}/{k:02d}', kind='loops', family='loop_spontanei', question=q, needs_code=False, limit=4096, think_limit=8192) for k, q in enumerate(qs)]
         elif kind == 'sfida':  # esercizi piu' difficili (challenge.py), dalle serie congelate; senza pensieri c'e' spazio per mostrare i conti
             path = HERE / 'data' / f'sfida-{split or "validazione"}.jsonl'
             out += [dict(json.loads(l), kind='math', limit=384, think_limit=4096) for l in open(path, encoding='utf-8')]
