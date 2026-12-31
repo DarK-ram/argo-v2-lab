@@ -84,3 +84,31 @@ total 17724788
  69/118 fit/aperta/21                                stop     323 token, 361 righe, 5.22 tok/s
  70/118 fit/aperta/22                                length   700 token, 740 righe, 6.31 tok/s
  71/118 fit/aperta-pensa/22                          length   700 token, 739 righe, 5.85 tok/s
+ 72/118 fit/aperta/23                                length   700 token, 736 righe, 6.47 tok/s
+ 73/118 fit/voluta/0                                 stop      30 token, 67 righe, 8.46 tok/s
+ 74/118 fit/voluta/1                                 stop      36 token, 77 righe, 7.38 tok/s
+ 75/118 fit/voluta/2                                 stop      50 token, 87 righe, 10.01 tok/s
+ 76/118 fit/voluta/3                                 length   200 token, 237 righe, 6.67 tok/s
+ 77/118 fit/voluta/4                                 stop      24 token, 66 righe, 7.79 tok/s
+ 78/118 fit/voluta/5                                 stop      93 token, 140 righe, 8.16 tok/s
+ 79/118 fit/voluta/6                                 stop     106 token, 142 righe, 12.26 tok/s
+ 80/118 fit/voluta/7                                 stop      28 token, 62 righe, 8.57 tok/s
+ 81/118 fit/voluta/8                                 stop      41 token, 80 righe, 7.65 tok/s
+ 82/118 fit/voluta/9                                 stop      18 token, 57 righe, 4.87 tok/s
+ 83/118 eval/validazione/aritmetica/1                stop      46 token, 93 righe, 6.02 tok/s
+ 84/118 eval/validazione/frazioni/0                  stop      72 token, 126 righe, 6.39 tok/s
+ 85/118 eval/validazione/frazioni/5                  stop      49 token, 103 righe, 5.04 tok/s
+ 86/118 eval/validazione/equazioni_lineari/4         stop      45 token, 95 righe, 4.96 tok/s
+ 87/118 eval/validazione/equazioni_quadratiche/3     stop      42 token, 98 righe, 5.83 tok/s
+ 88/118 eval/validazione/sistemi/2                   stop     102 token, 164 righe, 5.5 tok/s
+ 89/118 eval/validazione/geometria/1                 stop      41 token, 103 righe, 4.46 tok/s
+ 90/118 eval/validazione/probabilita/0               stop      27 token, 91 righe, 5.05 tok/s
+ 91/118 eval/validazione/probabilita/5               stop      45 token, 109 righe, 4.87 tok/s
+ 92/118 eval/validazione/derivate/4                  stop      46 token, 99 righe, 5.11 tok/s
+ 93/118 eval/validazione/integrali/3                 stop      46 token, 111 righe, 5.16 tok/s
+ 94/118 eval/validazione/piu_passaggi/2              stop      85 token, 167 righe, 5.29 tok/s
+ 95/118 eval/validazione/logica_ordine/1             stop      28 token, 87 righe, 4.52 tok/s
+ 96/118 eval/validazione/logica_proposizioni/0       stop      55 token, 115 righe, 5.16 tok/s
+ 97/118 eval/aperta/0                                stop     324 token, 363 righe, 5.83 tok/s
+ 98/118 eval/aperta-pensa/0                          stop     572 token, 610 righe, 5.91 tok/s
+ 99/118 eval/aperta/1                                stop     578 token, 613 righe, 5.74 tok/s
