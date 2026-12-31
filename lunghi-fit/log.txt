@@ -126,3 +126,14 @@ presi i risultati di 22-lunghi-gen-7: 4 file
 32 sorgenti eval
 39M	/home/runner/work/argo-v2-lab/argo-v2-lab/out/lunghi-fit/parts
 316K	/home/runner/work/argo-v2-lab/argo-v2-lab/out/lunghi-fit/eval
+pubblicato lunghi-fit
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53014085139
+avviato lunghi-valuta-a
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53014088295
+avviato lunghi-valuta-b
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53014091775
+avviato lunghi-valuta-c
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53014095324
+avviato lunghi-valuta-d
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53014098468
+avviato lunghi-valuta-e
