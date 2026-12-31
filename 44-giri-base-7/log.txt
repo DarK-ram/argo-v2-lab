@@ -81,3 +81,6 @@ total 17674964
    7 base     giri/02                                      seme 7     pensa stop     3985 token    2.2/s -         
    8 base     giri/09                                      seme 7     pensa stop     3431 token    2.4/s -         LOOP thinking_paragraphs,thinking_blocks
    9 base     giri/10                                      seme 7     pensa stop     2863 token    2.0/s -         
+  10 base     giri/01                                      seme 7     pensa stop     5869 token    2.4/s -         LOOP thinking_paragraphs,thinking_blocks
+  11 base     giri/16                                      seme 7     pensa stop     1197 token    2.2/s -         
+  12 base     giri/00                                      seme 7     pensa stop     7312 token    2.4/s -         LOOP thinking_paragraphs,thinking_blocks
