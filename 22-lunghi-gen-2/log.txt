@@ -89,3 +89,4 @@ total 17724788
  15/16 fit/lunga/49/11            length  3000 token, pensieri chiusi a None
  16/16 fit/lunga/61/11            length  3000 token, pensieri chiusi a None
 pubblicato 22-lunghi-gen-2
+  1 fit/lunga/33/11              870 token, 12 blocchi,    702 s
