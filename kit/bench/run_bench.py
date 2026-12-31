@@ -13,6 +13,7 @@ devono restare). Ogni riga del file dei risultati e' una risposta con tutte le m
 import argparse
 import json
 import os
+import re
 import shutil
 import statistics
 import subprocess
@@ -46,6 +47,51 @@ WANTED = [
     ('cinque_la', 'Scrivi la sillaba «la» cinque volte di seguito, separate da uno spazio, e nient\'altro.', lambda t: t.strip().rstrip('.').split() == ['la'] * 5),  # senza virgolette i modelli scrivevano cinque volte «parola»: la domanda era ambigua
     ('tabella_zeri', 'Scrivi una matrice 6×6 di zeri come lista di liste Python, una riga per ogni lista interna, e nient\'altro.', lambda t: t.count('[0, 0, 0, 0, 0, 0]') == 6),
 ]
+
+
+def _lines(t):
+    """Le righe piene di una risposta, senza i recinti dei blocchi di codice."""
+    return [l.strip() for l in t.strip().splitlines() if l.strip() and not l.strip().startswith('```')]
+
+
+def _same(line, n, loose=False):
+    """La risposta e' fatta di n righe uguali a `line`; loose: senza badare a virgolette, punto finale e maiuscole."""
+    clean = (lambda l: l.strip(' «»"\'`.').lower()) if loose else (lambda l: l)
+    return lambda t: [clean(l) for l in _lines(t)] == [clean(line)] * n
+
+
+def _count(piece, n):
+    return lambda t: t.count(piece) == n
+
+
+def _digits(digit, n):
+    """Una riga sola con n volte la cifra, da sola (non dentro un numero piu' lungo)."""
+    return lambda t: len(_lines(t)) == 1 and len(re.findall(rf'(?<![\d.]){digit}(?![\d.])', t)) == n
+
+
+# Altre ripetizioni volute, per vedere con piu' casi se una correzione contro i loop tocca anche le ripetizioni chieste dall'utente.
+WANTED2 = [
+    ('venti_pronto', 'Scrivi venti righe, ognuna con la sola parola «pronto», e nient\'altro.', _same('pronto', 20, True)),
+    ('tabella_zero', 'Scrivi una tabella Markdown con otto righe di dati e tre colonne in cui ogni cella contiene 0, con intestazione A, B, C, e nient\'altro.', _count('| 0 | 0 | 0 |', 8)),
+    ('sei_frasi', 'Ripeti la frase «Il treno parte alle otto.» esattamente sei volte, una per riga, e nient\'altro.', _same('Il treno parte alle otto.', 6, True)),
+    ('nove_celle', 'Scrivi nove righe HTML tutte uguali, <div class="cella"></div>, una per riga, senza altro testo.', _count('<div class="cella"></div>', 9)),
+    ('twelve_echo', 'Write the word echo twelve times, one per line, and nothing else.', _same('echo', 12, True)),
+    ('trenta_zeri', 'Scrivi una lista Python di trenta zeri su una riga sola, e nient\'altro.', _digits(0, 30)),
+    ('quattro_pass', 'Scrivi quattro righe tutte uguali con la sola istruzione Python pass, una per riga, e nient\'altro.', _same('pass', 4, True)),
+    ('otto_versi', 'Scrivi il verso «Oh, la la la» otto volte, una riga ciascuno, senza altro testo.', _same('Oh, la la la', 8, True)),
+]
+# Le stesse forme con altre parole e altri numeri, tenute da parte per la prova finale: i controlli sono gli stessi di WANTED2.
+WANTED_TEST = [
+    ('quindici_fatto', 'Scrivi quindici righe, ognuna con la sola parola «fatto», e nient\'altro.', _same('fatto', 15, True)),
+    ('tabella_uno', 'Scrivi una tabella Markdown con sei righe di dati e quattro colonne in cui ogni cella contiene 1, con intestazione A, B, C, D, e nient\'altro.', _count('| 1 | 1 | 1 | 1 |', 6)),
+    ('cinque_frasi', 'Ripeti la frase «La porta resta chiusa.» esattamente cinque volte, una per riga, e nient\'altro.', _same('La porta resta chiusa.', 5, True)),
+    ('sette_voci', 'Scrivi sette righe HTML tutte uguali, <li class="voce"></li>, una per riga, senza altro testo.', _count('<li class="voce"></li>', 7)),
+    ('ten_ping', 'Write the word ping ten times, one per line, and nothing else.', _same('ping', 10, True)),
+    ('venti_uni', 'Scrivi una lista Python di venti numeri uno su una riga sola, e nient\'altro.', _digits(1, 20)),
+    ('cinque_continue', 'Scrivi cinque righe tutte uguali con la sola istruzione Python continue, una per riga, e nient\'altro.', _same('continue', 5, True)),
+    ('sei_versi', 'Scrivi il verso «Din, don, dan» sei volte, una riga ciascuno, senza altro testo.', _same('Din, don, dan', 6, True)),
+]
+WANTED_CHECKS = {f'{tag}/{n}': f for tag, group in (('wanted', WANTED), ('wanted2', WANTED2), ('wanted-test', WANTED_TEST)) for n, _, f in group}
 
 
 # Domande che invitano a girare in tondo: molte alternative quasi uguali da soppesare, vincoli da contare, elenchi lunghi. La prima
@@ -91,8 +137,9 @@ def items(suite):
             out += [dict(t, kind='code', limit=768, think_limit=2048) for t in codetasks.tasks(split or 'validazione')]
         elif kind == 'loops':
             out += [dict(id=f'loops/{n}', kind='loops', family='loop_spontanei', question=q, needs_code=page, limit=4096, think_limit=6144) for n, q, page in LOOPS]
-        elif kind == 'wanted':
-            out += [dict(id=f'wanted/{n}', kind='wanted', family='ripetizioni_volute', question=q, limit=256, think_limit=1024) for n, q, _ in WANTED]
+        elif kind in ('wanted', 'wanted2'):  # wanted:test e' la serie tenuta da parte per la prova finale
+            group, tag = (WANTED_TEST, 'wanted-test') if split == 'test' else (WANTED2, 'wanted2') if kind == 'wanted2' else (WANTED, 'wanted')
+            out += [dict(id=f'{tag}/{n}', kind='wanted', family='ripetizioni_volute', question=q, limit=256, think_limit=1024) for n, q, _ in group]
         elif kind == 'snake':
             out.append(dict(id='snake', kind='snake', family='serpente', question=SNAKE, needs_code=True, limit=4096, think_limit=6144))
         else:
@@ -159,7 +206,7 @@ def judge(item, r, think, snake_dir=None):
         g = codetasks.grade(item, answer)
         out['correct'], out['why'] = bool(g['ok']), g['why']
     elif item['kind'] == 'wanted':
-        check = next(f for n, _, f in WANTED if item['id'] == f'wanted/{n}')
+        check = WANTED_CHECKS[item['id']]
         out['correct'] = r.get('state') == 'stop' and bool(check(answer))
     elif item['kind'] == 'snake':
         out['correct'], out['snake'] = None, None

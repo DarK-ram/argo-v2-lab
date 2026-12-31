@@ -27,6 +27,6 @@ sfida-c)     PARALLEL=8 SHARD=0/1 tools/bench_job.sh "$name" "$file" sfida:valid
 giri)        PARALLEL=8 tools/bench_job.sh "$name" "$file" giri 813 yes ;;
 primi-senza) PARALLEL=8 tools/bench_job.sh "$name" "$file" math:validazione,code:validazione,wanted 813,7,2026 no ;;
 primi-pensa) PARALLEL=8 tools/bench_job.sh "$name" "$file" math:validazione,code:validazione,wanted 813,7 yes ;;
-volute)      PARALLEL=8 tools/bench_job.sh "$name" "$file" wanted,loops 813,7,2026 both ;;
+volute)      PARALLEL=8 tools/bench_job.sh "$name" "$file" wanted,wanted2,loops 813,7,2026 both ;;
 *) echo "non conosco la misura $what"; exit 2 ;;
 esac
