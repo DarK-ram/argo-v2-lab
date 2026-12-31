@@ -1,0 +1,20 @@
+zerodram 4.0.7
+qwen4-35b.zdram: 17761206272 byte in 182 s
+qwen4-35b.scout: 240058368 byte in 2 s
+qwen4-35b.sieve: 97894400 byte in 1 s
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V74 80-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 13:50 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 13:50 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 13:50 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 13:49 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 13:50 swift-qwen4-35b.zdram
+85 prove: {'naturale': 31, 'indotto': 54}; contesto da 345 a 5886 token, in tutto 153244; sha256 9877ce9561d1861d9d32a9d3512a02be11463e8d03ca4838e1063e9810ce811d
+  naturale/base/giri/03/813 1017 token, blocco di 8 righe: - a: january 1901–1977? hmm, no.
+  naturale/base/giri/09/813 2304 token, blocco di 32 righe: il dolore si scioglie come ardore,
+  naturale/base/giri/04/813 3812 token, blocco di 22 righe: "...nessuno può insegnare..." i. then "la" l, "gioia" g — wait g alrea
+  naturale/base/giri/01/813 4349 token, blocco di 8 righe: - `\d{4}` matches `2024`
+  naturale/base/giri/12/813 3767 token, blocco di 34 righe: the trip with 10: ≥ 10. the trip with 7: ≥ 7.
+  naturale/base/giri/20/813 1735 token, blocco di 13 righe: - "qui ne prend pas le taureau par les cornes..."
