@@ -88,3 +88,23 @@ total 17775008
    9 argo1    sfida-validazione/conta_multipli/4           seme 813   pensa stop      310 token    1.6/s giusta    
   10 argo1    sfida-validazione/conta_multipli/2           seme 813   pensa stop      346 token    1.5/s giusta    
   11 argo1    sfida-validazione/potenze_modulo/2           seme 813   pensa stop      698 token    1.4/s sbagliata 
+  12 argo1    sfida-validazione/urna/0                     seme 813   pensa stop       67 token    1.5/s giusta    
+  13 argo1    sfida-validazione/posti_a_sedere/2           seme 813   pensa stop      255 token    1.5/s giusta    
+  14 argo1    sfida-validazione/conta_cifre/4              seme 813   pensa stop      523 token    1.5/s giusta    
+  15 argo1    sfida-validazione/conta_cifre/0              seme 813   pensa stop      577 token    1.4/s giusta    
+  16 argo1    sfida-validazione/urna/2                     seme 813   pensa stop      180 token    1.4/s giusta    
+  17 argo1    sfida-validazione/posti_a_sedere/0           seme 813   pensa stop      562 token    1.4/s giusta    
+  18 argo1    sfida-validazione/posti_a_sedere/4           seme 813   pensa stop      341 token    1.3/s giusta    
+  19 argo1    sfida-validazione/successioni/0              seme 813   pensa stop      176 token    1.2/s giusta    
+  20 argo1    sfida-validazione/successioni/2              seme 813   pensa stop      229 token    1.2/s sbagliata 
+  21 argo1    sfida-validazione/integrali_razionali/0      seme 813   pensa stop      125 token    1.5/s giusta    
+  22 argo1    sfida-validazione/successioni/4              seme 813   pensa stop      410 token    1.4/s giusta    
+  23 argo1    sfida-validazione/conta_cifre/2              seme 813   pensa stop      976 token    1.4/s sbagliata LOOP thinking_paragraphs
+  24 argo1    sfida-validazione/traccia_codice/0           seme 813   pensa stop      160 token    1.5/s giusta    
+  25 argo1    sfida-validazione/urna/4                     seme 813   pensa stop      663 token    1.3/s sbagliata 
+  26 argo1    sfida-validazione/poligoni/2                 seme 813   pensa stop      567 token    1.4/s sbagliata 
+  27 argo1    sfida-validazione/traccia_codice/4           seme 813   pensa stop      183 token    1.5/s giusta    
+  28 argo1    sfida-validazione/traccia_codice/2           seme 813   pensa stop      292 token    1.4/s giusta    
+  29 argo1    sfida-validazione/fila_logica/0              seme 813   pensa stop      225 token    1.3/s giusta    
+  30 argo1    sfida-validazione/integrali_razionali/2      seme 813   pensa stop      588 token    1.4/s giusta    
+  31 argo1    sfida-validazione/tavole_di_verita/0         seme 813   pensa stop       59 token    1.2/s sbagliata 
