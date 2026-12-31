@@ -26,3 +26,51 @@ gx-03.npy
 gx-04.npy
 4.4G	/home/runner/work/argo-v2-lab/argo-v2-lab/_work/keep/teacher
 swift            KL 0.2554 (mediana 0.0009), stesso primo token 0.903, loop: continua 0.339 riprende 0.679 (insegnante 0.348 / 0.652)
+base             KL 0.2707 (mediana 0.0009), stesso primo token 0.903, loop: continua 0.301 riprende 0.705 (insegnante 0.348 / 0.652)
+  1 fit/calibrazione/aritmetica/2                   99 token,     6 s
+  2 fit/calibrazione/aritmetica/4                  104 token,    11 s
+  3 fit/calibrazione/frazioni/4                    135 token,    18 s
+  4 fit/calibrazione/equazioni_lineari/2           101 token,    22 s
+  5 fit/calibrazione/equazioni_lineari/4            93 token,    28 s
+  6 fit/calibrazione/equazioni_quadratiche/0       100 token,    35 s
+  7 fit/calibrazione/equazioni_quadratiche/2        99 token,    41 s
+  8 fit/calibrazione/equazioni_quadratiche/4       119 token,    46 s
+  9 fit/calibrazione/sistemi/0                     133 token,    52 s
+ 10 fit/calibrazione/sistemi/2                     107 token,    58 s
+ 11 fit/calibrazione/sistemi/4                     152 token,    65 s
+ 12 fit/calibrazione/geometria/2                   103 token,    71 s
+ 13 fit/calibrazione/geometria/4                   103 token,    77 s
+ 14 fit/calibrazione/probabilita/2                 119 token,    83 s
+ 15 fit/calibrazione/derivate/0                    106 token,    89 s
+ 16 fit/calibrazione/derivate/2                    106 token,    95 s
+ 17 fit/calibrazione/derivate/4                    119 token,   100 s
+ 18 fit/calibrazione/integrali/0                   204 token,   109 s
+ 19 fit/calibrazione/integrali/2                   184 token,   116 s
+ 20 fit/calibrazione/integrali/4                   237 token,   126 s
+ 21 fit/calibrazione/piu_passaggi/0                160 token,   135 s
+ 22 fit/calibrazione/piu_passaggi/2                127 token,   141 s
+ 23 fit/calibrazione/piu_passaggi/4                249 token,   152 s
+ 24 fit/calibrazione/logica_ordine/2               110 token,   171 s
+ 25 fit/calibrazione/logica_ordine/4               120 token,   178 s
+ 26 fit/calibrazione/logica_proposizioni/0         118 token,   187 s
+ 27 fit/calibrazione/logica_proposizioni/2         118 token,   193 s
+ 28 fit/calibrazione/logica_proposizioni/4         114 token,   198 s
+ 29 fit/aperta/0                                   537 token,   221 s
+ 30 fit/aperta-pensa/0                             740 token,   264 s
+ 31 fit/aperta/1                                   736 token,   306 s
+ 32 fit/aperta/2                                   651 token,   332 s
+ 33 fit/aperta-pensa/2                             735 token,   362 s
+ 34 fit/aperta/3                                   735 token,   393 s
+ 35 fit/aperta/4                                   470 token,   411 s
+ 36 fit/aperta-pensa/4                             707 token,   457 s
+ 37 fit/aperta/5                                   737 token,   488 s
+ 38 fit/aperta/6                                   737 token,   527 s
+ 39 fit/aperta-pensa/6                             736 token,   555 s
+ 40 fit/aperta/7                                   747 token,   582 s
+ 41 fit/aperta/8                                   464 token,   600 s
+ 42 fit/aperta-pensa/8                             733 token,   648 s
+ 43 fit/aperta/9                                   359 token,   666 s
+ 44 fit/aperta/10                                  235 token,   676 s
+ 45 fit/aperta-pensa/10                            492 token,   697 s
+ 46 fit/aperta/11                                  739 token,   728 s
+ 47 fit/aperta/12                                  739 token,   757 s
