@@ -1,0 +1,26 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 87 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V45 96-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:59 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:59 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:58 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 15:59 swift-qwen4-35b.zdram
+presi i risultati di 22-lunghi-gen-4: 4 file
+  1 fit/lunga/62/11            letti   707 token: q     0 p     0 g   646 k 1,     27 s
+  2 fit/lunga/06/11            letti   806 token: q     0 p     0 g   748 k 1,     59 s
+  3 fit/lunga/30/11            letti   913 token: q     0 p     0 g   856 k 1,     84 s
+  4 fit/lunga/50/11            letti  1324 token: q     0 p     0 g  1272 k 1,    120 s
+  5 fit/lunga/46/11            letti  1376 token: q     0 p     0 g  1320 k 1,    159 s
+  6 fit/lunga/10/11            letti  1627 token: q     0 p     0 g  1577 k 1,    206 s
+  7 fit/lunga/34/11            letti  1807 token: q     0 p     0 g  1754 k 1,    257 s
+  8 fit/lunga/22/11            letti  2211 token: q     0 p     0 g  2166 k 1,    321 s
+  9 fit/lunga/58/11            letti  2822 token: q     0 p     0 g  2772 k 1,    403 s
+ 10 fit/lunga/38/11            letti  2983 token: q     0 p     0 g  2933 k 1,    487 s
