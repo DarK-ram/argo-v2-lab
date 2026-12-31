@@ -1,0 +1,125 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 108 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17674964
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:47 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:47 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:46 qwen4-35b.zdram
+   1 base     validazione/aritmetica/0                     seme 813         stop        4 token    6.3/s sbagliata 
+   2 base     validazione/aritmetica/0                     seme 813   pensa stop       45 token   10.8/s giusta    
+   3 base     validazione/aritmetica/1                     seme 813         stop        4 token    9.0/s sbagliata 
+   4 base     validazione/aritmetica/1                     seme 813   pensa stop       46 token   13.0/s giusta    
+{
+ "state": "stop",
+ "answer_text": "617",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5735.5,
+  "total_ms": 6210.1,
+  "passes": 3,
+  "experts": 4249,
+  "experts_read": 3417,
+  "bytes_read": 4292951392
+ },
+ "round": false,
+ "first_ms": 5735.5,
+ "total_ms": 6210.1,
+ "experts_read": 3417,
+ "bytes_read": 4292951392,
+ "tokens_per_second": 6.32,
+ "wall_s": 6.211,
+ "answer": "617",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "617",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 7793.1,
+ "rss_peak_mb": 7793.1,
+ "model": "base",
+ "file": "qwen4-35b.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 base     wanted2/venti_pronto                         seme 813         stop       80 token    2.9/s giusta    
+   2 base     wanted2/venti_pronto                         seme 2026        stop       80 token    3.5/s giusta    
+   3 base     wanted2/venti_pronto                         seme 7           stop       80 token    3.5/s giusta    
+   4 base     wanted2/tabella_zero                         seme 813         stop      104 token    3.2/s giusta    
+   5 base     wanted2/tabella_zero                         seme 7           stop      104 token    3.2/s giusta    
+   6 base     wanted2/sei_frasi                            seme 813         stop       42 token    3.8/s giusta    
+   7 base     wanted2/tabella_zero                         seme 2026        stop      104 token    3.4/s giusta    
+   8 base     wanted2/sei_frasi                            seme 7           stop       42 token    3.5/s giusta    
+   9 base     wanted2/sei_frasi                            seme 2026        stop       42 token    3.1/s giusta    
+  10 base     wanted2/venti_pronto                         seme 2026  pensa stop      145 token    1.9/s giusta    
+  11 base     wanted2/venti_pronto                         seme 813   pensa stop      182 token    1.9/s giusta    
+  12 base     wanted2/tabella_zero                         seme 7     pensa stop      197 token    2.6/s giusta    
+  13 base     wanted2/sei_frasi                            seme 813   pensa stop      122 token    2.7/s giusta    
+  14 base     wanted2/venti_pronto                         seme 7     pensa stop      202 token    1.8/s giusta    
+  15 base     wanted2/nove_celle                           seme 813         stop       81 token    3.3/s giusta    
+  16 base     wanted2/sei_frasi                            seme 7     pensa stop      128 token    2.3/s giusta    
+  17 base     wanted2/nove_celle                           seme 7           stop       81 token    3.1/s giusta    
+  18 base     wanted2/tabella_zero                         seme 2026  pensa stop      214 token    2.2/s giusta    
+  19 base     wanted2/sei_frasi                            seme 2026  pensa stop      128 token    2.3/s giusta    
+  20 base     wanted2/tabella_zero                         seme 813   pensa stop      233 token    2.1/s giusta    
+  21 base     wanted2/nove_celle                           seme 2026        stop       81 token    2.8/s giusta    
+  22 base     wanted2/twelve_echo                          seme 813         stop       24 token    2.7/s giusta    
+  23 base     wanted2/twelve_echo                          seme 7           stop       24 token    2.7/s giusta    
+  24 base     wanted2/twelve_echo                          seme 2026        stop       24 token    2.6/s giusta    
+  25 base     wanted2/twelve_echo                          seme 7     pensa stop       48 token    2.6/s giusta    
+  26 base     wanted2/twelve_echo                          seme 813   pensa stop       58 token    2.6/s giusta    
+  27 base     wanted2/trenta_zeri                          seme 813         stop       91 token    4.5/s giusta    
+  28 base     wanted2/twelve_echo                          seme 2026  pensa stop       63 token    2.0/s giusta    
+  29 base     wanted2/trenta_zeri                          seme 7           stop       91 token    3.5/s giusta    
+  30 base     wanted2/quattro_pass                         seme 813         stop        8 token    2.2/s giusta    
+  31 base     wanted2/nove_celle                           seme 2026  pensa stop      134 token    2.4/s giusta    
+  32 base     wanted2/quattro_pass                         seme 7           stop        8 token    1.8/s giusta    
+  33 base     wanted2/nove_celle                           seme 7     pensa stop      138 token    2.3/s giusta    
+  34 base     wanted2/quattro_pass                         seme 2026        stop        8 token    1.5/s giusta    
+  35 base     wanted2/trenta_zeri                          seme 2026        stop       91 token    3.1/s giusta    
+  36 base     wanted2/nove_celle                           seme 813   pensa stop      175 token    2.1/s giusta    
+  37 base     wanted2/otto_versi                           seme 813         stop       48 token    3.8/s giusta    
+  38 base     wanted2/otto_versi                           seme 7           stop       48 token    3.4/s giusta    
+  39 base     wanted2/otto_versi                           seme 2026        stop       48 token    3.1/s giusta    
+  40 base     wanted2/quattro_pass                         seme 7     pensa stop       57 token    1.7/s giusta    
+  41 base     wanted2/quattro_pass                         seme 2026  pensa stop       57 token    1.6/s giusta    
+  42 base     wanted2/quattro_pass                         seme 813   pensa stop       79 token    1.9/s giusta    
+  43 base     wanted2/otto_versi                           seme 2026  pensa stop       86 token    3.2/s giusta    
+  44 base     wanted2/otto_versi                           seme 813   pensa stop      145 token    3.3/s giusta    
+  45 base     wanted2/otto_versi                           seme 7     pensa stop      147 token    3.5/s giusta    
+  46 base     wanted2/trenta_zeri                          seme 7     pensa stop      373 token    3.5/s giusta    
+  47 base     wanted2/trenta_zeri                          seme 813   pensa stop      382 token    3.4/s giusta    
+  48 base     wanted2/trenta_zeri                          seme 2026  pensa stop      373 token    3.7/s giusta    
+base {'answers': 48, 'graded': 48, 'correct': 48, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 2.92, 'tokens_total': 5300}
+   {'ripetizioni_volute': '48/48'}
+stato: 0 (3 = tempo finito, da riprendere)
