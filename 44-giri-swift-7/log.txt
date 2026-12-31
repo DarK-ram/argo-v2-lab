@@ -93,3 +93,11 @@ total 17724788
   16 swift    giri/09                                      seme 7     pensa stop     8155 token    2.6/s -         LOOP thinking_paragraphs,thinking_blocks
   17 swift    giri/20                                      seme 7     pensa stop     1825 token    2.5/s -         LOOP thinking_consecutive,thinking_blocks
   18 swift    giri/15                                      seme 7     pensa stop     4789 token    2.5/s -          INTERROTTA
+  19 swift    giri/14                                      seme 7     pensa stop     6554 token    2.5/s -         
+  20 swift    giri/22                                      seme 7     pensa stop     2944 token    2.4/s -         
+  21 swift    giri/12                                      seme 7     pensa stop     8027 token    2.6/s -         LOOP thinking_paragraphs,thinking_blocks
+  22 swift    giri/25                                      seme 7     pensa stop     1514 token    2.5/s -         
+  23 swift    giri/24                                      seme 7     pensa stop     2221 token    2.5/s -         
+  24 swift    giri/21                                      seme 7     pensa stop     3665 token    2.4/s -         
+  25 swift    giri/30                                      seme 7     pensa stop      544 token    2.5/s -         
+  26 swift    giri/19                                      seme 7     pensa stop     6204 token    2.6/s -         LOOP thinking_paragraphs,thinking_blocks
