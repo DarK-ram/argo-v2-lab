@@ -1,0 +1,42 @@
+{
+ "model": "/home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram",
+ "rows": [
+  {
+   "together": 1,
+   "seconds": 47.23,
+   "tokens": 300,
+   "tokens_per_second": 6.35,
+   "states": [
+    "length"
+   ],
+   "same_text_as_before": true,
+   "errors": [],
+   "rss_mb": [
+    13410.8,
+    13410.8
+   ]
+  },
+  {
+   "together": 8,
+   "seconds": 147.05,
+   "tokens": 2400,
+   "tokens_per_second": 16.32,
+   "states": [
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length"
+   ],
+   "same_text_as_before": true,
+   "errors": [],
+   "rss_mb": [
+    13797.3,
+    13810.3
+   ]
+  }
+ ]
+}

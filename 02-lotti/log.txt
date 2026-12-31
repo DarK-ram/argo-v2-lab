@@ -1,0 +1,26 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 86 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:49 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:49 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:48 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 10:49 swift-qwen4-35b.zdram
+{"batch": 1, "seconds": 13.64, "tokens": 48, "tokens_per_second": 3.52, "states": ["length"]}
+{"batch": 2, "seconds": 14.22, "tokens": 96, "tokens_per_second": 6.75, "states": ["length", "length"]}
+{"batch": 4, "seconds": 23.44, "tokens": 192, "tokens_per_second": 8.19, "states": ["length", "length", "length", "length"]}
+{"batch": 8, "seconds": 37.16, "tokens": 384, "tokens_per_second": 10.33, "states": ["length", "length", "length", "length", "length", "length", "length", "length"]}
+{"batch": 16, "seconds": 58.42, "tokens": 768, "tokens_per_second": 13.15, "states": ["length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length"]}
+{"batch": 32, "seconds": 102.62, "tokens": 1536, "tokens_per_second": 14.97, "states": ["length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length", "length"]}
+{"together": 1, "seconds": 13.05, "tokens": 80, "tokens_per_second": 6.13, "states": ["length"], "same_text_as_before": true, "errors": [], "rss_mb": [10110.0, 10124.7]}
+{"together": 4, "seconds": 29.55, "tokens": 320, "tokens_per_second": 10.83, "states": ["length", "length", "length", "length"], "same_text_as_before": true, "errors": [], "rss_mb": [13539.2, 13539.2]}
+{"together": 8, "seconds": 49.43, "tokens": 640, "tokens_per_second": 12.95, "states": ["length", "length", "length", "length", "length", "length", "length", "length"], "same_text_as_before": true, "errors": [], "rss_mb": [13755.4, 13762.8]}
+{"together": 1, "seconds": 47.23, "tokens": 300, "tokens_per_second": 6.35, "states": ["length"], "same_text_as_before": true, "errors": [], "rss_mb": [13410.8, 13410.8]}
+{"together": 8, "seconds": 147.05, "tokens": 2400, "tokens_per_second": 16.32, "states": ["length", "length", "length", "length", "length", "length", "length", "length"], "same_text_as_before": true, "errors": [], "rss_mb": [13797.3, 13810.3]}

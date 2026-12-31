@@ -1,0 +1,118 @@
+{
+ "model": "/home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram",
+ "tier": "avx512",
+ "rows": [
+  {
+   "batch": 1,
+   "seconds": 13.64,
+   "tokens": 48,
+   "tokens_per_second": 3.52,
+   "states": [
+    "length"
+   ]
+  },
+  {
+   "batch": 2,
+   "seconds": 14.22,
+   "tokens": 96,
+   "tokens_per_second": 6.75,
+   "states": [
+    "length",
+    "length"
+   ]
+  },
+  {
+   "batch": 4,
+   "seconds": 23.44,
+   "tokens": 192,
+   "tokens_per_second": 8.19,
+   "states": [
+    "length",
+    "length",
+    "length",
+    "length"
+   ]
+  },
+  {
+   "batch": 8,
+   "seconds": 37.16,
+   "tokens": 384,
+   "tokens_per_second": 10.33,
+   "states": [
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length"
+   ]
+  },
+  {
+   "batch": 16,
+   "seconds": 58.42,
+   "tokens": 768,
+   "tokens_per_second": 13.15,
+   "states": [
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length"
+   ]
+  },
+  {
+   "batch": 32,
+   "seconds": 102.62,
+   "tokens": 1536,
+   "tokens_per_second": 14.97,
+   "states": [
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length",
+    "length"
+   ]
+  }
+ ],
+ "sample": "Il motore a scoppio è un motore termico in cui la combustione di una miscela di carburante e aria avviene all'interno della camera di combustione, producendo gas ad alta pressione che spingono i pistoni"
+}
