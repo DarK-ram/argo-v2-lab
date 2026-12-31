@@ -18,3 +18,6 @@ total 17775008
 presi i risultati di 25-veri-fit: 13 file
 presi i risultati di 20-calibra: 13 file
 nel ramo results non c'e' lunghi-fit
+naturale/base/giri/03/813                 1017 token,   3153 s
+naturale/base/giri/09/813                 2304 token,   3268 s
+naturale/base/giri/04/813                 3812 token,   3460 s
