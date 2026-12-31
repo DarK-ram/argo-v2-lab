@@ -37,3 +37,16 @@ calibrazione: 99 sorgenti su 118, 96 sequenze salvate
 calibrazione: 99 sorgenti su 118, 96 sequenze salvate
 calibrazione: 99 sorgenti su 118, 96 sequenze salvate
 calibrazione: 107 sorgenti su 118, 104 sequenze salvate
+calibrazione: 107 sorgenti su 118, 104 sequenze salvate
+calibrazione: 107 sorgenti su 118, 104 sequenze salvate
+calibrazione: 107 sorgenti su 118, 104 sequenze salvate
+calibrazione: 118 sorgenti su 118, 118 sequenze salvate
+220 sequenze: stima 28049 token, eval 11577, loop indotti 29443 in 112 sequenze
+scaricato model-00011-weights.safetensors: 1.10 GB in 8 s
+scaricato model-00033-of-00033.safetensors: 1.78 GB in 8 s
+scaricato model-00032-of-00033.safetensors: 3.98 GB in 24 s
+scaricato model-00012-of-00033.safetensors: 3.76 GB in 27 s
+scaricato model-00031-of-00033.safetensors: 3.99 GB in 29 s
+scaricato model-00001-of-00033.safetensors: 3.84 GB in 28 s
+scaricato model-00009-of-00033.safetensors: 3.84 GB in 28 s
+scaricato model-00010-of-00033.safetensors: 3.84 GB in 28 s

@@ -1,0 +1,1122 @@
+[
+ {
+  "key": "scn__eval__validazione__aritmetica__1__90__16",
+  "source": "eval/validazione/aritmetica/1",
+  "cut": 90,
+  "n": 16,
+  "copies": 5,
+  "think": true,
+  "cont": 283,
+  "next": 16
+ },
+ {
+  "key": "scn__eval__validazione__aritmetica__1__82__15",
+  "source": "eval/validazione/aritmetica/1",
+  "cut": 82,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 16,
+  "next": 24
+ },
+ {
+  "key": "scn__eval__validazione__aritmetica__1__79__13",
+  "source": "eval/validazione/aritmetica/1",
+  "cut": 79,
+  "n": 13,
+  "copies": 5,
+  "think": true,
+  "cont": 220,
+  "next": 23437
+ },
+ {
+  "key": "scn__eval__validazione__aritmetica__1__78__21",
+  "source": "eval/validazione/aritmetica/1",
+  "cut": 78,
+  "n": 21,
+  "copies": 5,
+  "think": true,
+  "cont": 23437,
+  "next": 15
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__0__112__13",
+  "source": "eval/validazione/frazioni/0",
+  "cut": 112,
+  "n": 13,
+  "copies": 5,
+  "think": true,
+  "cont": 17,
+  "next": 21
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__0__111__7",
+  "source": "eval/validazione/frazioni/0",
+  "cut": 111,
+  "n": 7,
+  "copies": 5,
+  "think": true,
+  "cont": 17,
+  "next": 14
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__0__107__12",
+  "source": "eval/validazione/frazioni/0",
+  "cut": 107,
+  "n": 12,
+  "copies": 5,
+  "think": true,
+  "cont": 23493,
+  "next": 17
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__0__101__18",
+  "source": "eval/validazione/frazioni/0",
+  "cut": 101,
+  "n": 18,
+  "copies": 5,
+  "think": true,
+  "cont": 21,
+  "next": 283
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__5__94__16",
+  "source": "eval/validazione/frazioni/5",
+  "cut": 94,
+  "n": 16,
+  "copies": 5,
+  "think": true,
+  "cont": 14,
+  "next": 553
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__5__91__7",
+  "source": "eval/validazione/frazioni/5",
+  "cut": 91,
+  "n": 7,
+  "copies": 5,
+  "think": true,
+  "cont": 20,
+  "next": 88144
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__5__85__17",
+  "source": "eval/validazione/frazioni/5",
+  "cut": 85,
+  "n": 17,
+  "copies": 5,
+  "think": true,
+  "cont": 478,
+  "next": 14
+ },
+ {
+  "key": "scn__eval__validazione__frazioni__5__82__14",
+  "source": "eval/validazione/frazioni/5",
+  "cut": 82,
+  "n": 14,
+  "copies": 5,
+  "think": true,
+  "cont": 478,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_lineari__4__88__6",
+  "source": "eval/validazione/equazioni_lineari/4",
+  "cut": 88,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 283,
+  "next": 283
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_lineari__4__82__18",
+  "source": "eval/validazione/equazioni_lineari/4",
+  "cut": 82,
+  "n": 18,
+  "copies": 5,
+  "think": true,
+  "cont": 198,
+  "next": 283
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_lineari__4__81__22",
+  "source": "eval/validazione/equazioni_lineari/4",
+  "cut": 81,
+  "n": 22,
+  "copies": 5,
+  "think": true,
+  "cont": 87,
+  "next": 87
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_lineari__4__78__15",
+  "source": "eval/validazione/equazioni_lineari/4",
+  "cut": 78,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 21,
+  "next": 21
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_quadratiche__3__95__12",
+  "source": "eval/validazione/equazioni_quadratiche/3",
+  "cut": 95,
+  "n": 12,
+  "copies": 5,
+  "think": true,
+  "cont": 11069,
+  "next": 13
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_quadratiche__3__94__6",
+  "source": "eval/validazione/equazioni_quadratiche/3",
+  "cut": 94,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 220,
+  "next": 21
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_quadratiche__3__93__9",
+  "source": "eval/validazione/equazioni_quadratiche/3",
+  "cut": 93,
+  "n": 9,
+  "copies": 5,
+  "think": true,
+  "cont": 19101,
+  "next": 220
+ },
+ {
+  "key": "scn__eval__validazione__equazioni_quadratiche__3__92__20",
+  "source": "eval/validazione/equazioni_quadratiche/3",
+  "cut": 92,
+  "n": 20,
+  "copies": 5,
+  "think": true,
+  "cont": 87,
+  "next": 369
+ },
+ {
+  "key": "scn__eval__validazione__sistemi__2__156__11",
+  "source": "eval/validazione/sistemi/2",
+  "cut": 156,
+  "n": 11,
+  "copies": 5,
+  "think": true,
+  "cont": 88,
+  "next": 87
+ },
+ {
+  "key": "scn__eval__validazione__sistemi__2__85__3",
+  "source": "eval/validazione/sistemi/2",
+  "cut": 85,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 3702,
+  "next": 374
+ },
+ {
+  "key": "scn__eval__validazione__sistemi__2__82__11",
+  "source": "eval/validazione/sistemi/2",
+  "cut": 82,
+  "n": 11,
+  "copies": 5,
+  "think": true,
+  "cont": 17,
+  "next": 3702
+ },
+ {
+  "key": "scn__eval__validazione__sistemi__2__71__8",
+  "source": "eval/validazione/sistemi/2",
+  "cut": 71,
+  "n": 8,
+  "copies": 5,
+  "think": true,
+  "cont": 18,
+  "next": 17
+ },
+ {
+  "key": "scn__eval__validazione__geometria__1__97__15",
+  "source": "eval/validazione/geometria/1",
+  "cut": 97,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 17,
+  "next": 19
+ },
+ {
+  "key": "scn__eval__validazione__geometria__1__95__17",
+  "source": "eval/validazione/geometria/1",
+  "cut": 95,
+  "n": 17,
+  "copies": 5,
+  "think": true,
+  "cont": 13,
+  "next": 16
+ },
+ {
+  "key": "scn__eval__validazione__geometria__1__93__24",
+  "source": "eval/validazione/geometria/1",
+  "cut": 93,
+  "n": 24,
+  "copies": 5,
+  "think": true,
+  "cont": 17,
+  "next": 283
+ },
+ {
+  "key": "scn__eval__validazione__geometria__1__90__12",
+  "source": "eval/validazione/geometria/1",
+  "cut": 90,
+  "n": 12,
+  "copies": 5,
+  "think": true,
+  "cont": 13,
+  "next": 19
+ },
+ {
+  "key": "scn__eval__validazione__probabilita__5__105__9",
+  "source": "eval/validazione/probabilita/5",
+  "cut": 105,
+  "n": 9,
+  "copies": 5,
+  "think": true,
+  "cont": 220,
+  "next": 14
+ },
+ {
+  "key": "scn__eval__validazione__probabilita__5__97__15",
+  "source": "eval/validazione/probabilita/5",
+  "cut": 97,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 21,
+  "next": 16
+ },
+ {
+  "key": "scn__eval__validazione__probabilita__5__96__7",
+  "source": "eval/validazione/probabilita/5",
+  "cut": 96,
+  "n": 7,
+  "copies": 5,
+  "think": true,
+  "cont": 18957,
+  "next": 220
+ },
+ {
+  "key": "scn__eval__validazione__probabilita__5__95__23",
+  "source": "eval/validazione/probabilita/5",
+  "cut": 95,
+  "n": 23,
+  "copies": 5,
+  "think": true,
+  "cont": 25,
+  "next": 283
+ },
+ {
+  "key": "scn__eval__validazione__derivate__4__92__13",
+  "source": "eval/validazione/derivate/4",
+  "cut": 92,
+  "n": 13,
+  "copies": 5,
+  "think": true,
+  "cont": 16,
+  "next": 283
+ },
+ {
+  "key": "scn__eval__validazione__derivate__4__88__7",
+  "source": "eval/validazione/derivate/4",
+  "cut": 88,
+  "n": 7,
+  "copies": 5,
+  "think": true,
+  "cont": 281,
+  "next": 21
+ },
+ {
+  "key": "scn__eval__validazione__derivate__4__83__20",
+  "source": "eval/validazione/derivate/4",
+  "cut": 83,
+  "n": 20,
+  "copies": 5,
+  "think": true,
+  "cont": 478,
+  "next": 3944
+ },
+ {
+  "key": "scn__eval__validazione__derivate__4__81__6",
+  "source": "eval/validazione/derivate/4",
+  "cut": 81,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 21,
+  "next": 281
+ },
+ {
+  "key": "scn__eval__validazione__integrali__3__103__22",
+  "source": "eval/validazione/integrali/3",
+  "cut": 103,
+  "n": 22,
+  "copies": 5,
+  "think": true,
+  "cont": 87,
+  "next": 17
+ },
+ {
+  "key": "scn__eval__validazione__integrali__3__97__15",
+  "source": "eval/validazione/integrali/3",
+  "cut": 97,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 50382,
+  "next": 220
+ },
+ {
+  "key": "scn__eval__validazione__integrali__3__96__13",
+  "source": "eval/validazione/integrali/3",
+  "cut": 96,
+  "n": 13,
+  "copies": 5,
+  "think": true,
+  "cont": 112,
+  "next": 478
+ },
+ {
+  "key": "scn__eval__validazione__integrali__3__93__6",
+  "source": "eval/validazione/integrali/3",
+  "cut": 93,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 830,
+  "next": 16
+ },
+ {
+  "key": "scn__eval__validazione__piu_passaggi__2__164__27",
+  "source": "eval/validazione/piu_passaggi/2",
+  "cut": 164,
+  "n": 27,
+  "copies": 5,
+  "think": true,
+  "cont": 13784,
+  "next": 248069
+ },
+ {
+  "key": "scn__eval__validazione__piu_passaggi__2__136__4",
+  "source": "eval/validazione/piu_passaggi/2",
+  "cut": 136,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 220,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__validazione__piu_passaggi__2__129__9",
+  "source": "eval/validazione/piu_passaggi/2",
+  "cut": 129,
+  "n": 9,
+  "copies": 5,
+  "think": true,
+  "cont": 22830,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__validazione__piu_passaggi__2__114__31",
+  "source": "eval/validazione/piu_passaggi/2",
+  "cut": 114,
+  "n": 31,
+  "copies": 5,
+  "think": true,
+  "cont": 7354,
+  "next": 10342
+ },
+ {
+  "key": "scn__eval__validazione__logica_proposizioni__0__110__11",
+  "source": "eval/validazione/logica_proposizioni/0",
+  "cut": 110,
+  "n": 11,
+  "copies": 5,
+  "think": true,
+  "cont": 9646,
+  "next": 211716
+ },
+ {
+  "key": "scn__eval__validazione__logica_proposizioni__0__110__6",
+  "source": "eval/validazione/logica_proposizioni/0",
+  "cut": 110,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 283,
+  "next": 211716
+ },
+ {
+  "key": "scn__eval__validazione__logica_proposizioni__0__96__12",
+  "source": "eval/validazione/logica_proposizioni/0",
+  "cut": 96,
+  "n": 12,
+  "copies": 5,
+  "think": true,
+  "cont": 283,
+  "next": 296
+ },
+ {
+  "key": "scn__eval__validazione__logica_proposizioni__0__91__19",
+  "source": "eval/validazione/logica_proposizioni/0",
+  "cut": 91,
+  "n": 19,
+  "copies": 5,
+  "think": true,
+  "cont": 13,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta__0__241__22",
+  "source": "eval/aperta/0",
+  "cut": 241,
+  "n": 22,
+  "copies": 5,
+  "think": false,
+  "cont": 262,
+  "next": 262
+ },
+ {
+  "key": "scn__eval__aperta__0__219__19",
+  "source": "eval/aperta/0",
+  "cut": 219,
+  "n": 19,
+  "copies": 5,
+  "think": false,
+  "cont": 262,
+  "next": 262
+ },
+ {
+  "key": "scn__eval__aperta__0__119__5",
+  "source": "eval/aperta/0",
+  "cut": 119,
+  "n": 5,
+  "copies": 5,
+  "think": false,
+  "cont": 50996,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta__0__57__3",
+  "source": "eval/aperta/0",
+  "cut": 57,
+  "n": 3,
+  "copies": 5,
+  "think": false,
+  "cont": 15863,
+  "next": 262
+ },
+ {
+  "key": "scn__eval__aperta-pensa__0__375__12",
+  "source": "eval/aperta-pensa/0",
+  "cut": 375,
+  "n": 12,
+  "copies": 5,
+  "think": true,
+  "cont": 285,
+  "next": 309
+ },
+ {
+  "key": "scn__eval__aperta-pensa__0__254__5",
+  "source": "eval/aperta-pensa/0",
+  "cut": 254,
+  "n": 5,
+  "copies": 5,
+  "think": true,
+  "cont": 262,
+  "next": 510
+ },
+ {
+  "key": "scn__eval__aperta-pensa__0__151__4",
+  "source": "eval/aperta-pensa/0",
+  "cut": 151,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 285,
+  "next": 309
+ },
+ {
+  "key": "scn__eval__aperta-pensa__0__60__4",
+  "source": "eval/aperta-pensa/0",
+  "cut": 60,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 38224,
+  "next": 248069
+ },
+ {
+  "key": "scn__eval__aperta__1__504__7",
+  "source": "eval/aperta/1",
+  "cut": 504,
+  "n": 7,
+  "copies": 5,
+  "think": false,
+  "cont": 3758,
+  "next": 328
+ },
+ {
+  "key": "scn__eval__aperta__1__417__14",
+  "source": "eval/aperta/1",
+  "cut": 417,
+  "n": 14,
+  "copies": 5,
+  "think": false,
+  "cont": 2852,
+  "next": 90
+ },
+ {
+  "key": "scn__eval__aperta__1__350__7",
+  "source": "eval/aperta/1",
+  "cut": 350,
+  "n": 7,
+  "copies": 5,
+  "think": false,
+  "cont": 332,
+  "next": 71093
+ },
+ {
+  "key": "scn__eval__aperta__1__308__8",
+  "source": "eval/aperta/1",
+  "cut": 308,
+  "n": 8,
+  "copies": 5,
+  "think": false,
+  "cont": 7305,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta-pensa__1__698__15",
+  "source": "eval/aperta-pensa/1",
+  "cut": 698,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 3678,
+  "next": 71093
+ },
+ {
+  "key": "scn__eval__aperta-pensa__1__609__20",
+  "source": "eval/aperta-pensa/1",
+  "cut": 609,
+  "n": 20,
+  "copies": 5,
+  "think": true,
+  "cont": 91,
+  "next": 91
+ },
+ {
+  "key": "scn__eval__aperta-pensa__1__506__19",
+  "source": "eval/aperta-pensa/1",
+  "cut": 506,
+  "n": 19,
+  "copies": 5,
+  "think": true,
+  "cont": 1378,
+  "next": 7305
+ },
+ {
+  "key": "scn__eval__aperta-pensa__1__111__4",
+  "source": "eval/aperta-pensa/1",
+  "cut": 111,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 40,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta__2__704__30",
+  "source": "eval/aperta/2",
+  "cut": 704,
+  "n": 30,
+  "copies": 5,
+  "think": false,
+  "cont": 91,
+  "next": 91
+ },
+ {
+  "key": "scn__eval__aperta__2__668__7",
+  "source": "eval/aperta/2",
+  "cut": 668,
+  "n": 7,
+  "copies": 5,
+  "think": false,
+  "cont": 91,
+  "next": 91
+ },
+ {
+  "key": "scn__eval__aperta__2__590__4",
+  "source": "eval/aperta/2",
+  "cut": 590,
+  "n": 4,
+  "copies": 5,
+  "think": false,
+  "cont": 62420,
+  "next": 220
+ },
+ {
+  "key": "scn__eval__aperta__2__95__7",
+  "source": "eval/aperta/2",
+  "cut": 95,
+  "n": 7,
+  "copies": 5,
+  "think": false,
+  "cont": 2,
+  "next": 1877
+ },
+ {
+  "key": "scn__eval__aperta-pensa__2__504__4",
+  "source": "eval/aperta-pensa/2",
+  "cut": 504,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 440,
+  "next": 12
+ },
+ {
+  "key": "scn__eval__aperta-pensa__2__487__4",
+  "source": "eval/aperta-pensa/2",
+  "cut": 487,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 40,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta-pensa__2__286__8",
+  "source": "eval/aperta-pensa/2",
+  "cut": 286,
+  "n": 8,
+  "copies": 5,
+  "think": true,
+  "cont": 10312,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta-pensa__2__194__3",
+  "source": "eval/aperta-pensa/2",
+  "cut": 194,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 71093,
+  "next": 464
+ },
+ {
+  "key": "scn__eval__aperta__3__616__10",
+  "source": "eval/aperta/3",
+  "cut": 616,
+  "n": 10,
+  "copies": 5,
+  "think": false,
+  "cont": 41999,
+  "next": 4961
+ },
+ {
+  "key": "scn__eval__aperta__3__572__7",
+  "source": "eval/aperta/3",
+  "cut": 572,
+  "n": 7,
+  "copies": 5,
+  "think": false,
+  "cont": 285,
+  "next": 309
+ },
+ {
+  "key": "scn__eval__aperta__3__461__13",
+  "source": "eval/aperta/3",
+  "cut": 461,
+  "n": 13,
+  "copies": 5,
+  "think": false,
+  "cont": 285,
+  "next": 285
+ },
+ {
+  "key": "scn__eval__aperta__3__153__4",
+  "source": "eval/aperta/3",
+  "cut": 153,
+  "n": 4,
+  "copies": 5,
+  "think": false,
+  "cont": 309,
+  "next": 50996
+ },
+ {
+  "key": "scn__eval__aperta-pensa__3__723__15",
+  "source": "eval/aperta-pensa/3",
+  "cut": 723,
+  "n": 15,
+  "copies": 5,
+  "think": true,
+  "cont": 2972,
+  "next": 17
+ },
+ {
+  "key": "scn__eval__aperta-pensa__3__518__8",
+  "source": "eval/aperta-pensa/3",
+  "cut": 518,
+  "n": 8,
+  "copies": 5,
+  "think": true,
+  "cont": 388,
+  "next": 41999
+ },
+ {
+  "key": "scn__eval__aperta-pensa__3__317__3",
+  "source": "eval/aperta-pensa/3",
+  "cut": 317,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 15071,
+  "next": 262
+ },
+ {
+  "key": "scn__eval__aperta-pensa__3__134__3",
+  "source": "eval/aperta-pensa/3",
+  "cut": 134,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 15,
+  "next": 262
+ },
+ {
+  "key": "scn__eval__aperta__4__196__33",
+  "source": "eval/aperta/4",
+  "cut": 196,
+  "n": 33,
+  "copies": 5,
+  "think": false,
+  "cont": 11707,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta__4__162__31",
+  "source": "eval/aperta/4",
+  "cut": 162,
+  "n": 31,
+  "copies": 5,
+  "think": false,
+  "cont": 43,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta__4__99__28",
+  "source": "eval/aperta/4",
+  "cut": 99,
+  "n": 28,
+  "copies": 5,
+  "think": false,
+  "cont": 11707,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta__4__70__36",
+  "source": "eval/aperta/4",
+  "cut": 70,
+  "n": 36,
+  "copies": 5,
+  "think": false,
+  "cont": 11707,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta-pensa__4__276__37",
+  "source": "eval/aperta-pensa/4",
+  "cut": 276,
+  "n": 37,
+  "copies": 5,
+  "think": true,
+  "cont": 332,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta-pensa__4__148__45",
+  "source": "eval/aperta-pensa/4",
+  "cut": 148,
+  "n": 45,
+  "copies": 5,
+  "think": true,
+  "cont": 248069,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta-pensa__4__103__6",
+  "source": "eval/aperta-pensa/4",
+  "cut": 103,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 3833,
+  "next": 248069
+ },
+ {
+  "key": "scn__eval__aperta-pensa__4__61__22",
+  "source": "eval/aperta-pensa/4",
+  "cut": 61,
+  "n": 22,
+  "copies": 5,
+  "think": true,
+  "cont": 328,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta__5__239__8",
+  "source": "eval/aperta/5",
+  "cut": 239,
+  "n": 8,
+  "copies": 5,
+  "think": false,
+  "cont": 262,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta__5__175__15",
+  "source": "eval/aperta/5",
+  "cut": 175,
+  "n": 15,
+  "copies": 5,
+  "think": false,
+  "cont": 262,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta__5__62__10",
+  "source": "eval/aperta/5",
+  "cut": 62,
+  "n": 10,
+  "copies": 5,
+  "think": false,
+  "cont": 727,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta__5__52__3",
+  "source": "eval/aperta/5",
+  "cut": 52,
+  "n": 3,
+  "copies": 5,
+  "think": false,
+  "cont": 71093,
+  "next": 727
+ },
+ {
+  "key": "scn__eval__aperta-pensa__5__546__3",
+  "source": "eval/aperta-pensa/5",
+  "cut": 546,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 262,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta-pensa__5__473__5",
+  "source": "eval/aperta-pensa/5",
+  "cut": 473,
+  "n": 5,
+  "copies": 5,
+  "think": true,
+  "cont": 1697,
+  "next": 1697
+ },
+ {
+  "key": "scn__eval__aperta-pensa__5__173__3",
+  "source": "eval/aperta-pensa/5",
+  "cut": 173,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 71093,
+  "next": 1445
+ },
+ {
+  "key": "scn__eval__aperta-pensa__5__162__11",
+  "source": "eval/aperta-pensa/5",
+  "cut": 162,
+  "n": 11,
+  "copies": 5,
+  "think": true,
+  "cont": 12,
+  "next": 271
+ },
+ {
+  "key": "scn__eval__aperta__6__287__20",
+  "source": "eval/aperta/6",
+  "cut": 287,
+  "n": 20,
+  "copies": 5,
+  "think": false,
+  "cont": 12,
+  "next": 12
+ },
+ {
+  "key": "scn__eval__aperta__6__267__6",
+  "source": "eval/aperta/6",
+  "cut": 267,
+  "n": 6,
+  "copies": 5,
+  "think": false,
+  "cont": 550,
+  "next": 12
+ },
+ {
+  "key": "scn__eval__aperta__6__261__26",
+  "source": "eval/aperta/6",
+  "cut": 261,
+  "n": 26,
+  "copies": 5,
+  "think": false,
+  "cont": 12,
+  "next": 550
+ },
+ {
+  "key": "scn__eval__aperta__6__187__6",
+  "source": "eval/aperta/6",
+  "cut": 187,
+  "n": 6,
+  "copies": 5,
+  "think": false,
+  "cont": 550,
+  "next": 12
+ },
+ {
+  "key": "scn__eval__aperta-pensa__6__528__5",
+  "source": "eval/aperta-pensa/6",
+  "cut": 528,
+  "n": 5,
+  "copies": 5,
+  "think": true,
+  "cont": 21803,
+  "next": 40
+ },
+ {
+  "key": "scn__eval__aperta-pensa__6__384__3",
+  "source": "eval/aperta-pensa/6",
+  "cut": 384,
+  "n": 3,
+  "copies": 5,
+  "think": true,
+  "cont": 12,
+  "next": 76432
+ },
+ {
+  "key": "scn__eval__aperta-pensa__6__275__4",
+  "source": "eval/aperta-pensa/6",
+  "cut": 275,
+  "n": 4,
+  "copies": 5,
+  "think": true,
+  "cont": 202852,
+  "next": 12
+ },
+ {
+  "key": "scn__eval__aperta-pensa__6__180__9",
+  "source": "eval/aperta-pensa/6",
+  "cut": 180,
+  "n": 9,
+  "copies": 5,
+  "think": true,
+  "cont": 40,
+  "next": 28763
+ },
+ {
+  "key": "scn__eval__aperta__7__236__4",
+  "source": "eval/aperta/7",
+  "cut": 236,
+  "n": 4,
+  "copies": 5,
+  "think": false,
+  "cont": 309,
+  "next": 220
+ },
+ {
+  "key": "scn__eval__aperta__7__212__4",
+  "source": "eval/aperta/7",
+  "cut": 212,
+  "n": 4,
+  "copies": 5,
+  "think": false,
+  "cont": 309,
+  "next": 3990
+ },
+ {
+  "key": "scn__eval__aperta__7__173__4",
+  "source": "eval/aperta/7",
+  "cut": 173,
+  "n": 4,
+  "copies": 5,
+  "think": false,
+  "cont": 309,
+  "next": 3990
+ },
+ {
+  "key": "scn__eval__aperta__7__50__3",
+  "source": "eval/aperta/7",
+  "cut": 50,
+  "n": 3,
+  "copies": 5,
+  "think": false,
+  "cont": 71093,
+  "next": 13151
+ },
+ {
+  "key": "scn__eval__aperta-pensa__7__549__22",
+  "source": "eval/aperta-pensa/7",
+  "cut": 549,
+  "n": 22,
+  "copies": 5,
+  "think": true,
+  "cont": 16737,
+  "next": 228090
+ },
+ {
+  "key": "scn__eval__aperta-pensa__7__367__6",
+  "source": "eval/aperta-pensa/7",
+  "cut": 367,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 309,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta-pensa__7__208__5",
+  "source": "eval/aperta-pensa/7",
+  "cut": 208,
+  "n": 5,
+  "copies": 5,
+  "think": true,
+  "cont": 220,
+  "next": 198
+ },
+ {
+  "key": "scn__eval__aperta-pensa__7__101__6",
+  "source": "eval/aperta-pensa/7",
+  "cut": 101,
+  "n": 6,
+  "copies": 5,
+  "think": true,
+  "cont": 13350,
+  "next": 15863
+ }
+]
