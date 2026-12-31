@@ -61,3 +61,11 @@ total 17724788
  46/118 fit/aperta/6                                 length   700 token, 737 righe, 5.69 tok/s
  47/118 fit/aperta-pensa/6                           length   700 token, 736 righe, 5.73 tok/s
  48/118 fit/aperta/7                                 length   700 token, 747 righe, 5.9 tok/s
+ 49/118 fit/aperta/8                                 stop     430 token, 464 righe, 5.56 tok/s
+ 50/118 fit/aperta-pensa/8                           length   700 token, 733 righe, 5.63 tok/s
+ 51/118 fit/aperta/9                                 stop     323 token, 359 righe, 5.23 tok/s
+ 52/118 fit/aperta/10                                stop     196 token, 235 righe, 5.0 tok/s
+ 53/118 fit/aperta-pensa/10                          stop     454 token, 492 righe, 5.52 tok/s
+ 54/118 fit/aperta/11                                length   700 token, 739 righe, 7.24 tok/s
+ 55/118 fit/aperta/12                                length   700 token, 739 righe, 5.97 tok/s
+ 56/118 fit/aperta-pensa/12                          length   700 token, 738 righe, 6.07 tok/s
