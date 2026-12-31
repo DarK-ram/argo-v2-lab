@@ -1,0 +1,53 @@
+Qwen/Qwen4-35B-A3B: 55 file, 113.7 GB, sha c93e56b88723044caa5fb44d752795e41f7a0cc8, licenza apache-2.0, base None, libreria transformers, tag ['transformers', 'safetensors', 'qwen4_moe', 'image-text-to-text', 'license:apache-2.0', 'eval-results', 'endpoints_compatible', 'deploy:azure', 'region:us']
+       3.99 GB  model-00031-of-00033.safetensors
+       3.98 GB  model-00032-of-00033.safetensors
+       3.84 GB  model-00009-of-00033.safetensors
+       3.84 GB  model-00010-of-00033.safetensors
+       3.84 GB  model-00002-of-00033.safetensors
+       3.84 GB  model-00003-of-00033.safetensors
+       3.84 GB  model-00004-of-00033.safetensors
+       3.84 GB  model-00005-of-00033.safetensors
+       3.84 GB  model-00006-of-00033.safetensors
+       3.84 GB  model-00007-of-00033.safetensors
+       3.84 GB  model-00008-of-00033.safetensors
+       3.84 GB  model-00001-of-00033.safetensors
+ukisai/Swift-Qwen4-35B-A3B: 58 file, 113.7 GB, sha 1b5a2e9eaf9d57d36a89038e9dfcf17cf603e10f, licenza apache-2.0, base Qwen/Qwen4-35B-A3B, libreria transformers, tag ['transformers', 'safetensors', 'qwen4_moe', 'image-text-to-text', 'qwen4', 'moe', 'reasoning', 'efficient-thinking', 'token-efficient', 'post-training', 'agentic', 'terminal-bench', 'arxiv:2608.07935', 'arxiv:2611.11901', 'base_model:Qwen/Qwen4-35B-A3B', 'base_model:finetune:Qwen/Qwen4-35B-A3B', 'license:apache-2.0', 'endpoints_compatible', 'region:us']
+       3.99 GB  model-00031-of-00033.safetensors
+       3.98 GB  model-00032-of-00033.safetensors
+       3.84 GB  model-00009-of-00033.safetensors
+       3.84 GB  model-00010-of-00033.safetensors
+       3.84 GB  model-00002-of-00033.safetensors
+       3.84 GB  model-00003-of-00033.safetensors
+       3.84 GB  model-00004-of-00033.safetensors
+       3.84 GB  model-00005-of-00033.safetensors
+       3.84 GB  model-00006-of-00033.safetensors
+       3.84 GB  model-00007-of-00033.safetensors
+       3.84 GB  model-00008-of-00033.safetensors
+       3.84 GB  model-00001-of-00033.safetensors
+zerodram/Swift-Qwen4-35B-A3B-ZeroDRAM: 5 file, 0.2 GB, sha 1fda8db7876184c59cd202595b8d7b6af94359ae, licenza apache-2.0, base ukisai/Swift-Qwen4-35B-A3B, libreria zerodram, tag ['zerodram', 'low-memory', 'moe', 'ssd-offload', 'reasoning', 'chat', 'text-generation', 'en', 'zh', 'it', 'fr', 'de', 'es', 'base_model:ukisai/Swift-Qwen4-35B-A3B', 'base_model:quantized:ukisai/Swift-Qwen4-35B-A3B', 'license:apache-2.0', 'region:us']
+       0.10 GB  rank-64/swift-qwen4-35b.zdram
+       0.05 GB  swift-qwen4-35b.zdram
+       0.00 GB  LICENSE
+       0.00 GB  README.md
+       0.00 GB  .gitattributes
+zerodram/Qwen4-35B-A3B-ZeroDRAM: 4 file, 17.8 GB, sha d8c64f19015f95d38b52912bbb6d858a6f484133, licenza apache-2.0, base Qwen/Qwen4-35B-A3B, libreria zerodram, tag ['zerodram', 'low-memory', 'moe', 'ssd-offload', 'reasoning', 'chat', 'text-generation', 'en', 'zh', 'it', 'fr', 'de', 'es', 'base_model:Qwen/Qwen4-35B-A3B', 'base_model:quantized:Qwen/Qwen4-35B-A3B', 'license:apache-2.0', 'region:us']
+      17.76 GB  qwen4-35b.zdram
+       0.00 GB  LICENSE
+       0.00 GB  README.md
+       0.00 GB  .gitattributes
+total 120
+-rw-r--r-- 1 runner runner 16181 Dec 31 10:45 Qwen_Qwen4-35B-A3B.README.md
+-rw-r--r-- 1 runner runner 14909 Dec 31 10:45 Qwen_Qwen4-35B-A3B.api.json
+-rw-r--r-- 1 runner runner  3831 Dec 31 10:45 Qwen_Qwen4-35B-A3B.config.json
+-rw-r--r-- 1 runner runner   201 Dec 31 10:45 Qwen_Qwen4-35B-A3B.generation_config.json
+-rw-r--r-- 1 runner runner  7334 Dec 31 10:45 Qwen_Qwen4-35B-A3B.tokenizer_config.json
+-rw-r--r-- 1 runner runner  3106 Dec 31 10:45 log.txt
+-rw-r--r-- 1 runner runner 16247 Dec 31 10:45 ukisai_Swift-Qwen4-35B-A3B.README.md
+-rw-r--r-- 1 runner runner 12974 Dec 31 10:45 ukisai_Swift-Qwen4-35B-A3B.api.json
+-rw-r--r-- 1 runner runner  3831 Dec 31 10:45 ukisai_Swift-Qwen4-35B-A3B.config.json
+-rw-r--r-- 1 runner runner   201 Dec 31 10:45 ukisai_Swift-Qwen4-35B-A3B.generation_config.json
+-rw-r--r-- 1 runner runner  7334 Dec 31 10:45 ukisai_Swift-Qwen4-35B-A3B.tokenizer_config.json
+-rw-r--r-- 1 runner runner  5225 Dec 31 10:45 zerodram_Qwen4-35B-A3B-ZeroDRAM.README.md
+-rw-r--r-- 1 runner runner  1725 Dec 31 10:45 zerodram_Qwen4-35B-A3B-ZeroDRAM.api.json
+-rw-r--r-- 1 runner runner  3229 Dec 31 10:45 zerodram_Swift-Qwen4-35B-A3B-ZeroDRAM.README.md
+-rw-r--r-- 1 runner runner  1993 Dec 31 10:45 zerodram_Swift-Qwen4-35B-A3B-ZeroDRAM.api.json
