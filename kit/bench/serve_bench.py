@@ -68,7 +68,8 @@ class Server:
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             return dict(state='error', text='', tokens=0, wall_s=round(time.monotonic() - start, 3), error=repr(e)[-300:])
         wall = time.monotonic() - start
-        choice, usage, z = d['choices'][0], d.get('usage', {}), d.get('zerodram', {})
+        choice, usage = d['choices'][0], d.get('usage') or {}
+        z = d.get('zerodram') or usage.get('zerodram') or {}
         message = choice.get('message', {})
         finish = choice.get('finish_reason')
         return dict(state='stop' if finish == 'stop' else finish or '?', answer_text=message.get('content') or '', thoughts_text=message.get('reasoning_content') or '',
@@ -120,6 +121,7 @@ def main():
     p.add_argument('--only'), p.add_argument('--max-items', type=int, default=0), p.add_argument('--extra', default='')
     p.add_argument('--budget-s', type=float, default=0, help='si ferma con ordine dopo tanti secondi: il resto riprende alla prossima esecuzione')
     p.add_argument('--shard', default='0/1', help='i/n: solo le domande con indice ≡ i modulo n')
+    p.add_argument('--raw', action='store_true', help='salva anche la risposta completa del server per la prima domanda')
     a = p.parse_args()
     todo = [i for i in run_bench.items(a.suite) if not a.only or a.only in i['id']]
     todo = todo[:a.max_items] if a.max_items else todo
@@ -129,7 +131,7 @@ def main():
     done = set()
     if a.out.exists():
         done = {(r['id'], r['seed'], r['think']) for r in map(json.loads, open(a.out, encoding='utf-8'))}
-    server, begun, n = Server(a.program, a.model, a.memory, a.extra.split(), str(a.out) + '.server.log'), time.monotonic(), 0
+    server, begun, n, errors = Server(a.program, a.model, a.memory, a.extra.split(), str(a.out) + '.server.log'), time.monotonic(), 0, 0
     try:
         server.ready()
         with a.out.open('a', encoding='utf-8') as file:
@@ -142,6 +144,12 @@ def main():
                             print('tempo finito: il resto alla prossima esecuzione', flush=True)
                             return 3
                         r = server.chat(item['question'], item['think_limit'] if think else item['limit'], seed, a.temperature, think)
+                        errors = errors + 1 if r['state'] == 'error' else 0
+                        if errors >= 3:
+                            print('tre errori di fila, mi fermo:', r.get('error'), flush=True)
+                            return 1
+                        if a.raw and not n:
+                            Path(str(a.out) + '.first.json').write_text(json.dumps(r, ensure_ascii=False, indent=1))
                         if r['state'] != 'error':
                             r.update(judge(item, r, think, a.out.parent / (a.out.stem + '-pagine')))
                             r['thinking_tokens'] = (r.get('usage', {}).get('completion_tokens_details') or {}).get('reasoning_tokens')
