@@ -140,3 +140,26 @@ testo uguale a quello del programma: Counter({True: 90, False: 28}) ; stati: Cou
   3 fit/calibrazione/frazioni/4                    135 token, scenari 12,    140 s
   4 fit/calibrazione/equazioni_lineari/2           101 token, scenari 16,    182 s
   5 fit/calibrazione/equazioni_lineari/4            93 token, scenari 20,    209 s
+  6 fit/calibrazione/equazioni_quadratiche/0       100 token, scenari 24,    244 s
+  7 fit/calibrazione/equazioni_quadratiche/2        99 token, scenari 28,    287 s
+  8 fit/calibrazione/equazioni_quadratiche/4       119 token, scenari 32,    323 s
+  9 fit/calibrazione/sistemi/0                     133 token, scenari 36,    372 s
+ 10 fit/calibrazione/sistemi/2                     107 token, scenari 40,    404 s
+ 11 fit/calibrazione/sistemi/4                     152 token, scenari 44,    447 s
+ 12 fit/calibrazione/geometria/2                   103 token, scenari 48,    480 s
+ 13 fit/calibrazione/geometria/4                   103 token, scenari 52,    523 s
+ 14 fit/calibrazione/probabilita/2                 119 token, scenari 56,    550 s
+ 15 fit/calibrazione/derivate/0                    106 token, scenari 60,    585 s
+ 16 fit/calibrazione/derivate/2                    106 token, scenari 64,    635 s
+ 17 fit/calibrazione/derivate/4                    119 token, scenari 68,    670 s
+ 18 fit/calibrazione/integrali/0                   204 token, scenari 72,    733 s
+ 19 fit/calibrazione/integrali/2                   184 token, scenari 76,    779 s
+ 20 fit/calibrazione/integrali/4                   237 token, scenari 80,    841 s
+ 21 fit/calibrazione/piu_passaggi/0                160 token, scenari 84,    886 s
+ 22 fit/calibrazione/piu_passaggi/2                127 token, scenari 88,    917 s
+ 23 fit/calibrazione/piu_passaggi/4                249 token, scenari 92,    974 s
+ 24 fit/calibrazione/logica_ordine/2               110 token, scenari 96,   1003 s
+ 25 fit/calibrazione/logica_ordine/4               120 token, scenari 100,   1033 s
+ 26 fit/calibrazione/logica_proposizioni/0         118 token, scenari 104,   1058 s
+ 27 fit/calibrazione/logica_proposizioni/2         118 token, scenari 108,   1090 s
+ 28 fit/calibrazione/logica_proposizioni/4         114 token, scenari 112,   1124 s
