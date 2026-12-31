@@ -82,3 +82,5 @@ zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its 
 {"python_chat": "system\nReasoning effort is set to off.\nuser\nCiao, come va?\nassistant\n<think></think>", "plain": "</think>Ciao,! come Tutto va bene, grazie! 😊 E tu, come va stai??", "think": "<think>The user is greeting me in Italian, asking how I'm doing. I should respond warmly in Italian,. asking</think>C", "special": {"<think>": [248068], "</think>": [248069], "<|im_end|>": [248046], "<|im_start|>": [248045], "<|endoftext|>": [248044], "```": [71093], "\n\n": [271]}}
 + rm -f /home/runner/work/argo-v2-lab/argo-v2-lab/out/prova-avvio/prompt-plain.bin /home/runner/work/argo-v2-lab/argo-v2-lab/out/prova-avvio/prompt-think.bin
 + timeout 900 /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram bench /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json
++ tail -1
++ df -h /home/runner/work/argo-v2-lab/argo-v2-lab/_work

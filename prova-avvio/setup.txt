@@ -11,3 +11,4 @@ total 17775008
 -rw-r--r-- 1 runner runner    97894400 Dec 31 13:37 qwen4-35b.sieve
 -rw-r--r-- 1 runner runner 17761206272 Dec 31 13:36 qwen4-35b.zdram
 -rw-r--r-- 1 runner runner    51019136 Dec 31 13:37 swift-qwen4-35b.zdram
+/dev/root       145G   77G   68G  54% /
