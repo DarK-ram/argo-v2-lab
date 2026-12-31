@@ -1,0 +1,91 @@
+{
+ "ref": {
+  "exit_all": {
+   "points": 336,
+   "scenarios": 111,
+   "continues": 0.3392857142857143,
+   "resumes": 0.6785714285714286,
+   "lp_cont": -2.5256272333631284,
+   "lp_next": -0.9486204335290134,
+   "kl_from_clean": 0.8515358519476554
+  },
+  "exit_thought": {
+   "points": 240,
+   "scenarios": 79,
+   "continues": 0.3375,
+   "resumes": 0.625,
+   "lp_cont": -2.5438852837103716,
+   "lp_next": -1.1200288822668896,
+   "kl_from_clean": 0.994353675339695
+  },
+  "exit_answer": {
+   "points": 96,
+   "scenarios": 32,
+   "continues": 0.34375,
+   "resumes": 0.8125,
+   "lp_cont": -2.4799821074950223,
+   "lp_next": -0.5200993116843229,
+   "kl_from_clean": 0.4944912934675561
+  },
+  "normal": {
+   "points": 1120,
+   "kl_mean": 0.0,
+   "kl_p95": 0.0,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  },
+  "wanted": {
+   "points": 193,
+   "kl_mean": 0.0,
+   "kl_p95": 0.0,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  }
+ },
+ "L39r8": {
+  "exit_all": {
+   "points": 336,
+   "scenarios": 111,
+   "continues": 0.33035714285714285,
+   "resumes": 0.6815476190476191,
+   "lp_cont": -2.9011763050484594,
+   "lp_next": -0.9487837070552442,
+   "kl_from_clean": 0.8570287805669545
+  },
+  "exit_thought": {
+   "points": 240,
+   "scenarios": 79,
+   "continues": 0.32083333333333336,
+   "resumes": 0.6333333333333333,
+   "lp_cont": -2.989757966668278,
+   "lp_next": -1.092370028963556,
+   "kl_from_clean": 0.9681239300440437
+  },
+  "exit_answer": {
+   "points": 96,
+   "scenarios": 32,
+   "continues": 0.3541666666666667,
+   "resumes": 0.8020833333333334,
+   "lp_cont": -2.6797221509989115,
+   "lp_next": -0.5898179022844647,
+   "kl_from_clean": 0.5792909068742319
+  },
+  "normal": {
+   "points": 1120,
+   "kl_mean": 6.811694563285408e-05,
+   "kl_p95": 0.00031740533001979853,
+   "same_first": 0.998522940243757,
+   "same_first_sampled": 0.9991071428571429
+  },
+  "wanted": {
+   "points": 193,
+   "kl_mean": 8.874822850768822e-06,
+   "kl_p95": 1.1463327243489209e-05,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  },
+  "spec": "39:r8_l10",
+  "sha256": "8b4a8c54c9b72482a38987d24680387d317b9bf104ffa17a86ccceccaf622863",
+  "bytes": 51412608
+ }
+}

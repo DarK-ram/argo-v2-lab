@@ -14,3 +14,4 @@ total 17724788
 -rw-r--r-- 1 runner runner 17761206272 Dec 31 14:35 qwen4-35b.zdram
 -rw-r--r-- 1 runner runner    51019136 Dec 31 14:36 swift-qwen4-35b.zdram
 presi i risultati di 20-calibra: 13 file
+L39r8 {"exit_all": {"points": 336, "scenarios": 111, "continues": 0.33035714285714285, "resumes": 0.6815476190476191, "lp_cont": -2.9011763050484594, "lp_next": -0.9487837070552442, "kl_from_clean": 0.8570287805669545}, "normal": {"points": 1120, "kl_mean": 6.811694563285408e-05, "kl_p95": 0.00031740533001979853, "same_first": 0.998522940243757, "same_first_sampled": 0.9991071428571429}, "wanted": {"points": 193, "kl_mean": 8.874822850768822e-06, "kl_p95": 1.1463327243489209e-05, "same_first": 1.0, "same_first_sampled": 1.0}, "error": null}
