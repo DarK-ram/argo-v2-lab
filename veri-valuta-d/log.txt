@@ -37,3 +37,15 @@ naturale/swift/giri/20/813                1098 token,   2377 s
 naturale/swift/giri/02/813                1391 token,   2407 s
 naturale/swift/giri/12/813                5886 token,   2528 s
 naturale/swift/giri/26/813                1764 token,   2566 s
+naturale/swift/giri/37/813                1411 token,   2596 s
+naturale/swift/giri/36/813                1530 token,   2628 s
+naturale/swift/giri/35/813                3372 token,   2705 s
+naturale/swift/giri/27/813                4991 token,   2811 s
+naturale/argo1/giri/11/813                1767 token,   2846 s
+naturale/argo1/giri/03/813                1496 token,   2878 s
+naturale/argo1/giri/20/813                1438 token,   2909 s
+naturale/argo1/giri/26/813                1516 token,   2940 s
+naturale/argo1/giri/15/813                3174 token,   3006 s
+naturale/argo1/giri/27/813                2922 token,   3069 s
+naturale/argo1/giri/36/813                2616 token,   3127 s
+naturale/argo1/giri/37/813                1852 token,   3169 s
