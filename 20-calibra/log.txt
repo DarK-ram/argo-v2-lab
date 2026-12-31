@@ -163,3 +163,11 @@ testo uguale a quello del programma: Counter({True: 90, False: 28}) ; stati: Cou
  26 fit/calibrazione/logica_proposizioni/0         118 token, scenari 104,   1058 s
  27 fit/calibrazione/logica_proposizioni/2         118 token, scenari 108,   1090 s
  28 fit/calibrazione/logica_proposizioni/4         114 token, scenari 112,   1124 s
+ 29 fit/aperta/0                                   537 token, scenari 116,   1209 s
+ 30 fit/aperta-pensa/0                             740 token, scenari 120,   1327 s
+ 31 fit/aperta/1                                   736 token, scenari 124,   1462 s
+ 32 fit/aperta/2                                   651 token, scenari 128,   1566 s
+ 33 fit/aperta-pensa/2                             735 token, scenari 132,   1693 s
+ 34 fit/aperta/3                                   735 token, scenari 136,   1797 s
+ 35 fit/aperta/4                                   470 token, scenari 140,   1873 s
+ 36 fit/aperta-pensa/4                             707 token, scenari 144,   2015 s
