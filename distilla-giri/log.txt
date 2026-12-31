@@ -369,3 +369,4 @@ strato 38: errore/insegnante 0.3754, stessa dimensione (mediana) 0.777, spostame
 strato 39: errore/insegnante 0.2066, stessa dimensione (mediana) 0.822, spostamento medio 0.061 dell'errore; resta q31_s2:0.743 q63_s2:0.746 q31_s1:0.727 q63_s1:0.721 k:0.915
 blocco 3 (30-39): scelte {30: 'q31_s1', 31: 'q31_s1', 32: 'q31_s1', 33: 'q31_s1', 34: 'q31_s1', 35: None, 36: 'q31_s1', 37: 'q31_s1', 38: 'q31_s1', 39: 'q31_s1'}, 6203 s
 d31              KL 0.2152 (mediana 0.0006), stesso primo token 0.907, loop: continua 0.363 riprende 0.655 (insegnante 0.348 / 0.652)
+swift64          KL 0.2542 (mediana 0.0009), stesso primo token 0.904, loop: continua 0.330 riprende 0.690 (insegnante 0.348 / 0.652)
