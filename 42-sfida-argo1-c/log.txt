@@ -234,3 +234,29 @@ total 17775008
  155 argo1    sfida-validazione/resti/1                    seme 813         stop        2 token    3.9/s sbagliata 
  156 argo1    sfida-validazione/resti/3                    seme 813         stop        3 token    1.2/s sbagliata 
  157 argo1    sfida-validazione/resti/2                    seme 7           stop        6 token    1.8/s sbagliata 
+ 158 argo1    sfida-validazione/resti/3                    seme 7           stop        3 token    0.9/s sbagliata 
+ 159 argo1    sfida-validazione/integrali_razionali/3      seme 7           length    384 token    2.6/s sbagliata 
+ 160 argo1    sfida-validazione/resti/0                    seme 7           stop       36 token    2.5/s giusta    
+ 161 argo1    sfida-validazione/resti/4                    seme 7           stop        6 token    1.3/s sbagliata 
+ 162 argo1    sfida-validazione/resti/4                    seme 813         stop        6 token    1.0/s sbagliata 
+ 163 argo1    sfida-validazione/resti/0                    seme 813         stop       38 token    1.9/s giusta    
+ 164 argo1    sfida-validazione/integrali_razionali/4      seme 813         length    384 token    2.6/s sbagliata 
+ 165 argo1    sfida-validazione/resti/5                    seme 813         stop       56 token    3.1/s sbagliata 
+ 166 argo1    sfida-validazione/resti/5                    seme 7           stop       56 token    3.1/s sbagliata 
+ 167 argo1    sfida-validazione/integrali_razionali/4      seme 7           length    384 token    2.5/s sbagliata 
+ 168 argo1    sfida-validazione/percentuali/0              seme 813         stop       80 token    2.8/s giusta    
+ 169 argo1    sfida-validazione/percentuali/0              seme 7           stop       87 token    2.9/s giusta    
+ 170 argo1    sfida-validazione/percentuali/1              seme 813         stop      144 token    2.8/s giusta    
+ 171 argo1    sfida-validazione/percentuali/1              seme 7           stop      161 token    2.7/s giusta    
+ 172 argo1    sfida-validazione/percentuali/2              seme 813         stop      178 token    3.0/s giusta    
+ 173 argo1    sfida-validazione/percentuali/4              seme 813         stop      150 token    3.0/s giusta    
+ 174 argo1    sfida-validazione/percentuali/3              seme 813         stop      174 token    2.9/s sbagliata 
+ 175 argo1    sfida-validazione/percentuali/3              seme 7           stop      174 token    3.1/s sbagliata 
+ 176 argo1    sfida-validazione/percentuali/4              seme 7           stop      150 token    3.6/s giusta    
+ 177 argo1    sfida-validazione/percentuali/2              seme 7           stop      279 token    3.4/s giusta    
+ 178 argo1    sfida-validazione/percentuali/5              seme 813         stop      161 token    4.5/s sbagliata 
+ 179 argo1    sfida-validazione/resti/2                    seme 813         length    384 token    3.3/s sbagliata 
+ 180 argo1    sfida-validazione/percentuali/5              seme 7           stop      161 token    6.5/s sbagliata 
+argo1 {'answers': 180, 'graded': 180, 'correct': 35, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 25, 'errors': 0, 'tokens_per_second_median': 2.95, 'tokens_total': 16498}
+   {'prodotti': '0/12', 'potenze_modulo': '0/12', 'sistemi_tre': '0/12', 'conta_multipli': '0/12', 'conta_cifre': '0/12', 'posti_a_sedere': '2/12', 'urna': '9/12', 'successioni': '0/12', 'poligoni': '2/12', 'integrali_razionali': '7/12', 'traccia_codice': '0/12', 'fila_logica': '4/12', 'tavole_di_verita': '1/12', 'resti': '2/12', 'percentuali': '8/12'}
+stato: 0 (3 = tempo finito, da riprendere)
