@@ -108,3 +108,16 @@ total 17775008
   29 argo1    sfida-validazione/fila_logica/0              seme 813   pensa stop      225 token    1.3/s giusta    
   30 argo1    sfida-validazione/integrali_razionali/2      seme 813   pensa stop      588 token    1.4/s giusta    
   31 argo1    sfida-validazione/tavole_di_verita/0         seme 813   pensa stop       59 token    1.2/s sbagliata 
+  32 argo1    sfida-validazione/integrali_razionali/4      seme 813   pensa stop      687 token    1.4/s sbagliata 
+  33 argo1    sfida-validazione/resti/0                    seme 813   pensa stop       84 token    1.6/s giusta    
+  34 argo1    sfida-validazione/poligoni/0                 seme 813   pensa stop     1143 token    1.3/s giusta    
+  35 argo1    sfida-validazione/fila_logica/4              seme 813   pensa stop      458 token    1.4/s sbagliata 
+  36 argo1    sfida-validazione/tavole_di_verita/4         seme 813   pensa stop      443 token    1.4/s giusta    
+  37 argo1    sfida-validazione/resti/2                    seme 813   pensa stop      267 token    1.5/s giusta    
+  38 argo1    sfida-validazione/resti/4                    seme 813   pensa stop      481 token    1.5/s giusta    
+  39 argo1    sfida-validazione/fila_logica/2              seme 813   pensa stop      874 token    1.4/s giusta    
+  40 argo1    sfida-validazione/percentuali/4              seme 813   pensa stop      287 token    1.6/s giusta    
+  41 argo1    sfida-validazione/percentuali/2              seme 813   pensa stop      537 token    1.9/s giusta    
+  42 argo1    sfida-validazione/poligoni/4                 seme 813   pensa stop     1798 token    1.5/s giusta    
+  43 argo1    sfida-validazione/percentuali/0              seme 813   pensa stop     1636 token    2.7/s giusta    
+  44 argo1    sfida-validazione/potenze_modulo/4           seme 813   pensa length   4096 token    1.7/s sbagliata LOOP thinking_paragraphs
