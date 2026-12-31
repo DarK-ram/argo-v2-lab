@@ -18,6 +18,7 @@ cd "$kit"
 step "formato ZDTHIN01 e motore standard" python3 -m unittest -q tests/test_zdthin.py
 step "stima su dati con struttura nota" python3 -m unittest -q tests/test_fit.py
 step "file finale e archivio delle differenze" python3 -m unittest -q tests/test_build.py
+step "calibrazione lunga: blocchi e divisione delle sorgenti" python3 -m unittest -q tests/test_longcal.py
 if [ -f "$lab" ]; then
     step "motore di ricerca contro motore standard" python3 tests/check_capture.py "$standard" "$lab"
     step "catena completa su modello sintetico" python3 tests/check_pipeline.py "$standard" "$lab"
