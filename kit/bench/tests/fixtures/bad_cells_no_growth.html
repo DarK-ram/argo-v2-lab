@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><style>#campo{display:grid;grid-template-columns:repeat(12,20px)}.cella{width:20px;height:20px}.serpente{background:green}.mela{background:red}</style></head>
+<body><p>Punti: <span id="punti">0</span></p><div id="campo"></div><script>
+(function () {
+const lato = 12; let serpente = [30, 29, 28]; let direzione = 1; let mela = 0; let punti = 0;
+const campo = document.getElementById('campo');
+for (let i = 0; i < lato * lato; i++) { const c = document.createElement('div'); c.className = 'cella'; c.id = 'c' + i; campo.appendChild(c); }
+function nuovaMela() { do { mela = Math.floor(Math.random() * lato * lato); } while (serpente.includes(mela)); }
+function disegna() { for (let i = 0; i < lato * lato; i++) document.getElementById('c' + i).className = 'cella' + (serpente.includes(i) ? ' serpente' : i === mela ? ' mela' : ''); }
+function passo() {
+  const testa = serpente[0], x = testa % lato, y = Math.floor(testa / lato);
+  const nx = x + (direzione === 1 ? 1 : direzione === -1 ? -1 : 0), ny = y + (direzione === lato ? 1 : direzione === -lato ? -1 : 0);
+  if (nx < 0 || ny < 0 || nx >= lato || ny >= lato || serpente.includes(ny * lato + nx)) { clearInterval(giro); return; }
+  serpente.unshift(ny * lato + nx);
+  if (ny * lato + nx === mela) { punti++; document.getElementById('punti').textContent = punti; nuovaMela(); }
+  serpente.pop();
+  disegna();
+}
+document.addEventListener('keydown', (e) => { const d = { ArrowUp: -lato, ArrowDown: lato, ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && d !== -direzione) direzione = d; });
+nuovaMela(); disegna(); const giro = setInterval(passo, 150);
+})();
+</script></body></html>

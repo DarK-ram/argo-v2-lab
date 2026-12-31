@@ -289,13 +289,27 @@ export async function check(text, options = {}) {
   let s0 = state();
   out.state_from = s0.from;
   out.state_names = vars.names;
-  if (!s0.snake.length || !s0.food) { out.notes.push('stato del gioco non trovato ne\' nelle variabili ne\' sul canvas'); out.verdict = 'non_verificabile'; return out; }
+  if (!s0.snake.length || !s0.food) {
+    out.runtime_errors.push(...clock.errors.slice(0, 5));
+    out.notes.push('stato del gioco non trovato ne\' nelle variabili ne\' sul canvas');
+    out.verdict = out.runtime_errors.length ? 'fail' : 'non_verificabile'; // una pagina che lancia errori mentre gira e' un gioco rotto
+    return out;
+  }
 
   // Quanto dura un passo e quanto e' lungo: si avanza finche' la testa (o l'insieme delle celle) cambia.
   const key = (s) => JSON.stringify(s.snake.map((c) => [Math.round(c.x), Math.round(c.y)]));
   const tick = () => { const before = key(state()); for (let i = 0; i < 200; i++) { clock.advance(10); if (key(state()) !== before) return true; } return false; };
+  let headLast = false; // nelle variabili la testa e' il primo elemento della lista, o l'ultimo: si vede da quale cambia
   const head = (s, prev) => {
-    if (s.from === 'variabili') return s.snake[0];
+    if (s.from === 'variabili') {
+      if (prev && prev.snake.length && s.snake.length > 1) {
+        const old = new Set(prev.snake.map((c) => `${Math.round(c.x)},${Math.round(c.y)}`));
+        const fresh = (c) => !old.has(`${Math.round(c.x)},${Math.round(c.y)}`);
+        if (fresh(s.snake[s.snake.length - 1]) && !fresh(s.snake[0])) headLast = true;
+        else if (fresh(s.snake[0])) headLast = false;
+      }
+      return s.snake[headLast ? s.snake.length - 1 : 0];
+    }
     if (!prev) return s.snake[s.snake.length - 1];
     const old = new Set(prev.snake.map((c) => `${Math.round(c.x)},${Math.round(c.y)}`));
     return s.snake.find((c) => !old.has(`${Math.round(c.x)},${Math.round(c.y)}`)) || null;
@@ -303,7 +317,7 @@ export async function check(text, options = {}) {
   let prev = state();
   if (!tick()) { out.notes.push('il serpente non si muove'); return out; }
   let cur = state(), h0 = head(prev, null), h1 = head(cur, prev);
-  if (cur.from === 'variabili') h0 = prev.snake[0];
+  if (cur.from === 'variabili') h0 = prev.snake[headLast ? prev.snake.length - 1 : 0];
   let unit = h1 && h0 ? Math.max(Math.abs(h1.x - h0.x), Math.abs(h1.y - h0.y)) : 0;
   if (!unit && cur.from === 'canvas' && cur.snake.length) unit = cur.snake[0].size || 20;
   if (!unit) unit = 1;
@@ -323,7 +337,7 @@ export async function check(text, options = {}) {
   const seen = { x: 0, y: 0 };
   const note = (c) => { if (c) { seen.x = Math.max(seen.x, Math.round(c.x / unit)); seen.y = Math.max(seen.y, Math.round(c.y / unit)); } };
 
-  let pending = null, steps = 0;
+  let pending = null, steps = 0, missed = 0;
   const began = clock.time();
   for (let step = 0; step < 900 && eaten.length < 3; step++) {
     const now = state();
@@ -355,6 +369,8 @@ export async function check(text, options = {}) {
       heading = moved;
     }
     const foodMoved = after.food && (Math.round(after.food.x) !== Math.round(before.food.x) || Math.round(after.food.y) !== Math.round(before.food.y));
+    // La testa e' arrivata sulla casella della mela e non e' successo nulla: la mela non si puo' mangiare (per esempio non sta sulla griglia).
+    if (ha && !foodMoved && Math.round((before.food.x - ha.x) / unit) === 0 && Math.round((before.food.y - ha.y) / unit) === 0 && !(Number.isFinite(after.score) && Number.isFinite(before.score) && after.score > before.score)) missed++;
     // Alcuni giochi allungano il serpente al passo dopo: la lunghezza si giudica un passo piu' tardi, continuando a guidare
     // (un passo alla cieca dopo una mela nell'angolo finirebbe contro il muro per colpa della prova).
     if (pending) {
@@ -366,12 +382,14 @@ export async function check(text, options = {}) {
     if (before.adjacent && (foodMoved || (Number.isFinite(after.score) && Number.isFinite(before.score) && after.score > before.score)))
       pending = { score_before: before.score, score_after: after.score, length_before: before.length, length_after: after.snake.length, food_moved: !!foodMoved };
     if (clock.errors.length > 5) break;
+    if (missed >= 4 && !eaten.length && !pending) break;
   }
   if (pending) eaten.push(pending);
   const pace = steps ? steps / Math.max(1, clock.time() - began) : 0; // passi per millisecondo, con un ciclo solo
   out.runtime_errors.push(...clock.errors.slice(0, 5));
   out.apples_eaten = eaten.length;
   out.growth = eaten;
+  if (!eaten.length && missed >= 4) { out.notes.push(`il serpente e' arrivato ${missed} volte sulla casella della mela senza mangiarla`); out.verdict = 'fail'; return out; }
   if (!eaten.length) { out.notes.push('la prova non e\' riuscita a far mangiare una mela: tasti non riconosciuti o stato letto male'); out.verdict = out.runtime_errors.length ? 'fail' : 'non_verificabile'; return out; }
   const scored = eaten.filter((e) => Number.isFinite(e.score_before) && Number.isFinite(e.score_after));
   out.score_increases = scored.length ? scored.every((e) => e.score_after > e.score_before) : null;

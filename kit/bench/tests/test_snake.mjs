@@ -19,6 +19,12 @@ expect('gioco giusto, variabili globali', await check(fixture('good_globals.html
 expect('gioco giusto in una funzione (dal canvas), dentro una risposta', await check('Ecco:\n\n```html\n' + fixture('good_closure.html') + '\n```\nBuon gioco!'), { verdict: 'pass', score_increases: true, snake_grows: true, state_from: 'canvas' });
 expect('il punteggio non sale', await check(fixture('bad_no_score.html')), { verdict: 'fail', score_increases: false, snake_grows: true });
 expect('il serpente non cresce', await check(fixture('bad_no_growth.html')), { verdict: 'fail', score_increases: true, snake_grows: false });
+expect('campo fatto di celle della pagina, celle numerate, nomi italiani', await check(fixture('good_cells.html')), { verdict: 'pass', score_increases: true, snake_grows: true, state_from: 'variabili' });
+expect('lo stesso con lo stato nascosto in una funzione (dalle classi delle celle)', await check(fixture('good_cells_hidden.html')), { verdict: 'pass', score_increases: true, snake_grows: true, state_from: 'pagina' });
+expect('celle della pagina, il serpente non cresce', await check(fixture('bad_cells_no_growth.html')), { verdict: 'fail', score_increases: true, snake_grows: false });
+expect('il gioco finisce al primo passo (la testa urta se stessa)', await check(fixture('bad_selfhit.html')), { verdict: 'fail', apples_eaten: 0 });
+expect('la mela non sta sulla griglia: non si puo\' mangiare', await check(fixture('bad_offgrid.html')), { verdict: 'fail', apples_eaten: 0 });
+expect('la pagina lancia errori mentre gira', await check(fixture('bad_throws.html')), { verdict: 'fail' });
 expect('errore di sintassi', await check(fixture('bad_syntax.txt')), { verdict: 'fail', js_syntax_ok: false });
 expect('nessuna pagina', await check('Certo! Il gioco del serpente e\' un classico.'), { verdict: 'fail', html_found: false });
 if (extract('```html\n<html>a</html>\n```\n\n```js\nlet x\n```') !== '<html>a</html>\n') { console.log('FAIL extract'); failed++; } else console.log('ok   extract');

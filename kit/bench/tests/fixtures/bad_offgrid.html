@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body><div id="campo"></div><p id="punti">Punti: 0</p><script>
+let serpente = [[200, 200]]; let direzione = 'destra'; let mela = [137, 291]; let punti = 0;
+function muovi() { const t = serpente[serpente.length - 1]; const n = direzione === 'destra' ? [t[0] + 10, t[1]] : direzione === 'sinistra' ? [t[0] - 10, t[1]] : direzione === 'su' ? [t[0], t[1] - 10] : [t[0], t[1] + 10];
+  if (n[0] === mela[0] && n[1] === mela[1]) { punti += 10; document.getElementById('punti').textContent = 'Punti: ' + punti; mela = [Math.floor(Math.random() * 400), Math.floor(Math.random() * 400)]; }
+  serpente.push(n); if (serpente.length > 5) serpente.shift(); }
+document.addEventListener('keydown', (e) => { direzione = {ArrowUp: 'su', ArrowDown: 'giu', ArrowLeft: 'sinistra', ArrowRight: 'destra'}[e.key] || direzione; });
+setInterval(muovi, 200);
+</script></body></html>

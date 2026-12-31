@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><body><div id="gioco"></div><p id="punti">0</p><script>
+const dimensione = 10; let serpente = [5, 5]; let mela = [2, 2]; let punti = 0;
+const gioco = document.getElementById('gioco');
+for (let y = 0; y < dimensione; y++) for (let x = 0; x < dimensione; x++) { const c = document.createElement('div'); c.className = 'cella'; c.id = `cella-${x}-${y}`; gioco.appendChild(c); }
+function muovi() { const coda = serpente.shift(); document.getElementById(`cella-${coda[0]}-${coda[1]}`).classList.remove('serpente'); serpente.push([6, 5]); }
+setInterval(muovi, 200);
+</script></body></html>
