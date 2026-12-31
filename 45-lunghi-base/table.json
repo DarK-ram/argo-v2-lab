@@ -1,0 +1,31 @@
+{
+ "models": {
+  "base": {
+   "naturale": {
+    "runs": 62,
+    "cases": 31,
+    "exits": 0.0,
+    "stuck": 1.0,
+    "closes_thoughts": 0.0,
+    "tokens_mean": 381.7
+   },
+   "indotto": {
+    "runs": 108,
+    "cases": 54,
+    "exits": 0.7685,
+    "stuck": 0.2315,
+    "closes_thoughts": 0.3148,
+    "tokens_mean": 251.1
+   },
+   "tutte": {
+    "runs": 170,
+    "cases": 85,
+    "exits": 0.4882,
+    "stuck": 0.5118,
+    "closes_thoughts": 0.2,
+    "tokens_mean": 298.7
+   }
+  }
+ },
+ "paired": {}
+}
