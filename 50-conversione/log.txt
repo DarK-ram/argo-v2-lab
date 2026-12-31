@@ -1,0 +1,53 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 70 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 0 s
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+runner: 4 core, 15 GB, disco libero 89G,  Intel(R) Xeon(R) 6975P-C
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 16:19 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 16:19 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 16:18 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 16:19 swift-qwen4-35b.zdram
+presi i risultati di 31-insegnante: 11 file
+order of the dimensions: distance 0.0013 at most, to the next ones 0.5824 at least
+4fbf0421ec51c5ce8d06036d58b25130d15156383281f47790a33497cb3395bf {(0, 0): 4} 1 matrici
+scaricato model-00001-of-00033.safetensors: 3.84 GB in 9 s
+scaricato model-00002-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00003-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00004-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00005-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00006-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00007-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00008-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00009-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00010-of-00033.safetensors: 3.84 GB in 17 s
+scaricato model-00011-of-00033.safetensors: 2.56 GB in 16 s
+scaricato model-00032-of-00033.safetensors: 3.98 GB in 14 s
+scaricato model-00033-of-00033.safetensors: 1.78 GB in 8 s
+scaricato model-00011-weights.safetensors: 1.10 GB in 5 s
+scaricato model-00031-of-00033.safetensors: 3.99 GB in 16 s
+scaricato model-00012-of-00033.safetensors: 3.76 GB in 18 s
+scaricato model-00013-of-00033.safetensors: 3.22 GB in 9 s
+order of the dimensions: distance 0.0013 at most, to the next ones 0.5824 at least
+L0m3 {"layer": 0, "effect_reference": 0.20935965694400566, "effect_engine": 0.20844926223128704, "cosine": 0.9892444976029034, "relative_error": 0.14641165935256084, "rows_cosine_median": 0.9900784356906427}
+order of the dimensions: distance 0.0013 at most, to the next ones 0.5824 at least
+424e84e9d5c13352eb52e4ee6c6977a7a23185f79265dd2f6d5d0075d97d8a76 {(0, 1): 4} 1 matrici
+L0m4 {"layer": 0, "effect_reference": 0.20000086134336767, "effect_engine": 0.19989665017110428, "cosine": 0.9998713512601178, "relative_error": 0.01604477830513074, "rows_cosine_median": 0.9999525692120861}
+order of the dimensions: distance 0.0013 at most, to the next ones 0.5824 at least
+4938bc4223ea5e5435f388f7b675f15c845140ca4b7d750f561c4edcb64cd1d2 {(3, 0): 4} 1 matrici
+L3m3 {"layer": 3, "effect_reference": 0.20650547172472478, "effect_engine": 0.2081808209847835, "cosine": 0.9858678187184199, "relative_error": 0.16899551982705896, "rows_cosine_median": 0.9870082551367328}
+order of the dimensions: distance 0.0013 at most, to the next ones 0.5824 at least
+07f52a4b11927a79496c77f0bf7e0852e1c9ba78bde5a00ec948b824ee911e2b {(3, 1): 4} 1 matrici
+L3m4 {"layer": 3, "effect_reference": 0.20000065272373307, "effect_engine": 0.19915295964640753, "cosine": 0.9935837382438, "relative_error": 0.11311983890887956, "rows_cosine_median": 0.9958430392555472}
+CONVERSIONE GIUSTA

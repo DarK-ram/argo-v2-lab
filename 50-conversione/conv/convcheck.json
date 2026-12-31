@@ -1,0 +1,34 @@
+{
+ "L0m3": {
+  "layer": 0,
+  "effect_reference": 0.20935965694400566,
+  "effect_engine": 0.20844926223128704,
+  "cosine": 0.9892444976029034,
+  "relative_error": 0.14641165935256084,
+  "rows_cosine_median": 0.9900784356906427
+ },
+ "L0m4": {
+  "layer": 0,
+  "effect_reference": 0.20000086134336767,
+  "effect_engine": 0.19989665017110428,
+  "cosine": 0.9998713512601178,
+  "relative_error": 0.01604477830513074,
+  "rows_cosine_median": 0.9999525692120861
+ },
+ "L3m3": {
+  "layer": 3,
+  "effect_reference": 0.20650547172472478,
+  "effect_engine": 0.2081808209847835,
+  "cosine": 0.9858678187184199,
+  "relative_error": 0.16899551982705896,
+  "rows_cosine_median": 0.9870082551367328
+ },
+ "L3m4": {
+  "layer": 3,
+  "effect_reference": 0.20000065272373307,
+  "effect_engine": 0.19915295964640753,
+  "cosine": 0.9935837382438,
+  "relative_error": 0.11311983890887956,
+  "rows_cosine_median": 0.9958430392555472
+ }
+}
