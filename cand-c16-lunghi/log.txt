@@ -30,3 +30,6 @@ presi i risultati di 43-giri-argo1: 8 file
   naturale/base/giri/20/813 1735 token, blocco di 13 righe: - "qui ne prend pas le taureau par les cornes..."
    8/170 c16         186 s
   16/170 c16         394 s
+  24/170 c16         644 s
+  32/170 c16         933 s
+  40/170 c16        1191 s
