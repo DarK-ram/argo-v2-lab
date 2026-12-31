@@ -39,9 +39,9 @@ jobs:
           if [ -n "$ONE" ]; then
             names="$ONE"
           elif git cat-file -e "$BEFORE^{commit}" 2> /dev/null; then
-            names=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\([0-9][^/]*\)\.sh$|\1|p')
+            names=$(git diff --name-only --diff-filter=AM -G. "$BEFORE" "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\([0-9][^/]*\)\.sh$|\1|p')
           else
-            names=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\([0-9][^/]*\)\.sh$|\1|p')
+            names=$(git show --name-only --diff-filter=AM -G. --format= "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\([0-9][^/]*\)\.sh$|\1|p')
           fi
           echo "matrix=$(printf '%s\n' $names | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
