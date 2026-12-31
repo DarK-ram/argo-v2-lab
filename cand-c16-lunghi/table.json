@@ -1,0 +1,31 @@
+{
+ "models": {
+  "c16": {
+   "naturale": {
+    "runs": 62,
+    "cases": 31,
+    "exits": 0.0323,
+    "stuck": 0.9677,
+    "closes_thoughts": 0.0,
+    "tokens_mean": 381.7
+   },
+   "indotto": {
+    "runs": 108,
+    "cases": 54,
+    "exits": 0.8611,
+    "stuck": 0.1389,
+    "closes_thoughts": 0.3056,
+    "tokens_mean": 251.1
+   },
+   "tutte": {
+    "runs": 170,
+    "cases": 85,
+    "exits": 0.5588,
+    "stuck": 0.4412,
+    "closes_thoughts": 0.1941,
+    "tokens_mean": 298.7
+   }
+  }
+ },
+ "paired": {}
+}
