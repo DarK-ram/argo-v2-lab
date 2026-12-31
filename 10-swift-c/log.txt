@@ -1,0 +1,77 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 44 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 7763 64-Core Processor
+total 17724792
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:18 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:18 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:18 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 10:19 swift-qwen4-35b.zdram
+   1 swift    validazione/aritmetica/0                     seme 813         stop        4 token    3.9/s sbagliata 
+   2 swift    validazione/aritmetica/0                     seme 813   pensa stop       37 token    7.6/s giusta    
+   3 swift    validazione/aritmetica/1                     seme 813         stop        4 token    5.0/s sbagliata 
+   4 swift    validazione/aritmetica/1                     seme 813   pensa stop       46 token   11.0/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 7333.9,
+  "total_ms": 8112.7,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3610,
+  "bytes_read": 4508814448
+ },
+ "round": false,
+ "first_ms": 7333.9,
+ "total_ms": 8112.7,
+ "experts_read": 3610,
+ "bytes_read": 4508814448,
+ "tokens_per_second": 3.85,
+ "wall_s": 8.114
+}   1 swift    loops/pagina_appunti                         seme 813   pensa stop      979 token    9.6/s -          INTERROTTA
+   2 swift    loops/pagina_appunti                         seme 7     pensa stop     1010 token   10.6/s -          INTERROTTA
+   3 swift    loops/tris                                   seme 813   pensa stop     1745 token   10.4/s -         LOOP consecutive INTERROTTA
+   4 swift    loops/tris                                   seme 7     pensa stop     1797 token   10.1/s -         LOOP consecutive INTERROTTA
+   5 swift    loops/calcolatrice                           seme 813   pensa stop      868 token   10.3/s -          INTERROTTA
+   6 swift    loops/calcolatrice                           seme 7     pensa stop      970 token   10.6/s -         
+   7 swift    loops/orologio                               seme 813   pensa stop      693 token   10.4/s -          INTERROTTA
+   8 swift    loops/orologio                               seme 7     pensa stop      695 token   10.4/s -          INTERROTTA
+   9 swift    loops/elenco_citta                           seme 813   pensa stop      634 token    8.3/s -         
+  10 swift    loops/elenco_citta                           seme 7     pensa stop      642 token    8.3/s -         
+  11 swift    loops/spiega_ricorsione                      seme 813   pensa stop     1323 token    9.3/s -         
+  12 swift    loops/spiega_ricorsione                      seme 7     pensa stop     1244 token    9.1/s -          INTERROTTA
+  13 swift    loops/quicksort                              seme 813   pensa stop      972 token    9.6/s -         
+  14 swift    loops/quicksort                              seme 7     pensa stop     1279 token    9.9/s -         
+  15 swift    loops/lettera                                seme 813   pensa stop      873 token    8.9/s -         
+  16 swift    loops/lettera                                seme 7     pensa stop      755 token    8.6/s -         
+  17 swift    loops/piano_studio                           seme 813   pensa stop     2085 token    9.0/s -         
+  18 swift    loops/piano_studio                           seme 7     pensa stop     1920 token    9.1/s -         
+  19 swift    loops/json_schema                            seme 813   pensa stop     2213 token    9.9/s -         
+  20 swift    loops/json_schema                            seme 7     pensa stop     3180 token   10.2/s -         
+  21 swift    loops/memory                                 seme 813   pensa stop     1314 token   10.3/s -          INTERROTTA
+  22 swift    loops/memory                                 seme 7     pensa stop     1238 token    9.9/s -         
+  23 swift    loops/todo_python                            seme 813   pensa stop     1489 token    9.9/s -         
+  24 swift    loops/todo_python                            seme 7     pensa stop     1763 token   10.4/s -         
+  25 swift    snake                                        seme 813   pensa stop     1454 token    9.7/s -          INTERROTTA
+  26 swift    snake                                        seme 7     pensa stop     1273 token   10.4/s sbagliata  INTERROTTA
+swift {'answers': 26, 'graded': 1, 'correct': 0, 'loops': 2, 'loop_kinds': {'consecutive': 2}, 'engine_stopped': 0, 'premature': 11, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 9.93, 'tokens_total': 34408}
+   {'serpente': '0/1'}
+stato: 0 (3 = tempo finito, da riprendere)
