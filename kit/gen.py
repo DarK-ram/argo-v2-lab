@@ -79,6 +79,9 @@ def generate(model, prompts, limit=256, seed=813, temperature=.2, top_p=.9, top_
         late = budget_s and time.monotonic() - begun > budget_s
         while queue and len(active) < batch and not late:  # una nuova conversazione legge il suo prompt, 256 token per passata
             i = queue.pop(0)
+            if isinstance(prompts[i], dict):  # gia' letta: dict(session, ids, h), per continuare da un punto preparato da chi chiama
+                active.append(dict(i=i, s=prompts[i]['session'], ids=[int(t) for t in prompts[i]['ids']], n=len(prompts[i]['ids']), h=prompts[i]['h']))
+                continue
             ids = [int(t) for t in prompts[i]]
             s = model.session(len(ids) + per(limit, i) + 16)
             for k in range(0, len(ids), 256):
@@ -88,7 +91,8 @@ def generate(model, prompts, limit=256, seed=813, temperature=.2, top_p=.9, top_
             for a in active:
                 finish(a, 'budget')
             for i in queue:
-                out[i] = dict(ids=np.asarray(prompts[i], 'i8'), n_prompt=len(prompts[i]), state='budget')
+                ids = prompts[i]['ids'] if isinstance(prompts[i], dict) else prompts[i]
+                out[i] = dict(ids=np.asarray(ids, 'i8'), n_prompt=len(ids), state='budget')
             break
         tokens, scores = model.select(np.stack([a['h'] for a in active]), top_k, exact=False)
         still = []
