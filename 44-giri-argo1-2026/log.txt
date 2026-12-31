@@ -1,0 +1,81 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 115 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V45 96-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 13:39 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 13:39 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 13:39 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 13:38 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 13:39 swift-qwen4-35b.zdram
+   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    7.0/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token   11.2/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813         stop        4 token   11.8/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token   18.5/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5799.3,
+  "total_ms": 6225.4,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3336,
+  "bytes_read": 4227965040
+ },
+ "round": false,
+ "first_ms": 5799.3,
+ "total_ms": 6225.4,
+ "experts_read": 3336,
+ "bytes_read": 4227965040,
+ "tokens_per_second": 7.04,
+ "wall_s": 6.227,
+ "answer": "625",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "625",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 7621.7,
+ "rss_peak_mb": 7621.7,
+ "model": "argo1",
+ "file": "qwen4-35b-argo.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 argo1    giri/05                                      seme 2026  pensa stop     1590 token    3.4/s -         
+   2 argo1    giri/04                                      seme 2026  pensa stop     2124 token    3.3/s -         LOOP thinking_paragraphs,thinking_blocks
