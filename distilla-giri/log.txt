@@ -328,3 +328,43 @@ blocco 2 (20-29): scelte {20: 'q31_s1', 21: 'q31_s1', 22: 'q31_s1', 23: 'q31_s1'
  43 fit/aperta/9                                   359 token,   675 s
  44 fit/aperta/10                                  235 token,   684 s
  45 fit/aperta-pensa/10                            492 token,   705 s
+ 46 fit/aperta/11                                  739 token,   739 s
+ 47 fit/aperta/12                                  739 token,   769 s
+ 48 fit/aperta-pensa/12                            738 token,   807 s
+ 49 fit/aperta/13                                  735 token,   853 s
+ 50 fit/aperta/14                                  738 token,   901 s
+ 51 fit/aperta-pensa/14                            737 token,   934 s
+ 52 fit/aperta/15                                  477 token,   956 s
+ 53 fit/aperta/16                                  660 token,   982 s
+ 54 fit/aperta-pensa/16                            738 token,  1022 s
+ 55 fit/aperta/17                                  634 token,  1067 s
+ 56 fit/aperta/18                                  392 token,  1083 s
+ 57 fit/aperta-pensa/18                            733 token,  1111 s
+ 58 fit/aperta/19                                  739 token,  1140 s
+ 59 fit/aperta/20                                  735 token,  1171 s
+ 60 fit/aperta-pensa/20                            734 token,  1209 s
+ 61 fit/aperta/21                                  361 token,  1226 s
+ 62 fit/aperta/22                                  740 token,  1272 s
+ 63 fit/aperta-pensa/22                            739 token,  1301 s
+ 64 fit/aperta/23                                  736 token,  1328 s
+ 65 fit/voluta/0                                    67 token,  1332 s
+ 66 fit/voluta/1                                    77 token,  1349 s
+ 67 fit/voluta/2                                    87 token,  1356 s
+ 68 fit/voluta/3                                   237 token,  1367 s
+ 69 fit/voluta/4                                    66 token,  1371 s
+ 70 fit/voluta/5                                   140 token,  1377 s
+ 71 fit/voluta/6                                   142 token,  1384 s
+ 72 fit/voluta/7                                    62 token,  1389 s
+ 73 fit/voluta/8                                    80 token,  1394 s
+ 74 fit/voluta/9                                    57 token,  1397 s
+strato 30: errore/insegnante 0.1561, stessa dimensione (mediana) 0.889, spostamento medio 0.010 dell'errore; resta q31_s2:1.001 q63_s2:1.008 q31_s1:0.968 q63_s1:0.961 k:0.996
+strato 31: errore/insegnante 0.2522, stessa dimensione (mediana) 0.846, spostamento medio 0.003 dell'errore; resta q31_s2:1.011 q63_s2:1.025 q31_s1:0.984 q63_s1:0.984 k:0.997
+strato 32: errore/insegnante 0.2446, stessa dimensione (mediana) 0.816, spostamento medio 0.013 dell'errore; resta q31_s2:0.984 q63_s2:0.985 q31_s1:0.963 q63_s1:0.955 k:0.994
+strato 33: errore/insegnante 0.1029, stessa dimensione (mediana) 0.920, spostamento medio 0.016 dell'errore; resta q31_s2:0.964 q63_s2:0.964 q31_s1:0.947 q63_s1:0.937 k:0.985
+strato 34: errore/insegnante 0.3957, stessa dimensione (mediana) 0.726, spostamento medio 0.004 dell'errore; resta q31_s2:0.996 q63_s2:1.003 q31_s1:0.983 q63_s1:0.982 k:0.996
+strato 35: errore/insegnante 0.2582, stessa dimensione (mediana) 0.825, spostamento medio 0.005 dell'errore; resta q31_s2:1.053 q63_s2:1.088 q31_s1:0.998 q63_s1:1.006 k:0.995
+strato 36: errore/insegnante 0.2178, stessa dimensione (mediana) 0.807, spostamento medio 0.005 dell'errore; resta q31_s2:0.982 q63_s2:0.987 q31_s1:0.968 q63_s1:0.963 k:0.996
+strato 37: errore/insegnante 0.1072, stessa dimensione (mediana) 0.912, spostamento medio 0.014 dell'errore; resta q31_s2:0.930 q63_s2:0.921 q31_s1:0.911 q63_s1:0.894 k:0.987
+strato 38: errore/insegnante 0.3754, stessa dimensione (mediana) 0.777, spostamento medio 0.069 dell'errore; resta q31_s2:0.713 q63_s2:0.711 q31_s1:0.704 q63_s1:0.698 k:0.904
+strato 39: errore/insegnante 0.2066, stessa dimensione (mediana) 0.822, spostamento medio 0.061 dell'errore; resta q31_s2:0.743 q63_s2:0.746 q31_s1:0.727 q63_s1:0.721 k:0.915
+blocco 3 (30-39): scelte {30: 'q31_s1', 31: 'q31_s1', 32: 'q31_s1', 33: 'q31_s1', 34: 'q31_s1', 35: None, 36: 'q31_s1', 37: 'q31_s1', 38: 'q31_s1', 39: 'q31_s1'}, 6203 s
