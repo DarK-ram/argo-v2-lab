@@ -20,3 +20,15 @@ total 17724788
 250 passate, 4000 token, 8.6 token/s, 16 in corso, 0 in attesa
 300 passate, 4800 token, 8.8 token/s, 16 in corso, 0 in attesa
 350 passate, 5600 token, 8.9 token/s, 16 in corso, 0 in attesa
+400 passate, 6400 token, 9.0 token/s, 16 in corso, 0 in attesa
+450 passate, 7200 token, 9.0 token/s, 16 in corso, 0 in attesa
+500 passate, 8000 token, 9.1 token/s, 16 in corso, 0 in attesa
+550 passate, 8800 token, 9.1 token/s, 16 in corso, 0 in attesa
+600 passate, 9600 token, 9.2 token/s, 16 in corso, 0 in attesa
+650 passate, 10400 token, 9.2 token/s, 16 in corso, 0 in attesa
+700 passate, 11200 token, 9.2 token/s, 16 in corso, 0 in attesa
+750 passate, 12000 token, 9.2 token/s, 16 in corso, 0 in attesa
+800 passate, 12800 token, 9.2 token/s, 16 in corso, 0 in attesa
+850 passate, 13600 token, 9.3 token/s, 16 in corso, 0 in attesa
+900 passate, 14400 token, 9.3 token/s, 16 in corso, 0 in attesa
+  1/16 eval/lunga/63/12           stop     916 token, pensieri chiusi a 439
