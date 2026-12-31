@@ -1,0 +1,130 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 54 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 0 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 15:46 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:46 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:46 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:45 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 15:46 swift-qwen4-35b.zdram
+   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    5.0/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token    8.8/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813         stop        4 token    7.0/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token   12.7/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 7252.6,
+  "total_ms": 7855.6,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3914,
+  "bytes_read": 4945455296
+ },
+ "round": false,
+ "first_ms": 7252.6,
+ "total_ms": 7855.6,
+ "experts_read": 3914,
+ "bytes_read": 4945455296,
+ "tokens_per_second": 4.98,
+ "wall_s": 7.857,
+ "answer": "625",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "625",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 7944.1,
+ "rss_peak_mb": 7944.1,
+ "model": "argo1",
+ "file": "qwen4-35b-argo.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 argo1    wanted2/venti_pronto                         seme 813         stop       60 token    1.9/s giusta    
+   2 argo1    wanted2/venti_pronto                         seme 2026        stop       60 token    2.2/s giusta    
+   3 argo1    wanted2/venti_pronto                         seme 7           stop       60 token    2.2/s giusta    
+   4 argo1    wanted2/tabella_zero                         seme 813         stop      104 token    2.2/s giusta    
+   5 argo1    wanted2/tabella_zero                         seme 7           stop      104 token    2.1/s giusta    
+   6 argo1    wanted2/sei_frasi                            seme 813         stop       42 token    2.3/s giusta    
+   7 argo1    wanted2/tabella_zero                         seme 2026        stop      104 token    2.2/s giusta    
+   8 argo1    wanted2/sei_frasi                            seme 2026        stop       42 token    2.1/s giusta    
+   9 argo1    wanted2/sei_frasi                            seme 7           stop       42 token    2.1/s giusta    
+  10 argo1    wanted2/venti_pronto                         seme 2026  pensa stop      166 token    1.3/s giusta    
+  11 argo1    wanted2/tabella_zero                         seme 813   pensa stop      190 token    1.7/s giusta    
+  12 argo1    wanted2/tabella_zero                         seme 7     pensa stop      197 token    1.7/s giusta    
+  13 argo1    wanted2/venti_pronto                         seme 813   pensa stop      178 token    1.2/s giusta    
+  14 argo1    wanted2/venti_pronto                         seme 7     pensa stop      188 token    1.3/s giusta    
+  15 argo1    wanted2/tabella_zero                         seme 2026  pensa stop      191 token    1.6/s giusta    
+  16 argo1    wanted2/sei_frasi                            seme 813   pensa stop      122 token    1.6/s giusta    
+  17 argo1    wanted2/sei_frasi                            seme 7     pensa stop      128 token    1.6/s giusta    
+  18 argo1    wanted2/nove_celle                           seme 813         stop       81 token    2.0/s giusta    
+  19 argo1    wanted2/nove_celle                           seme 2026        stop       81 token    2.1/s giusta    
+  20 argo1    wanted2/nove_celle                           seme 7           stop       81 token    2.1/s giusta    
+  21 argo1    wanted2/twelve_echo                          seme 813         stop       24 token    1.8/s giusta    
+  22 argo1    wanted2/twelve_echo                          seme 7           stop       24 token    1.8/s giusta    
+  23 argo1    wanted2/twelve_echo                          seme 2026        stop       24 token    2.0/s giusta    
+  24 argo1    wanted2/sei_frasi                            seme 2026  pensa stop      128 token    1.5/s giusta    
+  25 argo1    wanted2/twelve_echo                          seme 813   pensa stop       45 token    1.6/s giusta    
+  26 argo1    wanted2/nove_celle                           seme 813   pensa stop      115 token    1.7/s giusta    
+  27 argo1    wanted2/twelve_echo                          seme 7     pensa stop       45 token    1.6/s giusta    
+  28 argo1    wanted2/twelve_echo                          seme 2026  pensa stop       50 token    1.4/s giusta    
+  29 argo1    wanted2/trenta_zeri                          seme 813         stop       91 token    2.4/s giusta    
+  30 argo1    wanted2/quattro_pass                         seme 813         stop        8 token    1.0/s giusta    
+  31 argo1    wanted2/trenta_zeri                          seme 7           stop       91 token    2.6/s giusta    
+  32 argo1    wanted2/nove_celle                           seme 2026  pensa stop      135 token    1.7/s giusta    
+  33 argo1    wanted2/trenta_zeri                          seme 2026        stop       91 token    2.3/s giusta    
+  34 argo1    wanted2/quattro_pass                         seme 7           stop        8 token    1.0/s giusta    
+  35 argo1    wanted2/quattro_pass                         seme 2026        stop        8 token    1.0/s giusta    
+  36 argo1    wanted2/otto_versi                           seme 813         stop       48 token    2.9/s giusta    
+  37 argo1    wanted2/nove_celle                           seme 7     pensa stop      167 token    1.5/s giusta    
+  38 argo1    wanted2/otto_versi                           seme 7           stop       48 token    2.5/s giusta    
+  39 argo1    wanted2/otto_versi                           seme 2026        stop       48 token    2.3/s giusta    
+  40 argo1    wanted2/quattro_pass                         seme 7     pensa stop       57 token    1.2/s giusta    
+  41 argo1    wanted2/quattro_pass                         seme 813   pensa stop       81 token    1.4/s giusta    
+  42 argo1    wanted2/quattro_pass                         seme 2026  pensa stop       81 token    1.4/s giusta    
+  43 argo1    wanted2/otto_versi                           seme 7     pensa stop       81 token    2.6/s giusta    
+  44 argo1    wanted2/otto_versi                           seme 813   pensa stop       86 token    2.6/s giusta    
+  45 argo1    wanted2/otto_versi                           seme 2026  pensa stop       79 token    2.8/s giusta    
+  46 argo1    wanted2/trenta_zeri                          seme 7     pensa stop      282 token    2.3/s giusta    
+  47 argo1    wanted2/trenta_zeri                          seme 2026  pensa stop      371 token    3.0/s giusta    
+  48 argo1    wanted2/trenta_zeri                          seme 813   pensa stop      462 token    3.2/s giusta    
+argo1 {'answers': 48, 'graded': 48, 'correct': 48, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 2.0, 'tokens_total': 4999}
+   {'ripetizioni_volute': '48/48'}
+stato: 0 (3 = tempo finito, da riprendere)
