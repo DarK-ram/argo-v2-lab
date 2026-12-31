@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Serpente</title></head>
+<body>
+<div>Punti: <span id="score">0</span></div>
+<canvas id="c" width="400" height="400"></canvas>
+<script>
+const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+const size = 20, cells = 20;
+let snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}];
+let dir = {x: 1, y: 0}, next = {x: 1, y: 0};
+let apple = {x: 15, y: 10};
+let score = 0, timer = null;
+function place() {
+  do { apple = {x: Math.floor(Math.random() * cells), y: Math.floor(Math.random() * cells)}; }
+  while (snake.some(s => s.x === apple.x && s.y === apple.y));
+}
+function step() {
+  dir = next;
+  const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+  if (head.x < 0 || head.y < 0 || head.x >= cells || head.y >= cells || snake.some(s => s.x === head.x && s.y === head.y)) { clearInterval(timer); timer = null; return; }
+  snake.unshift(head);
+  if (head.x === apple.x && head.y === apple.y) { place(); }
+  else snake.pop();
+  draw();
+}
+function draw() {
+  ctx.fillStyle = '#111'; ctx.fillRect(0, 0, 400, 400);
+  ctx.fillStyle = '#e33'; ctx.fillRect(apple.x * size, apple.y * size, size, size);
+  ctx.fillStyle = '#4c4'; for (const s of snake) ctx.fillRect(s.x * size, s.y * size, size, size);
+}
+document.addEventListener('keydown', e => {
+  const k = {ArrowUp: {x: 0, y: -1}, ArrowDown: {x: 0, y: 1}, ArrowLeft: {x: -1, y: 0}, ArrowRight: {x: 1, y: 0}}[e.key];
+  if (k && (k.x !== -dir.x || k.y !== -dir.y)) next = k;
+});
+function start() { if (timer) clearInterval(timer); timer = setInterval(step, 120); }
+draw(); start();
+</script>
+</body></html>

@@ -1,0 +1,74 @@
+{
+ "rows": {
+  "normal": 3067,
+  "loop": 1778,
+  "inputs": 256,
+  "outputs": 128
+ },
+ "fit": {
+  "rank": 16,
+  "ratios": [
+   10.36,
+   8.54,
+   8.39,
+   6.79,
+   6.43,
+   6.04,
+   5.58,
+   5.27,
+   5.07,
+   4.75,
+   4.53,
+   4.48,
+   4.42,
+   4.32,
+   3.98,
+   3.8
+  ],
+  "predicted_normal_disturbance": 0.05723404805546359,
+  "predicted_loop_change": 0.36590021911461673
+ },
+ "sha256": "04488bfffd0b297ca7e119d29f2905a9e6a5a26231960437a18a6238edb69905",
+ "file": {
+  "bytes": 585728,
+  "swift_bytes": 560896,
+  "rank": 64,
+  "swift_rank": 32,
+  "old_bits_kept": true
+ },
+ "layer_prediction_error": 8.728541689968141e-07,
+ "standard_equals_lab": true,
+ "measured_on_new_texts": {
+  "normal_disturbance": 0.07068064702590823,
+  "loop_change": 0.07058318490732872
+ },
+ "measured": {
+  "normal_disturbance": 0.07068064702590823,
+  "loop_change": 0.07058318490732872
+ },
+ "next_token": {
+  "normal": {
+   "positions": 1320,
+   "kl_mean": 0.013397216407754315,
+   "kl_median": 0.002293350799025656,
+   "kl_p95": 0.054240698077143726,
+   "same_first": 0.8825757575757576
+  },
+  "loop": {
+   "positions": 931,
+   "kl_mean": 0.015416541722060948,
+   "kl_median": 0.0026036826710214745,
+   "kl_p95": 0.08530807599956203,
+   "same_first": 0.8839957035445757
+  },
+  "before_loop": {
+   "positions": 193,
+   "kl_mean": 0.01477208975148784,
+   "kl_median": 0.0024434419580754794,
+   "kl_p95": 0.07339196857832012,
+   "same_first": 0.8704663212435233
+  }
+ },
+ "generalizes_to_new_loops": false,
+ "ok": true
+}

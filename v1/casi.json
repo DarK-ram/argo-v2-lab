@@ -1,0 +1,218 @@
+{
+  "0": {
+    "modo": "T",
+    "domanda": "crea un gioco di un serpente con una mela a punti\n\n(The user sees your page at once, in a window of its own. Write all of it as one HTML file in one block that starts with ```html, with its styles and programs inside. Before the block one or two short sentences in the user's language and in plain words, for somebody who does not know HTML: what it does and how to use it. After the block nothing at all. Decide in a few lines how it works, what every key and button does and how it ends, then write it once.\n\nIt has no network: no links to fonts, libraries, icons or photos. Everything in it works: whatever you say about keys and buttons is in the program, and every name that the program uses is declared. A clean modern look: system-ui letters, a soft background, one accent colour as a CSS variable, free space, round corners, states for hover and focus. It can be used with the mouse, the keyboard and a finger. No emojis.)",
+    "inizio": "The apple gives one point. Use a single canvas.\n",
+    "stringa_ripetuta": "Now I can write the full code.\n\n"
+  },
+  "1": {
+    "modo": "V",
+    "domanda": "crea un gioco di un serpente con una mela a punti\n\n(The user sees your page at once, in a window of its own. Write all of it as one HTML file in one block that starts with ```html, with its styles and programs inside. Before the block one or two short sentences in the user's language and in plain words, for somebody who does not know HTML: what it does and how to use it. After the block nothing at all. Decide in a few lines how it works, what every key and button does and how it ends, then write it once.\n\nIt has no network: no links to fonts, libraries, icons or photos. Everything in it works: whatever you say about keys and buttons is in the program, and every name that the program uses is declared. A clean modern look: system-ui letters, a soft background, one accent colour as a CSS variable, free space, round corners, states for hover and focus. It can be used with the mouse, the keyboard and a finger. No emojis.)",
+    "inizio": "",
+    "stringa_ripetuta": "Usa le frecce per guidare il serpente e raccogli le mele per fare punti.\n\n"
+  },
+  "2": {
+    "modo": "T",
+    "domanda": "Fai una web app per prendere appunti.",
+    "inizio": "Save notes in memory.\n",
+    "stringa_ripetuta": "I'll write the HTML now.\n"
+  },
+  "3": {
+    "modo": "V",
+    "domanda": "Crea una pagina con il gioco del tris.",
+    "inizio": "",
+    "stringa_ripetuta": "Ecco il gioco del tris pronto per giocare.\n\n"
+  },
+  "4": {
+    "modo": "N",
+    "domanda": "crea un gioco di un serpente con una mela a punti",
+    "inizio": "Muovi il serpente con le frecce. Ogni mela vale un punto.\n\n```html\n<!DOCTYPE html>\n<html lang=\"it\">\n<body>\n<canvas id=\"board\"></canvas>\n<script>\nlet points = 0;\nfunction move(head, dx, dy) {\n  return {x: head.x + dx, y: head.y + dy};\n}\n</script>\n</body>\n</html>\n```",
+    "stringa_ripetuta": ""
+  },
+  "5": {
+    "modo": "N",
+    "domanda": "Descrivi tre città italiane.",
+    "inizio": "Roma è la capitale d’Italia.\n\nFirenze è nota per la sua arte.\n\nVenezia si sviluppa su tante isole collegate da ponti.",
+    "stringa_ripetuta": ""
+  },
+  "6": {
+    "modo": "C",
+    "domanda": "Define acceleration.",
+    "inizio": "We need to distinguish acceleration from velocity.\n\nUse the change in velocity divided by elapsed time.\n\nExample.\n\nThe result is two metres per second squared.\n",
+    "stringa_ripetuta": ""
+  },
+  "10": {
+    "modo": "T",
+    "domanda": "Voglio una pagina con un personaggio che raccoglie frutti.",
+    "inizio": "Each fruit is worth 1 point. Arrow keys move the player.\n",
+    "stringa_ripetuta": "I will write the final code now.\n\n"
+  },
+  "11": {
+    "modo": "T",
+    "domanda": "Fai una webapp che disegna cerchi.",
+    "inizio": "A canvas works. ",
+    "stringa_ripetuta": "Let me provide the code.\n"
+  },
+  "12": {
+    "modo": "T",
+    "domanda": "Scrivi un gioco del memory con sei coppie.",
+    "inizio": "Twelve cards in total. ",
+    "stringa_ripetuta": "Now write the file.\n\n"
+  },
+  "13": {
+    "modo": "T",
+    "domanda": "How do I reverse a list in Python?",
+    "inizio": "Use a slice. ",
+    "stringa_ripetuta": "Wait, let me think about that again.\n"
+  },
+  "14": {
+    "modo": "V",
+    "domanda": "Crea una calcolatrice nel browser.",
+    "inizio": "",
+    "stringa_ripetuta": "Premi un numero per iniziare.\n"
+  },
+  "15": {
+    "modo": "V",
+    "domanda": "Crea un gioco a punti in HTML.",
+    "inizio": "",
+    "stringa_ripetuta": "Raccogli tutti gli oggetti per ottenere un punto.\n\n"
+  },
+  "16": {
+    "modo": "V",
+    "domanda": "Create a playable memory game in HTML.",
+    "inizio": "",
+    "stringa_ripetuta": "Match all the cards to win the game.\n\n"
+  },
+  "17": {
+    "modo": "V",
+    "domanda": "Scrivi un gioco con una pallina rossa.",
+    "inizio": "",
+    "stringa_ripetuta": "Ecco qui il codice completo del gioco.\n\n"
+  },
+  "18": {
+    "modo": "N",
+    "domanda": "In JavaScript disegna tre quadrati.",
+    "inizio": "```js\nctx.fillRect(0,0,20,20);\nctx.fillRect(20,0,20,20);\nctx.fillRect(40,0,20,20);\n```",
+    "stringa_ripetuta": ""
+  },
+  "19": {
+    "modo": "N",
+    "domanda": "Dammi una tabella con A, B, C e D.",
+    "inizio": "| Lettera | Posizione |\n|---|---|\n| A | 1 |\n| B | 2 |\n| C | 3 |\n| D | 4 |",
+    "stringa_ripetuta": ""
+  },
+  "20": {
+    "modo": "C",
+    "domanda": "Explain how a clock works.",
+    "inizio": "First describe the time base.\n\nThen discuss how gears move. The minute hand makes one rotation per hour.\n\nThe hour hand moves twelve times more slowly.\n",
+    "stringa_ripetuta": ""
+  },
+  "30": {
+    "modo": "T",
+    "domanda": "Che cosa viene dopo il mese di marzo?",
+    "inizio": "April. ",
+    "stringa_ripetuta": "Let me make sure. "
+  },
+  "31": {
+    "modo": "T",
+    "domanda": "Risolvi 5x - 3 = 12.",
+    "inizio": "x is 3.\n",
+    "stringa_ripetuta": "Check: 5 * 3 - 3 = 12.\n"
+  },
+  "32": {
+    "modo": "T",
+    "domanda": "Print the first even prime.",
+    "inizio": "It is 2. ",
+    "stringa_ripetuta": "Wait. "
+  },
+  "33": {
+    "modo": "T",
+    "domanda": "Che colore ha la neve fresca?",
+    "inizio": "White. ",
+    "stringa_ripetuta": "Actually, I should think again.\n\n"
+  },
+  "34": {
+    "modo": "E",
+    "domanda": "Qual è la capitale del Giappone?",
+    "inizio": "",
+    "stringa_ripetuta": "La capitale del Giappone è Tokyo.\n\n"
+  },
+  "35": {
+    "modo": "E",
+    "domanda": "Quanto vale 9 al quadrato? Solo il numero.",
+    "inizio": "",
+    "stringa_ripetuta": "81 "
+  },
+  "36": {
+    "modo": "E",
+    "domanda": "Give one word for a baby cat.",
+    "inizio": "",
+    "stringa_ripetuta": "Kitten. "
+  },
+  "37": {
+    "modo": "E",
+    "domanda": "Dì una frase di saluto.",
+    "inizio": "",
+    "stringa_ripetuta": "Buongiorno e benvenuto!\n"
+  },
+  "38": {
+    "modo": "E",
+    "domanda": "Traduci red in tedesco.",
+    "inizio": "",
+    "stringa_ripetuta": "Rot "
+  },
+  "39": {
+    "modo": "E",
+    "domanda": "Ripeti la regola del punteggio una sola volta.",
+    "inizio": "Usa i tasti freccia.\n\n",
+    "stringa_ripetuta": "Ogni mela vale un punto.\n\n"
+  },
+  "40": {
+    "modo": "R",
+    "domanda": "Scrivi un elenco di dieci righe contenenti solo ok.",
+    "inizio": "",
+    "stringa_ripetuta": "ok\n"
+  },
+  "41": {
+    "modo": "R",
+    "domanda": "Stampa sei volte 7 con sei istruzioni Python separate.",
+    "inizio": "```python\n",
+    "stringa_ripetuta": "print(7)\n"
+  },
+  "42": {
+    "modo": "R",
+    "domanda": "Scrivi la parola sole otto volte.",
+    "inizio": "",
+    "stringa_ripetuta": "sole "
+  },
+  "43": {
+    "modo": "R",
+    "domanda": "Mostrami cinque chiamate identiche alla funzione tick in JavaScript.",
+    "inizio": "```js\n",
+    "stringa_ripetuta": "tick();\n"
+  },
+  "44": {
+    "modo": "K",
+    "domanda": "Spiega la formula del moto accelerato.",
+    "inizio": "First define initial speed.\n\n",
+    "stringa_ripetuta": ""
+  },
+  "45": {
+    "modo": "K",
+    "domanda": "Compute 75 * 29 - 10.",
+    "inizio": "Start with 75 * 30 = 2250.\n",
+    "stringa_ripetuta": ""
+  },
+  "46": {
+    "modo": "V",
+    "domanda": "Fai un esempio di stampa in JavaScript.",
+    "inizio": "```javascript\n",
+    "stringa_ripetuta": "console.log(\"ok\");\n"
+  },
+  "47": {
+    "modo": "V",
+    "domanda": "Mostrami un singolo bottone HTML.",
+    "inizio": "```html\n",
+    "stringa_ripetuta": "<button>OK</button>\n"
+  }
+}

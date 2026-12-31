@@ -1,0 +1,8 @@
+Ecco il gioco.
+
+```html
+<!DOCTYPE html><html><body><canvas id="c"></canvas><script>
+let snake = [{x:1,y:1}];
+function step( { snake.pop(); }
+</script></body></html>
+```

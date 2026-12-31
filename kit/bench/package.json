@@ -1,0 +1,9 @@
+{
+  "name": "argo2-bench",
+  "private": true,
+  "type": "module",
+  "description": "Prova funzionale delle pagine di gioco generate dai modelli",
+  "dependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

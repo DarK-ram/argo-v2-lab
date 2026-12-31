@@ -1,0 +1,74 @@
+# Ogni file aggiunto o cambiato in jobs/ e' un lavoro: un runner lo esegue e ne pubblica i risultati nel ramo `results`.
+# Tutto cio' che scarica e' pubblico; nessun passo riceve segreti oltre al token del repository stesso.
+name: job
+on:
+  push:
+    branches: [main]
+    paths: ['jobs/**']
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'nome di un file in jobs/, senza .sh'
+        required: true
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: list
+        env:
+          BEFORE: ${{ github.event.before }}
+          ONE: ${{ github.event.inputs.job }}
+        run: |
+          if [ -n "$ONE" ]; then
+            names="$ONE"
+          elif git cat-file -e "$BEFORE^{commit}" 2> /dev/null; then
+            names=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\(.*\)\.sh$|\1|p')
+          else
+            names=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\(.*\)\.sh$|\1|p')
+          fi
+          echo "matrix=$(printf '%s\n' $names | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      JOB_NAME: ${{ matrix.job }}
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numpy sympy
+      - name: Lavoro
+        run: |
+          mkdir -p "out/$JOB_NAME"
+          bash "jobs/$JOB_NAME.sh" 2>&1 | tee "out/$JOB_NAME/log.txt"
+      - name: Risultati nel ramo results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/publish.sh "$JOB_NAME" "out/$JOB_NAME"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.job }}
+          path: out/${{ matrix.job }}
+          retention-days: 14

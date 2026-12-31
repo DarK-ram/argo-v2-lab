@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head>
+<body>
+<p class="hud">Score: <b id="points">0</b></p>
+<canvas id="board" width="300" height="300"></canvas>
+<button id="go">Play</button>
+<script>
+(function () {
+  const cv = document.getElementById('board'), g = cv.getContext('2d'), S = 15, N = 20;
+  let body, v, want, food, pts, loop = null;
+  function reset() { body = [[5, 5], [4, 5]]; v = [1, 0]; want = [1, 0]; pts = 0; drop(); show(); }
+  function drop() { do { food = [Math.random() * N | 0, Math.random() * N | 0]; } while (body.some(b => b[0] === food[0] && b[1] === food[1])); }
+  function show() {
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.fillStyle = 'rgb(200, 30, 30)'; g.beginPath(); g.arc(food[0] * S + S / 2, food[1] * S + S / 2, S / 2, 0, 7); g.fill();
+    g.fillStyle = 'rgb(30, 160, 60)'; body.forEach(b => g.fillRect(b[0] * S, b[1] * S, S - 1, S - 1));
+    document.getElementById('points').textContent = String(pts);
+  }
+  function tick() {
+    v = want;
+    const h = [(body[0][0] + v[0] + N) % N, (body[0][1] + v[1] + N) % N];
+    if (body.some(b => b[0] === h[0] && b[1] === h[1])) { clearInterval(loop); loop = null; return; }
+    body.unshift(h);
+    if (h[0] === food[0] && h[1] === food[1]) { pts += 10; drop(); } else body.pop();
+    show();
+  }
+  window.addEventListener('keydown', e => {
+    const m = {w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]}[e.key];
+    if (m && (m[0] !== -v[0] || m[1] !== -v[1])) want = m;
+  });
+  document.getElementById('go').addEventListener('click', () => { reset(); if (loop) clearInterval(loop); loop = setInterval(tick, 100); });
+  reset();
+})();
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+--- a/src/hybrid.hpp	2026-12-31 10:02:50.908314880 +0100
++++ b/src/hybrid.hpp	2026-12-31 10:19:53.138058503 +0100
+@@ -11,6 +11,9 @@
+ #include "quads.hpp"
+ #include "unit.hpp"
+ #include <numeric>
++#include <cstdio>
++#include <cstdlib>
++#include <mutex>
+ #ifdef __APPLE__
+ #include <fcntl.h>
+ #include <sys/mman.h>
+@@ -108,6 +111,53 @@
+     std::vector<float> inner; // [n][Thin::MOST]
+     const Thin::Part* thin(int l, int i) const { return m.thin ? m.thin->part(l, i) : nullptr; }
+ 
++    // ARGO-LAB, solo per la ricerca: non fa parte di ZeroDRAM. Con ZD_CAPTURE=FILE aggiunge al file, per ogni passata, gli ingressi
++    // delle matrici 3 e 4 (cio' che un file ZDTHIN01 moltiplica per D) e, con ZD_CAPTURE_OUT=1, anche i loro risultati.
++    // ZD_CAPTURE_PARTS="39:4,38:4" sceglie strati e matrici; senza, tutti. Senza ZD_CAPTURE non cambia nulla.
++    struct Capture {
++        FILE* f = nullptr;
++        bool out = false, all = true;
++        std::vector<int> parts; // strato * 2 + matrice - 3
++        std::mutex lock;
++        Capture() {
++            const char* p = std::getenv("ZD_CAPTURE");
++            if (!p || !*p) return;
++            f = std::fopen(p, "ab");
++            const char* o = std::getenv("ZD_CAPTURE_OUT");
++            out = o && o[0] == '1';
++            if (const char* q = std::getenv("ZD_CAPTURE_PARTS"); q && *q) {
++                all = false;
++                int l = 0, i = 0, used = 0;
++                while (std::sscanf(q, "%d:%d%n", &l, &i, &used) == 2) {
++                    parts.push_back(l * 2 + i - 3);
++                    q += used;
++                    if (*q == ',') q++;
++                }
++            }
++        }
++        bool wants(int l, int i) const { return f && (all || std::find(parts.begin(), parts.end(), l * 2 + i - 3) != parts.end()); }
++    };
++    static Capture& capture() {
++        static Capture c;
++        return c;
++    }
++    // x [n][step]: gli ingressi; o [n][stride]: i risultati, dopo le aggiunte di un file sottile se c'e'.
++    void record(int l, int i, const Matrix& t, const float* x, size_t step, const float* o, size_t stride) {
++        Capture& c = capture();
++        if (m.guide || !n || !c.wants(l, i)) return;
++        const std::lock_guard<std::mutex> hold(c.lock);
++        const int32_t k = t.t.k, columns = t.t.panels * R, head[8] = {0x4F475241, l, i, n, k, columns, c.out, 0};
++        std::fwrite(head, 4, 8, c.f);
++        for (int r = 0; r < n; r++) {
++            const int32_t at[2] = {line[size_t(r)].pos, int32_t(line[size_t(r)].token)};
++            std::fwrite(at, 4, 2, c.f);
++        }
++        for (int r = 0; r < n; r++) std::fwrite(x + size_t(r) * step, 4, size_t(k), c.f);
++        if (c.out)
++            for (int r = 0; r < n; r++) std::fwrite(o + size_t(r) * stride, 4, size_t(columns), c.f);
++        std::fflush(c.f);
++    }
++
+     // The same for a few rows and a matrix with many inputs v [n][stride] and few results. It has too few panels for the threads, most
+     // of which would wait for the last one, so they share its inputs, too. The sums are integers: their order does not matter. The first
+     // one that needs a part of the inputs makes their codes. measure() has been called.
+@@ -1336,6 +1386,7 @@
+         foresee(l);
+         gate(f.gate[0], f.m[1], f.m[2], -1);
+         multiply(f.m[3], a, wa, thin(l, 3), y, size_t(D));
++        record(l, 3, f.m[3], y, size_t(D), this->a, wa);
+         if (f.looks)
+             remember(l);
+         else
+@@ -1350,6 +1401,7 @@
+             return second(r);
+         });
+         multiply(f.m[4], y, size_t(D), thin(l, 4), b, wb);
++        record(l, 4, f.m[4], this->b, wb, y, size_t(D));
+         join();
+     }
+ 

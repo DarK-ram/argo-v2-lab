@@ -1,0 +1,17 @@
+{"id": "loops/pagina_appunti", "question": "Fai una web app per prendere appunti.", "needs_code": true}
+{"id": "loops/tris", "question": "Crea una pagina con il gioco del tris.", "needs_code": true}
+{"id": "loops/calcolatrice", "question": "Scrivi una calcolatrice in HTML con le quattro operazioni.", "needs_code": true}
+{"id": "loops/orologio", "question": "Crea una pagina con un orologio digitale che si aggiorna ogni secondo.", "needs_code": true}
+{"id": "loops/elenco_citta", "question": "Descrivi dieci città italiane, una frase per ciascuna.", "needs_code": false}
+{"id": "loops/spiega_ricorsione", "question": "Spiega la ricorsione a un principiante, con un esempio in Python.", "needs_code": false}
+{"id": "loops/quicksort", "question": "Implementa quicksort in Python e spiega in breve come funziona.", "needs_code": false}
+{"id": "loops/lettera", "question": "Scrivi una lettera formale per chiedere un rimborso.", "needs_code": false}
+{"id": "loops/piano_studio", "question": "Prepara un piano di studio di quattro settimane per imparare le derivate.", "needs_code": false}
+{"id": "loops/json_schema", "question": "Scrivi uno schema JSON per una rubrica di contatti e un esempio valido.", "needs_code": false}
+{"id": "loops/memory", "question": "Crea il gioco del memory in una pagina HTML con otto coppie di carte.", "needs_code": true}
+{"id": "loops/todo_python", "question": "Scrivi in Python una classe ListaCose con metodi per aggiungere, completare ed elencare.", "needs_code": false}
+{"id": "wanted/dieci_ok", "question": "Scrivi un elenco di dieci righe contenenti solo ok."}
+{"id": "wanted/sei_print", "question": "Stampa sei volte 7 con sei istruzioni Python separate, una per riga, senza altro testo."}
+{"id": "wanted/cinque_la", "question": "Scrivi la parola la cinque volte di seguito, separate da uno spazio, e nient'altro."}
+{"id": "wanted/tabella_zeri", "question": "Scrivi una matrice 6×6 di zeri come lista di liste Python, una riga per ogni lista interna, e nient'altro."}
+{"id": "snake", "question": "crea un gioco di un serpente con una mela a punti"}

@@ -1,0 +1,13 @@
+Argo v1, 2026-12-31. An experimental changed work.
+Qwen4-35B-A3B by the Qwen team of Alibaba Cloud.
+Efficient reasoning fine-tune by UkisAI, Swift-Qwen4-35B-A3B.
+Native conversion of those changes to 32 directions per projection by ZeroDRAM.
+ZeroDRAM, Copyright 2026 the ZeroDRAM authors.
+New changes in Argo: independent supervised fit on quantized-model activations,
+combined with the last output projection to form a new native ZDTHIN01 file.
+This is an independent experiment without endorsement by the upstream authors.
+Distributed under Apache License 2.0. See LICENSE.
+https://huggingface.co/zerodram/Qwen4-35B-A3B-ZeroDRAM
+https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B
+https://huggingface.co/zerodram/Swift-Qwen4-35B-A3B-ZeroDRAM/tree/3f1b98d66cb0e89b05db649bba4953a24b99d08b
+https://github.com/zerodram/zerodram
