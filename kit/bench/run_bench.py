@@ -48,12 +48,41 @@ WANTED = [
 ]
 
 
+# Domande che invitano a girare in tondo: molte alternative quasi uguali da soppesare, vincoli da contare, elenchi lunghi. La prima
+# lettura delle risposte vere ha trovato un solo loop spontaneo in 195 risposte aperte, proprio su una domanda di questo tipo (lo
+# schema JSON con l'espressione regolare): con cosi' pochi casi una riduzione non si puo' misurare. Qui se ne cercano di piu'.
+SURVEY = [
+    'Scrivi un\'espressione regolare che riconosca tutti e soli gli indirizzi IPv4 validi, e spiegala.', 'Write a regular expression that matches valid ISO 8601 dates and times with optional time zone, and explain every part.',
+    'Scrivi uno schema JSON per un ordine di un negozio online con indirizzi, righe d\'ordine, sconti e stati, con tutti i vincoli.', 'Design a regular expression for Italian fiscal codes (codice fiscale) and discuss what it cannot check.',
+    'Scrivi una frase di esattamente quindici parole in cui ogni parola comincia con una lettera diversa.', 'Scrivi un paragrafo di esattamente cinquanta parole sul mare, e conta le parole per verificarlo.',
+    'Trova tutti i modi di pagare 1 euro usando solo monete da 5, 10, 20 e 50 centesimi, ed elencali.', 'Elenca cento sostantivi italiani diversi, numerati, senza ripeterne nessuno.',
+    'List eighty different English verbs, numbered, in alphabetical order, with no repetitions.', 'Scrivi una poesia di dodici versi in cui ogni verso finisce con una parola che fa rima con "amore", senza ripetere parole.',
+    'Proponi venti nomi per una nuova marca di biciclette elettriche e scegli il migliore spiegando perché.', 'Organizza un torneo all\'italiana per sette squadre su sette giornate, indicando chi riposa ogni giornata.',
+    'Quattro amici devono attraversare un ponte di notte con una sola torcia; impiegano 1, 2, 7 e 10 minuti e passano al più in due. Trova il tempo minimo e dimostra che non si può fare meglio.',
+    'Disponi otto regine su una scacchiera senza che si attacchino e scrivi la soluzione come coordinate, controllandola.', 'Risolvi il rompicapo SEND + MORE = MONEY spiegando ogni deduzione.',
+    'Scrivi una funzione Python che valida un numero di carta con l\'algoritmo di Luhn, poi prova a mano tre numeri.', 'Write a CSS-only solution for a responsive three-column layout that collapses to one column, and compare three approaches.',
+    'Scegli tra PostgreSQL, SQLite e MongoDB per una piccola app di prenotazioni e motiva la scelta pesando pro e contro di ciascuno.', 'Decidi come chiamare le sei funzioni principali di una libreria per leggere file CSV, confrontando almeno tre convenzioni.',
+    'Scrivi un orario settimanale per una palestra con cinque corsi, tre sale e quattro istruttori, senza sovrapposizioni.', 'Traduci in inglese, francese, spagnolo e tedesco la frase "Chi dorme non piglia pesci" discutendo le alternative per ognuna.',
+    'Spiega se 0,999... è uguale a 1, dando tre dimostrazioni diverse.', 'Dimostra che la radice quadrata di 2 è irrazionale in due modi diversi.',
+    'Calcola a mano 123456789 × 987654321 mostrando i passaggi.', 'Quanti zeri finali ha 250! ? Spiega e verifica il risultato in un altro modo.',
+    'Scrivi un programma Python che stampa i primi cinquanta numeri primi e poi elenca a mano che cosa stampa.', 'Write a JavaScript function that deep-compares two values including arrays, objects, dates and NaN, and list the edge cases.',
+    'Scrivi le regole complete di un gioco da tavolo inventato per quattro giocatori, con esempi di ogni regola.', 'Crea una pagina HTML con una tabella di dodici righe e sei colonne di dati inventati sui pianeti, ordinabile per colonna.',
+    'Crea una pagina HTML con un calendario del mese corrente fatto a mano, con tutti i giorni nelle celle giuste.', 'Scrivi un file di configurazione YAML per un servizio con dieci opzioni e commenta ogni opzione con valori ammessi.',
+    'Elabora un piano di studio di dodici settimane per imparare Python, con obiettivi e esercizi diversi per ogni settimana.', 'Scrivi un dialogo di almeno trenta battute tra due personaggi che non si capiscono.',
+    'Confronta cinque algoritmi di ordinamento in una tabella con complessità, stabilità e quando usarli.', 'Spiega la differenza tra "affect" e "effect" con dieci frasi di esempio per ciascuno.',
+    'Scrivi un test unitario per ognuno dei casi limite di una funzione che divide due numeri.', 'Scrivi le istruzioni passo per passo per risolvere il cubo di Rubik con il metodo a strati.',
+    'Descrivi come arrivare da Roma a Tokyo senza aereo, tappa per tappa, con tempi indicativi.', 'Scrivi venti domande di un quiz di cultura generale con quattro risposte ciascuna e indica quella giusta.',
+    'Trova un numero di quattro cifre che sia un quadrato perfetto, con le prime due cifre uguali e le ultime due uguali, e spiega come lo cerchi.']
+
+
 def items(suite):
     out = []
     for part in suite.split(','):
         kind, _, split = part.partition(':')
         if kind == 'math':
             out += [dict(i, kind='math', limit=64, think_limit=1536) for i in mathgen.make(split or 'validazione')]
+        elif kind == 'giri':  # il sondaggio dei loop spontanei
+            out += [dict(id=f'giri/{k:02d}', kind='loops', family='loop_spontanei', question=q, needs_code=False, limit=4096, think_limit=8192) for k, q in enumerate(SURVEY)]
         elif kind == 'sfida':  # esercizi piu' difficili (challenge.py), dalle serie congelate; senza pensieri c'e' spazio per mostrare i conti
             path = HERE / 'data' / f'sfida-{split or "validazione"}.jsonl'
             out += [dict(json.loads(l), kind='math', limit=384, think_limit=4096) for l in open(path, encoding='utf-8')]

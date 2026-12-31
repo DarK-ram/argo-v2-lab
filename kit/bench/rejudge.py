@@ -23,7 +23,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('files', nargs='+', type=Path), p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
-    items = {i['id']: i for i in run_bench.items('math:validazione,math:test,sfida:validazione,sfida:test,code:validazione,code:test,wanted,loops,snake')}
+    items = {i['id']: i for i in run_bench.items('math:validazione,math:test,sfida:validazione,sfida:test,code:validazione,code:test,wanted,loops,snake,giri')}
     a.out.mkdir(parents=True, exist_ok=True)
     for f in a.files:
         rows, changed = [json.loads(l) for l in open(f, encoding='utf-8') if l.strip()], 0

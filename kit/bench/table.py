@@ -14,11 +14,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from run_bench import mcnemar  # noqa: E402
 
-KINDS = ('math', 'sfida', 'code', 'wanted', 'snake', 'loops')
+KINDS = ('math', 'sfida', 'code', 'wanted', 'snake', 'loops', 'giri')
 
 
 def kind_of(r):
-    return 'sfida' if r['id'].startswith('sfida-') else r['kind']
+    return 'sfida' if r['id'].startswith('sfida-') else 'giri' if r['id'].startswith('giri/') else r['kind']
 
 
 def load(files):
