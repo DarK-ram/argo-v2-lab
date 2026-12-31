@@ -220,3 +220,12 @@ testo uguale a quello del programma: Counter({True: 90, False: 28}) ; stati: Cou
 1.4G	/home/runner/work/argo-v2-lab/argo-v2-lab/_work/keep/stats
 13M	/home/runner/work/argo-v2-lab/argo-v2-lab/out/20-calibra/parts
 260K	/home/runner/work/argo-v2-lab/argo-v2-lab/out/20-calibra/data
+pubblicato 20-calibra
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52982266456
+avviato valuta-a
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52982270144
+avviato valuta-b
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52982273475
+avviato valuta-c
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52982276720
+avviato valuta-d
