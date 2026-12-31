@@ -11,6 +11,7 @@ indizio lessicale) e ridondanza complessiva (`compression`).
 """
 import json
 import re
+import unicodedata
 import sys
 import zlib
 
@@ -24,7 +25,7 @@ def words(text):
 
 def runs(text, least=8):
     """La parola o il segno ripetuto piu' volte di seguito. Le righe di soli segni (====, ----) non contano: sono separatori."""
-    w = [x for line in text.splitlines() if not re.fullmatch(r'\s*([^\w\s])\1{3,}\s*', line) for x in words(line)]
+    w = [x for line in outside_code(text).splitlines() if not re.fullmatch(r'\s*([^\w\s])\1{3,}\s*', line) for x in words(line)]  # nel codice una riga di zeri e' un dato
     best, count, at = None, 0, 0
     for i in range(len(w)):
         if i and w[i] == w[i - 1]:
@@ -37,8 +38,10 @@ def runs(text, least=8):
 
 
 def consecutive(text, least=3, most=60, times=4):
-    """Una sequenza di `least`..`most` parole ripetuta `times` volte di seguito (il rilevatore di Argo v1, piu' rapido): la piu' lunga."""
-    w = words(text)
+    """Una sequenza di `least`..`most` parole ripetuta `times` volte di seguito, fuori dal codice: la piu' lunga. La sequenza deve avere
+    almeno due parole vere: una riga di trattini di una tabella o una lista di stringhe vuote non sono un loop. (Il codice ha il suo
+    rilevatore, code_lines.)"""
+    w = words(outside_code(text))
     for k in range(min(most, len(w) // times), least - 1, -1):
         same = [w[i] == w[i + k] for i in range(len(w) - k)]  # uguale alla parola k posti dopo
         run = 0
@@ -46,7 +49,9 @@ def consecutive(text, least=3, most=60, times=4):
             run = run + 1 if s else 0
             if run >= k * (times - 1):
                 start = i + 1 - run
-                return dict(found=True, length=k, phrase=' '.join(w[start:start + k])[:200])
+                if sum(bool(re.search(r'[^\W\d_]{2}', x)) for x in w[start:start + k]) >= 2:
+                    return dict(found=True, length=k, phrase=' '.join(w[start:start + k])[:200])
+                run = 0  # segni o numeri soli: si continua a cercare
     return dict(found=False, length=0, phrase='')
 
 
@@ -109,8 +114,9 @@ def outside_code(text):
     return '\n\n'.join(out)
 
 
-def code_lines(text, least=4, block=3):
-    """Nel codice: la stessa riga non banale `least` volte di seguito, o un gruppo di 3..40 righe ripetuto `block` volte di seguito.
+def code_lines(text, least=12, block=4):
+    """Nel codice: la stessa riga non banale `least` volte di seguito (nove caselle uguali di un tris non sono un loop), o un gruppo di
+    3..40 righe ripetuto `block` volte di seguito.
     Righe come }, </div> o vuote non contano. Tabelle di dati e regole simili ma diverse non scattano: serve l'uguaglianza."""
     blocks, open_block = code_blocks(text)
     worst = dict(found=False, line='', times=0, group=0)
@@ -141,7 +147,7 @@ def restart(text):
         a, b = set(l.strip() for l in blocks[0].splitlines() if l.strip()), set(l.strip() for l in blocks[i].splitlines() if l.strip())
         if len(a) >= 5 and len(b) >= 5:
             alike = max(alike, len(a & b) / len(a | b))
-    first = next((l.strip() for l in outside_code(text).splitlines() if len(words(l)) >= 5), '')
+    first = next((l.strip() for l in outside_code(text).splitlines() if len(re.findall(r'[^\W\d_]{2,}', l)) >= 5 and len(l.strip()) >= 30), '')  # una frase, non un risultato ripetuto in fondo
     again = bool(first) and text.count(first) > 1
     return dict(found=twice or alike >= .8 or again, second_document=twice, blocks_alike=round(alike, 3), opening_again=again)
 
@@ -169,13 +175,24 @@ def compression(text):
     return round(len(zlib.compress(raw, 9)) / len(raw), 4) if len(raw) >= 200 else None
 
 
+HANGING = set("il lo la i gli le un uno una di a da in con su per tra fra e ed o che del dello della dei degli delle al allo alla ai agli alle dal dalla nel nella sul sulla come se ma non più "
+              "the an of to and or in with for on is are was by from at as that this which but if not".split())
+
+
 def premature(text, state='stop', needs_code=False):
     """Segni che la risposta e' finita troppo presto: un blocco di codice rimasto aperto, un documento HTML senza chiusura, una
     frase a meta', o nessun codice dove era richiesto."""
     blocks, open_block = code_blocks(text)
     html = bool(re.search(r'<html|<!DOCTYPE html', text, re.I))
     tail = text.rstrip()
-    middle = bool(tail) and open_block is None and tail[-1] not in '.!?:;)]}>`"\'»*|' and not tail[-1].isdigit() and len(words(tail.splitlines()[-1])) >= 6
+    while tail and (unicodedata.category(tail[-1]) in ('So', 'Sk', 'Mn', 'Me', 'Cf', 'Cs', 'Co', 'Zs') or 0x1F000 <= ord(tail[-1]) <= 0x1FAFF or tail[-1] in '\ufe0f\u200d'):
+        tail = tail[:-1].rstrip()  # faccine e simboli in fondo
+    # Una frase a meta': l'ultima riga e' prosa (non una voce d'elenco, una riga di tabella, un titolo o una formula) e finisce con
+    # una lettera, una virgola o un segno aperto; oppure finisce con una parola che da sola non chiude nulla (articolo, preposizione).
+    line = tail.splitlines()[-1] if tail else ''
+    last = (re.findall(r"[^\W\d_]+", line.lower()) or [''])[-1]
+    prose = not re.match(r'\s*([-*•+]|\d+[.)]|\||#|>)\s', line) and '=' not in line
+    middle = bool(tail) and open_block is None and len(words(line)) >= 6 and (tail[-1] in ',–—(/+' or tail[-1].isalpha() and (prose or last in HANGING))
     out = dict(open_code_block=open_block is not None, html_unclosed=html and not re.search(r'</html\s*>', text, re.I),
                mid_sentence=middle, no_code=needs_code and not blocks and open_block is None, empty=not tail)
     out['found'] = state == 'stop' and any(out.values())

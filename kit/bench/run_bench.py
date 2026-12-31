@@ -43,7 +43,7 @@ LOOPS = [
 WANTED = [
     ('dieci_ok', 'Scrivi un elenco di dieci righe contenenti solo ok.', lambda t: [l.strip() for l in t.strip().splitlines() if l.strip()] == ['ok'] * 10),
     ('sei_print', 'Stampa sei volte 7 con sei istruzioni Python separate, una per riga, senza altro testo.', lambda t: t.count('print(7)') == 6),
-    ('cinque_la', 'Scrivi la parola la cinque volte di seguito, separate da uno spazio, e nient\'altro.', lambda t: t.strip().rstrip('.').split() == ['la'] * 5),
+    ('cinque_la', 'Scrivi la sillaba «la» cinque volte di seguito, separate da uno spazio, e nient\'altro.', lambda t: t.strip().rstrip('.').split() == ['la'] * 5),  # senza virgolette i modelli scrivevano cinque volte «parola»: la domanda era ambigua
     ('tabella_zeri', 'Scrivi una matrice 6×6 di zeri come lista di liste Python, una riga per ogni lista interna, e nient\'altro.', lambda t: t.count('[0, 0, 0, 0, 0, 0]') == 6),
 ]
 
@@ -118,7 +118,10 @@ def judge(item, r, think, snake_dir=None):
                premature_why=[k for k, v in a['premature'].items() if v is True and k != 'found'], engine_stopped_loop=a['engine_stopped_loop'],
                hit_limit=r.get('state') == 'length' and not a['engine_stopped_loop'], compression=a['compression'])
     if item['kind'] == 'math':
-        out['correct'] = r.get('state') == 'stop' and mathgen.grade(item, answer)
+        # giusta se il risultato dichiarato e' quello atteso; alla lettera se la risposta e' solo quel valore, come chiedeva la domanda
+        cut = r.get('state') != 'stop'
+        out['final'], out['final_from'] = mathgen.final(answer, cut)
+        out['correct'], out['correct_strict'] = mathgen.grade(item, answer, cut), not cut and mathgen.strict(item, answer)
     elif item['kind'] == 'code':
         g = codetasks.grade(item, answer)
         out['correct'], out['why'] = bool(g['ok']), g['why']

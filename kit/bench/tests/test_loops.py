@@ -60,12 +60,27 @@ class Kinds(unittest.TestCase):
         self.assertFalse(loops.paragraphs(f'{p}\n\nAltro testo qualunque, lungo abbastanza da contare come paragrafo.')['found'])
 
     def test_code_lines(self):
-        bad = '```js\nlet x = 1;\n' + 'snake.push(head);\n' * 6 + '```'
+        bad = '```js\nlet x = 1;\n' + 'snake.push(head);\n' * 20 + '```'
         self.assertTrue(loops.code_lines(bad)['found'])
-        group = '```js\n' + 'ctx.fillRect(a, b, c, d);\nctx.stroke();\nupdateScore(score);\n' * 4 + '```'
+        cells = '```html\n<div id="board">\n' + '<div class="cell"></div>\n' * 9 + '</div>\n```'
+        self.assertFalse(loops.code_lines(cells)['found'])  # le nove caselle di un tris sono volute
+        group = '```js\n' + 'ctx.fillRect(a, b, c, d);\nctx.stroke();\nupdateScore(score);\n' * 5 + '```'
         self.assertEqual(loops.code_lines(group)['group'], 3)
+        self.assertFalse(loops.code_lines('```js\n' + 'ctx.fillRect(a, b, c, d);\nctx.stroke();\nupdateScore(score);\n' * 3 + '```')['found'])
         self.assertFalse(loops.code_lines(GOOD)['found'])  # regole simili, tabelle e righe di zeri non sono loop
-        self.assertTrue(loops.code_lines('```js\n' + 'console.log("ciao");\n' * 9)['found'])  # anche in un blocco rimasto aperto
+        self.assertTrue(loops.code_lines('```js\n' + 'console.log("ciao");\n' * 15)['found'])  # anche in un blocco rimasto aperto
+
+    def test_what_the_first_real_answers_taught(self):
+        # falsi allarmi trovati rileggendo le prime risposte vere di Qwen4, Swift e Argo v1
+        self.assertFalse(loops.analyse("| a | b |\n|---|---|---|---|---|\n| 1 | 2 |\nFine del piano di studio.")['loop'])
+        self.assertFalse(loops.analyse("Ecco:\n```js\nlet board = ['', '', '', '', '', '', '', '', ''];\n```\nBuon gioco!")['loop'])
+        self.assertFalse(loops.analyse("**7/26**\n\nIl numero di modi per scegliere 2 palline rosse su 7 è C(7,2) = 21. Quindi P = 21/78 = **7/26**.")['loop'])
+        self.assertTrue(loops.analyse("Il gatto dorme sul divano. " * 5)['loop'])
+        self.assertFalse(loops.premature("Se hai bisogno di altri miglioramenti come la persistenza dei dati, fammelo sapere! 😊")['found'])
+        self.assertFalse(loops.premature("apri un livello e torna indietro fino al caso base. 🪆")['found'])
+        self.assertTrue(loops.premature("Per usarla devi copiare il codice in un file e poi aprire il")['found'])
+        self.assertFalse(loops.premature("- Quando trovi tutte le coppie appare un messaggio\n- Il pulsante **Ricomincia** mescola le carte e ricomincia la partita")['found'])  # una voce d'elenco
+        self.assertTrue(loops.premature("Poi apri il file nel browser, premi il tasto di avvio,")['found'])
 
     def test_circling_uses_the_engine_rule(self):
         thought = 'Let me write the code now. I will write the full file. ' * 40

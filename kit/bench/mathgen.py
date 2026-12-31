@@ -282,13 +282,51 @@ def clean(answer):
     return t
 
 
-def grade(item, answer):
-    """Giusta se, tolti i fronzoli, e' il valore atteso (un decimale vale se e' esatto fino a 1e-9) o la parola attesa."""
-    got, want = clean(answer), item['answer']
+def same(got, want):
+    """Lo stesso valore (un decimale vale se e' esatto fino a 1e-9) o la stessa parola."""
+    if got is None:
+        return False
     if value(want) is not None:
         v = value(got)
         return v is not None and abs(v - value(want)) <= Fraction(1, 10**9)
     return got.lower() == want.lower()
+
+
+def strict(item, answer):
+    """Giusta alla lettera: tolti i fronzoli, la risposta e' solo il valore atteso, come chiede la domanda."""
+    return same(clean(answer), item['answer'])
+
+
+def final(answer, truncated=False):
+    """Il risultato che una risposta dichiara, quando oltre al risultato scrive anche i conti: (risultato, come l'ha trovato).
+
+    Nell'ordine: la prima riga, se e' solo un valore (risposta e poi spiegazione); l'ultima riga, se e' solo un valore (conti e poi
+    risposta); cio' che segue l'ultimo "=" dell'ultima riga (conti che finiscono nel risultato), ma non se la risposta e' stata
+    troncata; l'ultimo valore in grassetto. Se la prima riga dichiara un valore e la fine ne dichiara un altro, la risposta e'
+    ambigua e non ha un risultato."""
+    lines = [l.strip() for l in answer.strip().splitlines() if l.strip()]
+    if not lines:
+        return None, 'vuota'
+    bare = lambda t: clean(t) if value(clean(t)) is not None or re.fullmatch(r"[^\W\d_]{2,}( [^\W\d_]{2,})?", clean(t)) else None
+    tail = bare(lines[-1])
+    after = bare(lines[-1].rsplit('=', 1)[1]) if '=' in lines[-1] and not truncated else None
+    end = tail if tail is not None else after
+    first = bare(lines[0]) if len(lines) > 1 else None
+    if first is not None:
+        alike = end is not None and (value(first) is None) == (value(end) is None)  # due numeri, o due parole
+        return (None, 'ambigua') if alike and not same(end, first) else (first, 'prima riga')
+    if tail is not None:
+        return tail, 'ultima riga' if len(lines) > 1 else 'sola'
+    if after is not None:
+        return after, 'dopo l\'ultimo ='
+    bold = [bare(b) for b in re.findall(r'\*\*(.+?)\*\*', answer)]
+    bold = [b for b in bold if b is not None]
+    return (bold[-1], 'grassetto') if bold else (None, 'nessuno')
+
+
+def grade(item, answer, truncated=False):
+    """Giusta se il risultato dichiarato e' quello atteso, anche quando la risposta mostra i conti (strict dice se era solo il valore)."""
+    return same(final(answer, truncated)[0], item['answer'])
 
 
 # ---------------------------------------------------------------------------------------------------- verifica indipendente

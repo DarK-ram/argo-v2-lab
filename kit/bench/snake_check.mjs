@@ -101,6 +101,21 @@ function makeCanvas(window, log) {
 const isCell = (v) => v && typeof v === 'object' && ((Number.isFinite(v.x) && Number.isFinite(v.y)) || (Array.isArray(v) && v.length === 2 && v.every(Number.isFinite)));
 const cell = (v) => (Array.isArray(v) ? { x: v[0], y: v[1] } : { x: v.x, y: v.y });
 
+const isIndexList = (v) => Array.isArray(v) && v.length >= 1 && v.length < 2000 && v.every((n) => Number.isInteger(n) && n >= 0);
+
+function gridOf(window, html) {
+  // Un campo fatto di elementi della pagina: il contenitore con piu' figli dello stesso tipo (almeno 25), e quante colonne ha.
+  let best = null;
+  for (const el of window.document.querySelectorAll('body *')) {
+    const n = el.children.length;
+    if (n >= 25 && (!best || n > best.children.length) && [...el.children].every((c) => c.tagName === el.children[0].tagName)) best = el;
+  }
+  if (!best) return null;
+  const n = best.children.length, m = html.match(/grid-template-columns\s*:\s*repeat\(\s*(\d+)/i), root = Math.round(Math.sqrt(n));
+  const cols = m && n % +m[1] === 0 ? +m[1] : (root * root === n ? root : 0);
+  return cols ? { el: best, cols, rows: n / cols } : null;
+}
+
 function names(html) {
   // I nomi dichiarati negli script della pagina, e i nomi di proprieta' che sembrano contenere lo stato.
   const found = new Set();
@@ -111,7 +126,7 @@ function names(html) {
   return [...found];
 }
 
-function variables(window, list) {
+function variables(window, list, grid) {
   // Legge lo stato dalle variabili: restituisce funzioni che lo rileggono a ogni passo.
   const read = (expr) => { try { return window.eval(`(typeof ${expr.split('.')[0]} === 'undefined') ? undefined : ${expr}`); } catch { return undefined; } };
   const exprs = [];
@@ -129,6 +144,15 @@ function variables(window, list) {
   const snake = any((v) => Array.isArray(v) && v.length >= 1 && v.length < 2000 && v.every(isCell), /snake|serp|body|corpo|segment/i, /food|apple|mela|cibo|obstac|wall|mur/i);
   const food = any((v) => isCell(v) && !(Array.isArray(v) && v.length !== 2), /apple|mela|food|cibo|fruit|frutt|target/i, /snake|serp|head|testa|dir|vel|speed|next|size|grid|canvas|touch|start/i);
   const score = pick((v) => Number.isFinite(v), /^(.*\.)?(score|punteggio|punti|points|punt)$/i, /high|best|record|max/i) || pick((v) => Number.isFinite(v), /score|punt|point/i, /high|best|record|max|el$|elem|display|board/i);
+  // Celle numerate: in un campo fatto di elementi della pagina il serpente puo' essere una lista di numeri di cella e la mela un numero.
+  const SNAKE = /snake|serp|body|corpo|segment/i, FOOD = /apple|mela|food|cibo|fruit|frutt/i;
+  const flatSnake = grid && pick(isIndexList, SNAKE, /food|apple|mela|cibo|obstac|wall|mur/i);
+  const flatFood = grid && pick((v) => Number.isInteger(v) && v >= 0 && v < grid.cols * grid.rows, FOOD, /snake|serp|size|dim|count|num|score|punt/i);
+  if (flatSnake && flatFood) {
+    const at = (i) => ({ x: i % grid.cols, y: Math.floor(i / grid.cols) });
+    return { snake: () => (read(flatSnake) || []).filter(Number.isInteger).map(at), food: () => { const v = read(flatFood); return Number.isInteger(v) ? at(v) : null; }, score: score && (() => read(score)),
+      names: { snake: flatSnake, food: flatFood, score }, flat: true };
+  }
   return { snake: snake && (() => (read(snake) || []).map(cell)), food: food && (() => { const v = read(food); return isCell(v) ? cell(v) : null; }), score: score && (() => read(score)), names: { snake, food, score } };
 }
 
@@ -207,8 +231,20 @@ export async function check(text, options = {}) {
   await new Promise((r) => setTimeout(r, 30)); // l'evento load di jsdom
   clock.advance(50);
 
-  let vars = variables(window, names(html));
+  const grid = gridOf(window, html);
+  let vars = variables(window, names(html), grid);
   const scoreShown = shownNumber(window, log);
+  const viaPage = () => {
+    // Le celle della pagina che portano una classe da serpente o da mela.
+    if (!grid) return { snake: [], food: null };
+    const snake = [], foods = [], at = (i) => ({ x: i % grid.cols, y: Math.floor(i / grid.cols) });
+    [...grid.el.children].forEach((e, i) => {
+      const c = typeof e.className === 'string' ? e.className : '';
+      if (/snake|serp|body|corpo|head|testa|coda|tail/i.test(c)) snake.push(at(i));
+      else if (/food|apple|mela|cibo|fruit|frutt/i.test(c)) foods.push(at(i));
+    });
+    return { snake, food: foods[0] || null };
+  };
   const viaCanvas = () => {
     // Il serpente e' il colore con piu' celle che cambia da un passo all'altro; la mela e' un colore con una cella sola.
     const colors = frame(log, 0);
@@ -222,6 +258,8 @@ export async function check(text, options = {}) {
   };
   const state = () => {
     if (vars.snake && vars.food) { const s = vars.snake(), f = vars.food(); if (s.length && f) return { snake: s, food: f, score: vars.score ? vars.score() : scoreShown(), from: 'variabili' }; }
+    const p = viaPage();
+    if (p.snake.length && p.food) return { snake: p.snake, food: p.food, score: (vars.score && Number.isFinite(vars.score())) ? vars.score() : scoreShown(), from: 'pagina' };
     const c = viaCanvas();
     return { snake: c.snake, food: c.food, score: (vars.score && Number.isFinite(vars.score())) ? vars.score() : scoreShown(), from: 'canvas' };
   };
@@ -238,10 +276,16 @@ export async function check(text, options = {}) {
     () => { const ev = new window.KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }); Object.defineProperty(ev, 'keyCode', { get: () => 13 }); window.document.body.dispatchEvent(ev); },
     () => { const c = window.document.querySelector('canvas'); if (c) c.dispatchEvent(new window.MouseEvent('click', { bubbles: true })); }];
   let started = false;
-  for (const s of starters) { try { s(); } catch (e) { out.runtime_errors.push(String(e.message)); } if (moving()) { started = true; break; } vars = variables(window, names(html)); }
+  for (const s of starters) { try { s(); } catch (e) { out.runtime_errors.push(String(e.message)); } if (moving()) { started = true; break; } vars = variables(window, names(html), grid); }
   out.runs = started && clock.errors.length === 0;
-  if (!started) { out.runtime_errors.push(...clock.errors.slice(0, 5)); out.notes.push('il gioco non parte: nulla si muove dopo pulsanti e tasti'); return out; }
-  vars = variables(window, names(html));
+  if (!started) {
+    out.runtime_errors.push(...clock.errors.slice(0, 5));
+    const blind = !state().snake.length && !vars.snake && !log.length; // ne' variabili, ne' celle della pagina, ne' disegni sul canvas
+    out.notes.push(blind ? 'la prova non riesce a leggere lo stato del gioco: ne\' variabili, ne\' celle della pagina, ne\' canvas' : 'il gioco non parte: nulla si muove dopo pulsanti e tasti');
+    if (blind && !out.runtime_errors.length) out.verdict = 'non_verificabile';
+    return out;
+  }
+  vars = variables(window, names(html), grid);
   let s0 = state();
   out.state_from = s0.from;
   out.state_names = vars.names;
@@ -268,6 +312,7 @@ export async function check(text, options = {}) {
   const eaten = [];
   // Il campo in passi: dal canvas (larghezza / lato di una cella disegnata); senza, dai valori piu' grandi visti fin qui.
   const field = () => {
+    if (grid && (vars.flat || state().from === 'pagina')) return { cols: grid.cols, rows: grid.rows, sure: true };
     const sizes = [];
     for (const cells of frame(log, 0).values()) for (const c of cells.values()) sizes.push(c.size);
     sizes.sort((a, b) => a - b);

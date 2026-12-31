@@ -14,7 +14,9 @@ import os
 import socket
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -34,9 +36,9 @@ def free_port():
 class Server:
     """`zerodram serve` su una porta libera, fermato all'uscita."""
 
-    def __init__(self, program, model, memory=0, extra=(), log=None):
+    def __init__(self, program, model, memory=0, extra=(), log=None, sessions=1):
         self.port = free_port()
-        cmd = [str(program), 'serve', str(model), '--port', str(self.port), '--sessions', '1', *extra]
+        cmd = [str(program), 'serve', str(model), '--port', str(self.port), '--sessions', str(sessions), *extra]
         if memory:
             cmd += ['--memory', str(memory)]
         self.log = open(log, 'ab') if log else subprocess.DEVNULL
@@ -122,6 +124,7 @@ def main():
     p.add_argument('--budget-s', type=float, default=0, help='si ferma con ordine dopo tanti secondi: il resto riprende alla prossima esecuzione')
     p.add_argument('--shard', default='0/1', help='i/n: solo le domande con indice ≡ i modulo n')
     p.add_argument('--raw', action='store_true', help='salva anche la risposta completa del server per la prima domanda')
+    p.add_argument('--parallel', type=int, default=1, help='domande insieme (le risposte non cambiano; i tempi si\')')
     a = p.parse_args()
     todo = [i for i in run_bench.items(a.suite) if not a.only or a.only in i['id']]
     todo = todo[:a.max_items] if a.max_items else todo
@@ -131,38 +134,52 @@ def main():
     done = set()
     if a.out.exists():
         done = {(r['id'], r['seed'], r['think']) for r in map(json.loads, open(a.out, encoding='utf-8'))}
-    server, begun, n, errors = Server(a.program, a.model, a.memory, a.extra.split(), str(a.out) + '.server.log'), time.monotonic(), 0, 0
+    tasks = [(item, think, seed) for item in todo for think in modes for seed in seeds if (item['id'], seed, think) not in done]
+    server, begun, state = Server(a.program, a.model, a.memory, a.extra.split(), str(a.out) + '.server.log', max(1, a.parallel)), time.monotonic(), dict(n=0, errors=0, stop=0)
+    lock = threading.Lock()
+
+    def one(task):
+        item, think, seed = task
+        with lock:
+            if state['stop']:
+                return
+            if a.budget_s and time.monotonic() - begun > a.budget_s:
+                state['stop'] = 3
+                print('tempo finito: il resto alla prossima esecuzione', flush=True)
+                return
+        r = server.chat(item['question'], item['think_limit'] if think else item['limit'], seed, a.temperature, think)
+        if r['state'] != 'error':
+            r.update(judge(item, r, think, a.out.parent / (a.out.stem + '-pagine')))
+            r['thinking_tokens'] = (r.get('usage', {}).get('completion_tokens_details') or {}).get('reasoning_tokens')
+        r['rss_mb'], r['rss_peak_mb'] = server.rss_mb()
+        r.update(model=a.name, file=a.model.name, id=item['id'], kind=item['kind'], family=item['family'], seed=seed, think=think, temperature=a.temperature,
+                 memory_mb=a.memory, question=item['question'], expected=item.get('answer'), together=a.parallel)
+        with lock:
+            state['errors'] = state['errors'] + 1 if r['state'] == 'error' else 0
+            if state['errors'] >= 3 and not state['stop']:
+                state['stop'] = 1
+                print('tre errori di fila, mi fermo:', r.get('error'), flush=True)
+            if a.raw and not state['n']:
+                Path(str(a.out) + '.first.json').write_text(json.dumps(r, ensure_ascii=False, indent=1))
+            file.write(json.dumps(r, ensure_ascii=False) + '\n')
+            file.flush()
+            state['n'] += 1
+            print(f'{state["n"]:4d} {a.name:8s} {item["id"]:44s} seme {seed:<5d} {"pensa" if think else "     "} {r.get("state", "?"):7s} {r.get("tokens", 0):5d} token '
+                  f'{r.get("tokens_per_second") or 0:6.1f}/s {"giusta" if r.get("correct") else "sbagliata" if r.get("correct") is False else "-":9s} '
+                  f'{"LOOP " + ",".join(r["loop_kinds"]) if r.get("loop") else ""}{" INTERROTTA" if r.get("premature") else ""}', flush=True)
+
     try:
         server.ready()
         with a.out.open('a', encoding='utf-8') as file:
-            for item in todo:
-                for think in modes:
-                    for seed in seeds:
-                        if (item['id'], seed, think) in done:
-                            continue
-                        if a.budget_s and time.monotonic() - begun > a.budget_s:
-                            print('tempo finito: il resto alla prossima esecuzione', flush=True)
-                            return 3
-                        r = server.chat(item['question'], item['think_limit'] if think else item['limit'], seed, a.temperature, think)
-                        errors = errors + 1 if r['state'] == 'error' else 0
-                        if errors >= 3:
-                            print('tre errori di fila, mi fermo:', r.get('error'), flush=True)
-                            return 1
-                        if a.raw and not n:
-                            Path(str(a.out) + '.first.json').write_text(json.dumps(r, ensure_ascii=False, indent=1))
-                        if r['state'] != 'error':
-                            r.update(judge(item, r, think, a.out.parent / (a.out.stem + '-pagine')))
-                            r['thinking_tokens'] = (r.get('usage', {}).get('completion_tokens_details') or {}).get('reasoning_tokens')
-                        r['rss_mb'], r['rss_peak_mb'] = server.rss_mb()
-                        r.update(model=a.name, file=a.model.name, id=item['id'], kind=item['kind'], family=item['family'], seed=seed, think=think, temperature=a.temperature,
-                                 memory_mb=a.memory, question=item['question'], expected=item.get('answer'))
-                        file.write(json.dumps(r, ensure_ascii=False) + '\n')
-                        file.flush()
-                        n += 1
-                        print(f'{n:4d} {a.name:8s} {item["id"]:44s} seme {seed:<5d} {"pensa" if think else "     "} {r.get("state", "?"):7s} {r.get("tokens", 0):5d} token '
-                              f'{r.get("tokens_per_second") or 0:6.1f}/s {"giusta" if r.get("correct") else "sbagliata" if r.get("correct") is False else "-":9s} '
-                              f'{"LOOP " + ",".join(r["loop_kinds"]) if r.get("loop") else ""}{" INTERROTTA" if r.get("premature") else ""}', flush=True)
-        return 0
+            if a.parallel > 1:  # piu' domande insieme: le risposte sono le stesse, i tempi no (non vanno usati per misurare la velocita')
+                with ThreadPoolExecutor(a.parallel) as pool:
+                    list(pool.map(one, tasks))
+            else:
+                for task in tasks:
+                    one(task)
+                    if state['stop']:
+                        break
+        return state['stop'] if state['stop'] != 0 else 0
     finally:
         server.close()
 
