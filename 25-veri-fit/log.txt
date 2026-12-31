@@ -161,3 +161,20 @@ presi i risultati di 22-lunghi-gen-6: 4 file
 presi i risultati di 22-lunghi-gen-7: 4 file
 32 sorgenti eval
 presi i risultati di 45-lunghi-swift: 5 file
+pubblicato 25-veri-fit
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002113376
+avviato veri-valuta-a
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002116450
+avviato veri-valuta-b
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002119279
+avviato veri-valuta-c
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002122644
+avviato veri-valuta-d
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002126774
+avviato veri-valuta-e
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002130989
+avviato veri-valuta-f
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002134923
+avviato veri-valuta-g
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53002138927
+avviato veri-valuta-h
