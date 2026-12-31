@@ -1,0 +1,30 @@
+{
+ "state": "stop",
+ "answer_text": "617",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 7379.0,
+  "total_ms": 7850.1,
+  "passes": 3,
+  "experts": 4249,
+  "experts_read": 4027,
+  "bytes_read": 5184161616
+ },
+ "round": false,
+ "first_ms": 7379.0,
+ "total_ms": 7850.1,
+ "experts_read": 4027,
+ "bytes_read": 5184161616,
+ "tokens_per_second": 6.37,
+ "wall_s": 7.851
+}
