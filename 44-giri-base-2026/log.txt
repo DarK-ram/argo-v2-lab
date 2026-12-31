@@ -88,3 +88,7 @@ total 17674964
   14 base     giri/11                                      seme 2026  pensa stop     4199 token    1.4/s -         
   15 base     giri/14                                      seme 2026  pensa stop     3016 token    1.5/s -         
   16 base     giri/17                                      seme 2026  pensa stop     2287 token    1.5/s -         
+  17 base     giri/18                                      seme 2026  pensa stop     3171 token    1.4/s -         
+  18 base     giri/21                                      seme 2026  pensa stop     2935 token    1.4/s -         
+  19 base     giri/22                                      seme 2026  pensa stop     2813 token    1.4/s -         LOOP thinking_paragraphs
+  20 base     giri/15                                      seme 2026  pensa stop     4621 token    1.4/s -         
