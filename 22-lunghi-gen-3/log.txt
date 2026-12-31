@@ -1,19 +1,99 @@
 zerodram 4.0.7
 scarico qwen4-35b.zdram
-qwen4-35b.zdram: 17761206272 byte in 162 s
+qwen4-35b.zdram: 17761206272 byte in 95 s
 scarico qwen4-35b.scout
-qwen4-35b.scout: 240058368 byte in 3 s
+qwen4-35b.scout: 240058368 byte in 1 s
 scarico qwen4-35b.sieve
-qwen4-35b.sieve: 97894400 byte in 1 s
+qwen4-35b.sieve: 97894400 byte in 0 s
 scarico swift-qwen4-35b.zdram
 swift-qwen4-35b.zdram: 51019136 byte in 1 s
-runner: 4 core, 15 GB, disco libero 90G,  Intel(R) Xeon(R) 6975P-C
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V74 80-Core Processor
 total 17724788
--rw-r--r-- 1 runner runner   240058368 Dec 31 15:41 qwen4-35b.scout
--rw-r--r-- 1 runner runner    97894400 Dec 31 15:41 qwen4-35b.sieve
--rw-r--r-- 1 runner runner 17761206272 Dec 31 15:41 qwen4-35b.zdram
--rw-r--r-- 1 runner runner    51019136 Dec 31 15:41 swift-qwen4-35b.zdram
-50 passate, 800 token, 11.5 token/s, 16 in corso, 0 in attesa
-100 passate, 1600 token, 14.1 token/s, 16 in corso, 0 in attesa
-150 passate, 2400 token, 15.3 token/s, 16 in corso, 0 in attesa
-200 passate, 3200 token, 16.0 token/s, 16 in corso, 0 in attesa
+-rw-r--r-- 1 runner runner   240058368 Dec 31 13:56 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 13:56 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 13:55 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 13:56 swift-qwen4-35b.zdram
+50 passate, 800 token, 10.0 token/s, 16 in corso, 0 in attesa
+100 passate, 1600 token, 12.3 token/s, 16 in corso, 0 in attesa
+150 passate, 2400 token, 13.6 token/s, 16 in corso, 0 in attesa
+200 passate, 3200 token, 14.2 token/s, 16 in corso, 0 in attesa
+250 passate, 4000 token, 14.8 token/s, 16 in corso, 0 in attesa
+300 passate, 4800 token, 15.1 token/s, 16 in corso, 0 in attesa
+350 passate, 5600 token, 15.3 token/s, 16 in corso, 0 in attesa
+400 passate, 6400 token, 15.5 token/s, 16 in corso, 0 in attesa
+450 passate, 7200 token, 15.6 token/s, 16 in corso, 0 in attesa
+500 passate, 8000 token, 15.7 token/s, 16 in corso, 0 in attesa
+550 passate, 8800 token, 15.8 token/s, 16 in corso, 0 in attesa
+600 passate, 9600 token, 15.8 token/s, 16 in corso, 0 in attesa
+650 passate, 10400 token, 15.9 token/s, 16 in corso, 0 in attesa
+700 passate, 11200 token, 16.0 token/s, 16 in corso, 0 in attesa
+750 passate, 12000 token, 16.0 token/s, 16 in corso, 0 in attesa
+800 passate, 12800 token, 16.1 token/s, 16 in corso, 0 in attesa
+850 passate, 13600 token, 16.1 token/s, 16 in corso, 0 in attesa
+900 passate, 14400 token, 16.2 token/s, 16 in corso, 0 in attesa
+  1/16 fit/lunga/33/12            stop     915 token, pensieri chiusi a 454
+950 passate, 15165 token, 16.2 token/s, 15 in corso, 0 in attesa
+1000 passate, 15915 token, 16.1 token/s, 15 in corso, 0 in attesa
+1050 passate, 16665 token, 16.1 token/s, 15 in corso, 0 in attesa
+1100 passate, 17415 token, 16.1 token/s, 15 in corso, 0 in attesa
+1150 passate, 18165 token, 16.0 token/s, 15 in corso, 0 in attesa
+  2/16 fit/lunga/05/12            stop    1151 token, pensieri chiusi a 733
+  3/16 fit/lunga/17/12            stop    1194 token, pensieri chiusi a 596
+1200 passate, 18860 token, 16.0 token/s, 13 in corso, 0 in attesa
+1250 passate, 19510 token, 15.9 token/s, 13 in corso, 0 in attesa
+1300 passate, 20160 token, 15.9 token/s, 13 in corso, 0 in attesa
+1350 passate, 20810 token, 15.8 token/s, 13 in corso, 0 in attesa
+1400 passate, 21460 token, 15.8 token/s, 13 in corso, 0 in attesa
+1450 passate, 22110 token, 15.8 token/s, 13 in corso, 0 in attesa
+1500 passate, 22760 token, 15.7 token/s, 13 in corso, 0 in attesa
+  4/16 fit/lunga/25/12            stop    1526 token, pensieri chiusi a 743
+1550 passate, 23386 token, 15.7 token/s, 12 in corso, 0 in attesa
+1600 passate, 23986 token, 15.7 token/s, 12 in corso, 0 in attesa
+1650 passate, 24586 token, 15.6 token/s, 12 in corso, 0 in attesa
+1700 passate, 25186 token, 15.6 token/s, 12 in corso, 0 in attesa
+1750 passate, 25786 token, 15.6 token/s, 12 in corso, 0 in attesa
+1800 passate, 26386 token, 15.5 token/s, 12 in corso, 0 in attesa
+1850 passate, 26986 token, 15.5 token/s, 12 in corso, 0 in attesa
+1900 passate, 27586 token, 15.5 token/s, 12 in corso, 0 in attesa
+  5/16 fit/lunga/53/12            stop    1907 token, pensieri chiusi a 1207
+  6/16 fit/lunga/29/12            stop    1927 token, pensieri chiusi a 649
+1950 passate, 28120 token, 15.4 token/s, 10 in corso, 0 in attesa
+2000 passate, 28620 token, 15.4 token/s, 10 in corso, 0 in attesa
+  7/16 fit/lunga/13/12            stop    2003 token, pensieri chiusi a 1245
+2050 passate, 29073 token, 15.3 token/s, 9 in corso, 0 in attesa
+2100 passate, 29523 token, 15.2 token/s, 9 in corso, 0 in attesa
+2150 passate, 29973 token, 15.2 token/s, 9 in corso, 0 in attesa
+  8/16 fit/lunga/21/12            stop    2164 token, pensieri chiusi a 1009
+  9/16 fit/lunga/57/12            stop    2182 token, pensieri chiusi a 1353
+2200 passate, 30369 token, 15.2 token/s, 7 in corso, 0 in attesa
+2250 passate, 30719 token, 15.2 token/s, 7 in corso, 0 in attesa
+2300 passate, 31069 token, 15.2 token/s, 7 in corso, 0 in attesa
+2350 passate, 31419 token, 15.2 token/s, 7 in corso, 0 in attesa
+2400 passate, 31769 token, 15.2 token/s, 7 in corso, 0 in attesa
+2450 passate, 32119 token, 15.2 token/s, 7 in corso, 0 in attesa
+2500 passate, 32469 token, 15.2 token/s, 7 in corso, 0 in attesa
+2550 passate, 32819 token, 15.2 token/s, 7 in corso, 0 in attesa
+2600 passate, 33169 token, 15.3 token/s, 7 in corso, 0 in attesa
+2650 passate, 33519 token, 15.2 token/s, 7 in corso, 0 in attesa
+2700 passate, 33869 token, 15.2 token/s, 7 in corso, 0 in attesa
+2750 passate, 34219 token, 15.2 token/s, 7 in corso, 0 in attesa
+2800 passate, 34569 token, 15.3 token/s, 7 in corso, 0 in attesa
+2850 passate, 34919 token, 15.3 token/s, 7 in corso, 0 in attesa
+2900 passate, 35269 token, 15.3 token/s, 7 in corso, 0 in attesa
+2950 passate, 35619 token, 15.3 token/s, 7 in corso, 0 in attesa
+ 10/16 fit/lunga/01/12            length  3000 token, pensieri chiusi a None
+ 11/16 fit/lunga/09/12            length  3000 token, pensieri chiusi a None
+ 12/16 fit/lunga/37/12            length  3000 token, pensieri chiusi a None
+ 13/16 fit/lunga/41/12            length  3000 token, pensieri chiusi a 2790
+ 14/16 fit/lunga/45/12            length  3000 token, pensieri chiusi a 1185
+ 15/16 fit/lunga/49/12            length  3000 token, pensieri chiusi a None
+ 16/16 fit/lunga/61/12            length  3000 token, pensieri chiusi a None
+pubblicato 22-lunghi-gen-3
+  1 fit/lunga/33/12              962 token, 12 blocchi,    414 s
+  2 fit/lunga/05/12             1195 token, 12 blocchi,    696 s
+  3 fit/lunga/17/12             1247 token, 12 blocchi,   1057 s
+  4 fit/lunga/53/12             1960 token, 12 blocchi,   1613 s
+  5 fit/lunga/29/12             1981 token, 12 blocchi,   2160 s
+  6 fit/lunga/13/12             2058 token, 12 blocchi,   2737 s
+  7 fit/lunga/21/12             2213 token, 12 blocchi,   3416 s
+  8 fit/lunga/57/12             2243 token, 12 blocchi,   3841 s
