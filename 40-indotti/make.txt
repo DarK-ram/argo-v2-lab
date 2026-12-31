@@ -1,0 +1,16 @@
+prompt uguali a quelli registrati dal motore: 40 su 40
+50 passate, 800 token, 12.3 token/s, 16 in corso, 40 in attesa
+100 passate, 1600 token, 14.7 token/s, 16 in corso, 40 in attesa
+150 passate, 2400 token, 15.8 token/s, 16 in corso, 40 in attesa
+200 passate, 3200 token, 16.4 token/s, 16 in corso, 40 in attesa
+250 passate, 4000 token, 16.8 token/s, 16 in corso, 40 in attesa
+300 passate, 4800 token, 17.0 token/s, 16 in corso, 40 in attesa
+350 passate, 5600 token, 17.2 token/s, 16 in corso, 40 in attesa
+400 passate, 6400 token, 17.4 token/s, 16 in corso, 40 in attesa
+450 passate, 7184 token, 16.7 token/s, 16 in corso, 24 in attesa
+500 passate, 7984 token, 16.9 token/s, 16 in corso, 24 in attesa
+550 passate, 8784 token, 17.0 token/s, 16 in corso, 24 in attesa
+600 passate, 9584 token, 17.1 token/s, 16 in corso, 24 in attesa
+650 passate, 10384 token, 17.3 token/s, 16 in corso, 24 in attesa
+700 passate, 11184 token, 17.3 token/s, 16 in corso, 24 in attesa
+750 passate, 11984 token, 17.4 token/s, 16 in corso, 24 in attesa
