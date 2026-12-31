@@ -72,3 +72,19 @@ scaricato model-00016-of-00033.safetensors: 3.22 GB in 19 s
 strato  6:    84 s,  904.3 token/s, in tutto   822 s, stato 0.062
 strato  7:    73 s, 1039.6 token/s, in tutto   895 s, stato 0.065
 scaricato model-00017-of-00033.safetensors: 3.22 GB in 22 s
+strato  8:    84 s,  899.7 token/s, in tutto   979 s, stato 0.066
+strato  9:    80 s,  945.1 token/s, in tutto  1060 s, stato 0.069
+scaricato model-00018-of-00033.safetensors: 3.22 GB in 19 s
+strato 10:    83 s,  909.4 token/s, in tutto  1143 s, stato 0.079
+strato 11:    73 s, 1036.3 token/s, in tutto  1216 s, stato 0.109
+scaricato model-00019-of-00033.safetensors: 3.24 GB in 21 s
+strato 12:    83 s,  909.7 token/s, in tutto  1299 s, stato 0.118
+strato 13:    83 s,  908.2 token/s, in tutto  1383 s, stato 0.128
+scaricato model-00020-of-00033.safetensors: 3.22 GB in 11 s
+strato 14:    85 s,  891.3 token/s, in tutto  1468 s, stato 0.178
+strato 15:    75 s, 1003.9 token/s, in tutto  1544 s, stato 0.187
+scaricato model-00021-of-00033.safetensors: 3.23 GB in 14 s
+strato 16:    85 s,  894.5 token/s, in tutto  1628 s, stato 0.193
+strato 17:    84 s,  902.5 token/s, in tutto  1712 s, stato 0.211
+scaricato model-00022-of-00033.safetensors: 3.22 GB in 11 s
+strato 18:    88 s,  863.2 token/s, in tutto  1800 s, stato 0.242
