@@ -1,0 +1,99 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 110 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 68G,  Intel(R) Xeon(R) 6973P-C
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:33 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:33 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:32 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 11:33 swift-qwen4-35b.zdram
+   1 swift    validazione/aritmetica/0                     seme 813         stop        4 token    5.6/s sbagliata 
+   2 swift    validazione/aritmetica/0                     seme 813   pensa stop       37 token   10.3/s giusta    
+   3 swift    validazione/aritmetica/1                     seme 813         stop        4 token    7.5/s sbagliata 
+   4 swift    validazione/aritmetica/1                     seme 813   pensa stop       46 token   12.5/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5800.7,
+  "total_ms": 6340.7,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3120,
+  "bytes_read": 3905316816
+ },
+ "round": false,
+ "first_ms": 5800.7,
+ "total_ms": 6340.7,
+ "experts_read": 3120,
+ "bytes_read": 3905316816,
+ "tokens_per_second": 5.56,
+ "wall_s": 6.342,
+ "answer": "625",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "625",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 8171.4,
+ "rss_peak_mb": 8171.4,
+ "model": "swift",
+ "file": "swift-qwen4-35b.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 swift    sfida-validazione/prodotti/2                 seme 813   pensa stop      181 token    2.3/s giusta    
+   2 swift    sfida-validazione/sistemi_tre/2              seme 813   pensa stop      159 token    2.2/s giusta    
+   3 swift    sfida-validazione/potenze_modulo/0           seme 813   pensa stop      300 token    2.1/s giusta    
+   4 swift    sfida-validazione/prodotti/4                 seme 813   pensa stop      345 token    2.3/s giusta    
+   5 swift    sfida-validazione/prodotti/0                 seme 813   pensa stop      364 token    2.2/s giusta    
+   6 swift    sfida-validazione/sistemi_tre/0              seme 813   pensa stop      406 token    2.2/s giusta    
+   7 swift    sfida-validazione/sistemi_tre/4              seme 813   pensa stop      276 token    2.3/s giusta    
+   8 swift    sfida-validazione/conta_multipli/0           seme 813   pensa stop      422 token    2.4/s giusta    
+   9 swift    sfida-validazione/potenze_modulo/2           seme 813   pensa stop      596 token    2.2/s sbagliata 
+  10 swift    sfida-validazione/conta_multipli/4           seme 813   pensa stop      296 token    2.4/s giusta    
+  11 swift    sfida-validazione/conta_multipli/2           seme 813   pensa stop      335 token    2.3/s giusta    
+  12 swift    sfida-validazione/urna/0                     seme 813   pensa stop      141 token    2.5/s giusta    
+  13 swift    sfida-validazione/conta_cifre/4              seme 813   pensa stop      424 token    2.4/s giusta    
+  14 swift    sfida-validazione/posti_a_sedere/2           seme 813   pensa stop      240 token    2.2/s giusta    
+  15 swift    sfida-validazione/conta_cifre/0              seme 813   pensa stop      547 token    2.3/s giusta    
+  16 swift    sfida-validazione/posti_a_sedere/4           seme 813   pensa stop      315 token    2.2/s giusta    
+  17 swift    sfida-validazione/successioni/0              seme 813   pensa stop      176 token    2.4/s giusta    
+  18 swift    sfida-validazione/posti_a_sedere/0           seme 813   pensa stop      457 token    2.2/s giusta    
+  19 swift    sfida-validazione/successioni/2              seme 813   pensa stop      229 token    2.3/s sbagliata 
+  20 swift    sfida-validazione/urna/2                     seme 813   pensa stop      437 token    2.3/s giusta    
+  21 swift    sfida-validazione/integrali_razionali/0      seme 813   pensa stop      125 token    2.5/s giusta    
+  22 swift    sfida-validazione/successioni/4              seme 813   pensa stop      410 token    2.3/s giusta    
