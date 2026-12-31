@@ -18,3 +18,5 @@ total 17775008
 presi i risultati di lunghi-fit: 12 file
 presi i risultati di 20-calibra: 13 file
 eval/lunga/63/11           8 blocchi,    376 s
+eval/lunga/11/11           8 blocchi,    864 s
+eval/lunga/51/11           8 blocchi,   1273 s
