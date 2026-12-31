@@ -90,3 +90,28 @@ naturale/base/giri/22/813                 1666 token,   1355 s
 naturale/base/giri/15/813                 5587 token,   1448 s
 naturale/base/giri/26/813                 1683 token,   1476 s
 naturale/base/giri/19/813                 3903 token,   1543 s
+naturale/base/giri/27/813                 3205 token,   1601 s
+naturale/base/giri/36/813                 2332 token,   1640 s
+naturale/base/giri/37/813                 2087 token,   1675 s
+naturale/base/giri/32/813                 5189 token,   1758 s
+naturale/base/giri/35/813                 4159 token,   1826 s
+naturale/swift/giri/20/813                1098 token,   1844 s
+naturale/swift/giri/02/813                1391 token,   1866 s
+naturale/swift/giri/12/813                5886 token,   1958 s
+naturale/swift/giri/26/813                1764 token,   1987 s
+naturale/swift/giri/37/813                1411 token,   2010 s
+naturale/swift/giri/36/813                1530 token,   2035 s
+naturale/swift/giri/35/813                3372 token,   2090 s
+naturale/swift/giri/27/813                4991 token,   2170 s
+naturale/argo1/giri/11/813                1767 token,   2196 s
+naturale/argo1/giri/03/813                1496 token,   2220 s
+naturale/argo1/giri/20/813                1438 token,   2242 s
+naturale/argo1/giri/26/813                1516 token,   2266 s
+naturale/argo1/giri/15/813                3174 token,   2315 s
+naturale/argo1/giri/27/813                2922 token,   2361 s
+naturale/argo1/giri/36/813                2616 token,   2402 s
+naturale/argo1/giri/37/813                1852 token,   2432 s
+candidato      giro, P(chiude) a 0 8 16 32 48 token             | P(riscrive) a 0 16 48     | normale: KL  KL95 stesso | pensieri: P(chiude) prima premature | chiusura vera
+swift           0.000  0.000  0.000  0.000  0.000 |  0.922  0.984  0.958 |  0.000  0.000  1.000 |  0.002  0.002  0.000 |  0.706
+k3_4            0.368  0.280  0.327  0.337  0.259 |  0.389  0.304  0.367 |  0.022  0.043  0.970 |  0.002  0.002  0.000 |  0.622
+kt_4            0.429  0.324  0.409  0.410  0.314 |  0.321  0.235  0.318 |  0.042  0.126  0.955 |  0.003  0.002  0.002 |  0.616
