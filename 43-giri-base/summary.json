@@ -1,0 +1,32 @@
+{
+ "models": {
+  "base": {
+   "answers": 40,
+   "graded": 0,
+   "correct": 0,
+   "accuracy": null,
+   "by_family": {},
+   "loops": 16,
+   "loop_kinds": {
+    "paragraphs": 1,
+    "thinking_circling": 9,
+    "thinking_consecutive": 1,
+    "thinking_paragraphs": 15
+   },
+   "engine_stopped": 0,
+   "premature": 0,
+   "hit_limit": 4,
+   "errors": 0,
+   "tokens_per_second_median": 3.51,
+   "first_token_ms_median": 1720.1,
+   "tokens_total": 153604,
+   "wall_s_total": 42691.1,
+   "seconds_per_correct": null,
+   "thinking_chars_mean": 7538.6,
+   "peak_memory_mb": null,
+   "rss_peak_mb": 14119.1,
+   "experts_read": 202738
+  }
+ },
+ "paired": {}
+}
