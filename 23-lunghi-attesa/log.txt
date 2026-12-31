@@ -217,3 +217,11 @@ total 0
 17:35 pezzi pronti: 4 su 6
 17:36 pezzi pronti: 4 su 6
 17:37 pezzi pronti: 4 su 6
+17:38 pezzi pronti: 4 su 6
+17:39 pezzi pronti: 4 su 6
+17:40 pezzi pronti: 4 su 6
+17:41 pezzi pronti: 4 su 6
+17:42 pezzi pronti: 5 su 6
+17:43 pezzi pronti: 6 su 6
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/53011293748
+avviato lunghi-fit
