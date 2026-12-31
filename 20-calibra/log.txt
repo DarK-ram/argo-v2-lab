@@ -179,3 +179,10 @@ testo uguale a quello del programma: Counter({True: 90, False: 28}) ; stati: Cou
  42 fit/aperta-pensa/8                             733 token, scenari 168,   2687 s
  43 fit/aperta/9                                   359 token, scenari 172,   2787 s
  44 fit/aperta/10                                  235 token, scenari 176,   2857 s
+ 45 fit/aperta-pensa/10                            492 token, scenari 180,   2974 s
+ 46 fit/aperta/11                                  739 token, scenari 184,   3110 s
+ 47 fit/aperta/12                                  739 token, scenari 188,   3237 s
+ 48 fit/aperta-pensa/12                            738 token, scenari 192,   3373 s
+ 49 fit/aperta/13                                  735 token, scenari 196,   3510 s
+ 50 fit/aperta/14                                  738 token, scenari 200,   3615 s
+ 51 fit/aperta-pensa/14                            737 token, scenari 204,   3742 s
