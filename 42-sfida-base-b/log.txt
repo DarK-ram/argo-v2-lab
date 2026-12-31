@@ -97,3 +97,20 @@ total 17674964
   23 base     sfida-validazione/poligoni/1                 seme 813   pensa stop      833 token    1.6/s giusta    
   24 base     sfida-validazione/integrali_razionali/5      seme 813   pensa stop      338 token    1.6/s giusta    
   25 base     sfida-validazione/potenze_modulo/3           seme 813   pensa stop     2100 token    1.4/s giusta    
+  26 base     sfida-validazione/traccia_codice/1           seme 813   pensa stop      243 token    1.4/s giusta    
+  27 base     sfida-validazione/integrali_razionali/3      seme 813   pensa stop      564 token    1.4/s sbagliata 
+  28 base     sfida-validazione/poligoni/5                 seme 813   pensa stop     1019 token    1.5/s giusta    
+  29 base     sfida-validazione/traccia_codice/3           seme 813   pensa stop      208 token    1.2/s giusta    
+  30 base     sfida-validazione/conta_cifre/5              seme 813   pensa stop     1729 token    1.4/s giusta    LOOP thinking_paragraphs
+  31 base     sfida-validazione/tavole_di_verita/1         seme 813   pensa stop      140 token    1.1/s giusta    
+  32 base     sfida-validazione/traccia_codice/5           seme 813   pensa stop      376 token    1.4/s giusta    
+  33 base     sfida-validazione/fila_logica/1              seme 813   pensa stop      228 token    1.0/s giusta    
+  34 base     sfida-validazione/resti/3                    seme 813   pensa stop      151 token    1.6/s giusta    
+  35 base     sfida-validazione/resti/1                    seme 813   pensa stop      233 token    1.5/s giusta    
+  36 base     sfida-validazione/fila_logica/5              seme 813   pensa stop      450 token    1.3/s giusta    
+  37 base     sfida-validazione/fila_logica/3              seme 813   pensa stop      506 token    1.3/s giusta    
+  38 base     sfida-validazione/tavole_di_verita/3         seme 813   pensa stop      458 token    1.3/s sbagliata 
+  39 base     sfida-validazione/resti/5                    seme 813   pensa stop      356 token    1.6/s giusta    
+  40 base     sfida-validazione/percentuali/1              seme 813   pensa stop      376 token    1.7/s giusta    
+  41 base     sfida-validazione/tavole_di_verita/5         seme 813   pensa stop      838 token    1.7/s giusta    
+  42 base     sfida-validazione/percentuali/5              seme 813   pensa stop     1025 token    2.4/s giusta    
