@@ -1,0 +1,32 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 78 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 0 s
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V45 96-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 13:55 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 13:55 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 13:54 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 13:55 swift-qwen4-35b.zdram
+50 passate, 800 token, 13.5 token/s, 16 in corso, 0 in attesa
+100 passate, 1600 token, 17.0 token/s, 16 in corso, 0 in attesa
+150 passate, 2400 token, 18.8 token/s, 16 in corso, 0 in attesa
+200 passate, 3200 token, 19.8 token/s, 16 in corso, 0 in attesa
+250 passate, 4000 token, 20.5 token/s, 16 in corso, 0 in attesa
+300 passate, 4800 token, 21.1 token/s, 16 in corso, 0 in attesa
+350 passate, 5600 token, 21.5 token/s, 16 in corso, 0 in attesa
+400 passate, 6400 token, 21.8 token/s, 16 in corso, 0 in attesa
+450 passate, 7200 token, 22.0 token/s, 16 in corso, 0 in attesa
+500 passate, 8000 token, 22.2 token/s, 16 in corso, 0 in attesa
+550 passate, 8800 token, 22.3 token/s, 16 in corso, 0 in attesa
+600 passate, 9600 token, 22.5 token/s, 16 in corso, 0 in attesa
+650 passate, 10400 token, 22.6 token/s, 16 in corso, 0 in attesa
+  1/16 fit/lunga/62/11            stop     654 token, pensieri chiusi a 236
+700 passate, 11154 token, 22.6 token/s, 15 in corso, 0 in attesa
+750 passate, 11904 token, 22.5 token/s, 15 in corso, 0 in attesa
+  2/16 fit/lunga/06/11            stop     756 token, pensieri chiusi a 322
