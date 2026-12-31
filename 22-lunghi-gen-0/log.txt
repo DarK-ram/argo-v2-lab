@@ -91,3 +91,5 @@ total 17724788
 pubblicato 22-lunghi-gen-0
   1 fit/lunga/56/11              628 token, 12 blocchi,    339 s
   2 fit/lunga/24/11             1358 token, 12 blocchi,    919 s
+  3 fit/lunga/28/11             1704 token, 12 blocchi,   1462 s
+  4 fit/lunga/08/11             1928 token, 12 blocchi,   1989 s
