@@ -30,3 +30,6 @@ calibrazione: 64 sorgenti su 118, 64 sequenze salvate
 calibrazione: 64 sorgenti su 118, 64 sequenze salvate
 calibrazione: 64 sorgenti su 118, 64 sequenze salvate
 calibrazione: 71 sorgenti su 118, 64 sequenze salvate
+calibrazione: 71 sorgenti su 118, 64 sequenze salvate
+calibrazione: 71 sorgenti su 118, 64 sequenze salvate
+calibrazione: 99 sorgenti su 118, 96 sequenze salvate
