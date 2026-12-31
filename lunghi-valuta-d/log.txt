@@ -20,3 +20,7 @@ presi i risultati di 20-calibra: 13 file
 eval/lunga/63/11           8 blocchi,    163 s
 eval/lunga/11/11           8 blocchi,    360 s
 eval/lunga/51/11           8 blocchi,    530 s
+eval/lunga/07/11           8 blocchi,    755 s
+eval/lunga/55/11           8 blocchi,    979 s
+eval/lunga/35/11           8 blocchi,   1260 s
+eval/lunga/31/11           8 blocchi,   1529 s
