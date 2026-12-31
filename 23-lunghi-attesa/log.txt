@@ -1,0 +1,17 @@
+runner: 4 core, 15 GB, disco libero 85G,  AMD EPYC 7763 64-Core Processor
+total 0
+13:51 pezzi pronti: 0 su 6
+13:52 pezzi pronti: 0 su 6
+13:53 pezzi pronti: 0 su 6
+13:54 pezzi pronti: 0 su 6
+13:55 pezzi pronti: 0 su 6
+13:56 pezzi pronti: 0 su 6
+13:57 pezzi pronti: 0 su 6
+13:58 pezzi pronti: 0 su 6
+13:59 pezzi pronti: 0 su 6
+14:00 pezzi pronti: 0 su 6
+14:01 pezzi pronti: 0 su 6
+14:02 pezzi pronti: 0 su 6
+14:03 pezzi pronti: 0 su 6
+14:04 pezzi pronti: 0 su 6
+14:05 pezzi pronti: 0 su 6
