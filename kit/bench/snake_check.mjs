@@ -202,7 +202,7 @@ function press(window, dir, style) {
 }
 
 export async function check(text, options = {}) {
-  const out = { html_found: false, js_syntax_ok: false, runs: false, state_from: null, state_names: null, apples_eaten: 0, score_increases: null, snake_grows: null,
+  const out = { html_found: false, js_syntax_ok: false, runs: false, state_from: null, state_names: null, apples_eaten: 0, score_increases: null, snake_grows: null, body_follows: null, drawn_grows: null,
     food_moves: null, growth: [], runtime_errors: [], notes: [], verdict: 'fail' };
   const html = /<html|<!doctype html/i.test(text) && !/```/.test(text) ? text : extract(text);
   if (!html) { out.notes.push('nessuna pagina HTML nella risposta'); return out; }
@@ -234,6 +234,8 @@ export async function check(text, options = {}) {
   const grid = gridOf(window, html);
   let vars = variables(window, names(html), grid);
   const scoreShown = shownNumber(window, log);
+  let swap = false; // alcune pagine scrivono le caselle come [riga, colonna]: lo si vede da che cosa fanno le frecce
+  const turned = (c) => (swap && !vars.flat && c ? { ...c, x: c.y, y: c.x } : c);
   const viaPage = () => {
     // Le celle della pagina che portano una classe da serpente o da mela.
     if (!grid) return { snake: [], food: null };
@@ -257,7 +259,7 @@ export async function check(text, options = {}) {
     return { snake: snake ? [...snake.cells.values()] : [], food: food ? [...food.cells.values()][0] : null, colors: colors.size };
   };
   const state = () => {
-    if (vars.snake && vars.food) { const s = vars.snake(), f = vars.food(); if (s.length && f) return { snake: s, food: f, score: vars.score ? vars.score() : scoreShown(), from: 'variabili' }; }
+    if (vars.snake && vars.food) { const s = vars.snake().map(turned), f = turned(vars.food()); if (s.length && f) return { snake: s, food: f, score: vars.score ? vars.score() : scoreShown(), from: 'variabili' }; }
     const p = viaPage();
     if (p.snake.length && p.food) return { snake: p.snake, food: p.food, score: (vars.score && Number.isFinite(vars.score())) ? vars.score() : scoreShown(), from: 'pagina' };
     const c = viaCanvas();
@@ -326,7 +328,8 @@ export async function check(text, options = {}) {
   const eaten = [];
   // Il campo in passi: dal canvas (larghezza / lato di una cella disegnata); senza, dai valori piu' grandi visti fin qui.
   const field = () => {
-    if (grid && (vars.flat || state().from === 'pagina')) return { cols: grid.cols, rows: grid.rows, sure: true };
+    // un campo fatto di celle della pagina ha bordi certi, anche quando lo stato si legge dalle variabili in coordinate di cella
+    if (grid && (vars.flat || state().from === 'pagina' || (state().from === 'variabili' && unit === 1))) return { cols: grid.cols, rows: grid.rows, sure: true };
     const sizes = [];
     for (const cells of frame(log, 0).values()) for (const c of cells.values()) sizes.push(c.size);
     sizes.sort((a, b) => a - b);
@@ -337,7 +340,24 @@ export async function check(text, options = {}) {
   const seen = { x: 0, y: 0 };
   const note = (c) => { if (c) { seen.x = Math.max(seen.x, Math.round(c.x / unit)); seen.y = Math.max(seen.y, Math.round(c.y / unit)); } };
 
-  let pending = null, steps = 0, missed = 0;
+  let pending = null, steps = 0, missed = 0, obeyed = 0, tries = 0, breaks = 0, chained = 0;
+  const ACROSS = { right: 'down', down: 'right', left: 'up', up: 'left' };
+  const flip = (c) => (c ? { ...c, x: c.y, y: c.x } : c);
+  // Due caselle sono vicine se distano un passo, o se stanno ai due capi del campo (giochi senza muri).
+  const near = (a, b, f) => {
+    const dx = Math.abs(Math.round((a.x - b.x) / unit)), dy = Math.abs(Math.round((a.y - b.y) / unit));
+    if (dx + dy <= 1) return true;
+    const slack = f.sure ? 0 : 1;
+    return (dy === 0 && dx >= f.cols - 1 - slack) || (dx === 0 && dy >= f.rows - 1 - slack);
+  };
+  // Il corpo segue la testa? Lista ordinata: ogni pezzo vicino al successivo. Celle della pagina: un pezzo solo.
+  const whole = (st, f) => {
+    if (st.from === 'variabili') { for (let i = 1; i < st.snake.length; i++) if (!near(st.snake[i - 1], st.snake[i], f)) return false; return true; }
+    const left = st.snake.slice(1), reached = [st.snake[0]];
+    for (let i = 0; i < reached.length; i++) for (let j = left.length - 1; j >= 0; j--) if (near(reached[i], left[j], f)) reached.push(left.splice(j, 1)[0]);
+    return left.length === 0;
+  };
+  const drawn = () => (grid && cur.from === 'variabili' ? viaPage().snake.length : null);
   const began = clock.time();
   for (let step = 0; step < 900 && eaten.length < 3; step++) {
     const now = state();
@@ -355,32 +375,47 @@ export async function check(text, options = {}) {
     const free = (d) => !body.has(`${Math.round(hd.x / unit) + STEP[d][0]},${Math.round(hd.y / unit) + STEP[d][1]}`) && (inside(d) || !f.sure && wanted.includes(d));
     let go = wanted.find((d) => d !== OPPOSITE[heading] && free(d));
     if (!go) go = ['up', 'down', 'left', 'right'].find((d) => d !== OPPOSITE[heading] && d !== heading && free(d)) || heading;
-    const before = { score: now.score, length: now.snake.length, food: now.food, adjacent: Math.abs(dx) + Math.abs(dy) === 1 && STEP[go][0] === dx && STEP[go][1] === dy };
+    const before = { score: now.score, length: now.snake.length, drawn: drawn(), food: now.food, adjacent: Math.abs(dx) + Math.abs(dy) === 1 && STEP[go][0] === dx && STEP[go][1] === dy };
     if (go !== heading) press(window, go, style);
     prev = now;
     if (!tick()) { stuck++; if (stuck > 2) { out.notes.push('il gioco si e\' fermato al passo ' + step + ' (probabile fine partita)'); break; } continue; }
     steps++;
     const after = state();
     const ha = head(after, prev);
-    if (ha && lastHead) {
+    if (ha && lastHead && (Math.round(ha.x - lastHead.x) || Math.round(ha.y - lastHead.y))) { // un passo in cui la testa resta ferma non dice nulla sulla direzione
       const mx = ha.x - lastHead.x, my = ha.y - lastHead.y;
       const moved = Math.abs(mx) >= Math.abs(my) ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
-      if (go !== heading && moved !== go && step < 6 && style === 'arrows') style = 'wasd'; // le frecce non fanno nulla: prova WASD
-      heading = moved;
+      let turnedNow = false;
+      if (go !== heading) {
+        if (moved === go) obeyed++;
+        else if (!obeyed && tries < 8) {
+          // Il tasto non ha fatto cio' che ci si aspettava. Due spiegazioni, provate a turno finche' un tasto obbedisce:
+          // le caselle sono scritte [riga, colonna] (allora x e y vanno scambiate), o il gioco vuole WASD invece delle frecce.
+          tries++;
+          const canTurn = after.from === 'variabili' && !vars.flat;
+          if (canTurn) { swap = !swap; turnedNow = true; }
+          if (!canTurn || !swap) style = style === 'arrows' ? 'wasd' : 'arrows';
+        }
+      }
+      heading = turnedNow ? ACROSS[moved] : moved;
+      if (turnedNow) { prev = { ...prev, snake: prev.snake.map(flip), food: flip(prev.food) }; lastHead = flip(lastHead); [seen.x, seen.y] = [seen.y, seen.x]; }
     }
     const foodMoved = after.food && (Math.round(after.food.x) !== Math.round(before.food.x) || Math.round(after.food.y) !== Math.round(before.food.y));
     // La testa e' arrivata sulla casella della mela e non e' successo nulla: la mela non si puo' mangiare (per esempio non sta sulla griglia).
     if (ha && !foodMoved && Math.round((before.food.x - ha.x) / unit) === 0 && Math.round((before.food.y - ha.y) / unit) === 0 && !(Number.isFinite(after.score) && Number.isFinite(before.score) && after.score > before.score)) missed++;
     // Alcuni giochi allungano il serpente al passo dopo: la lunghezza si giudica un passo piu' tardi, continuando a guidare
     // (un passo alla cieca dopo una mela nell'angolo finirebbe contro il muro per colpa della prova).
+    // Dopo la prima mela: il serpente e' ancora un pezzo solo? (non si giudica dal canvas, dove si vedono solo i colori)
+    if ((eaten.length || pending) && after.from !== 'canvas' && after.snake.length > 1) { chained++; if (!whole(after, f)) breaks++; }
     if (pending) {
       pending.length_after = Math.max(pending.length_after, after.snake.length);
+      if (pending.drawn_before !== null) pending.drawn_after = drawn(); // un passo dopo, a disegno assestato
       if (Number.isFinite(after.score)) pending.score_after = Number.isFinite(pending.score_after) ? Math.max(pending.score_after, after.score) : after.score;
       eaten.push(pending);
       pending = null;
     }
     if (before.adjacent && (foodMoved || (Number.isFinite(after.score) && Number.isFinite(before.score) && after.score > before.score)))
-      pending = { score_before: before.score, score_after: after.score, length_before: before.length, length_after: after.snake.length, food_moved: !!foodMoved };
+      pending = { score_before: before.score, score_after: after.score, length_before: before.length, length_after: after.snake.length, food_moved: !!foodMoved, drawn_before: before.drawn, drawn_after: before.drawn === null ? null : drawn() };
     if (clock.errors.length > 5) break;
     if (missed >= 4 && !eaten.length && !pending) break;
   }
@@ -395,6 +430,14 @@ export async function check(text, options = {}) {
   out.score_increases = scored.length ? scored.every((e) => e.score_after > e.score_before) : null;
   out.snake_grows = eaten.every((e) => e.length_after > e.length_before);
   out.food_moves = eaten.every((e) => e.food_moved);
+  // Il corpo deve seguire la testa: un serpente che lascia pezzi fermi dietro di se' cresce nei numeri ma non e' un serpente.
+  out.body_follows = chained >= 3 ? breaks * 2 <= chained : null;
+  if (out.body_follows === false) out.notes.push(`il corpo non segue la testa: serpente spezzato in ${breaks} passi su ${chained} dopo la prima mela`);
+  // Dove il campo e' fatto di celle della pagina, deve crescere anche il serpente disegnato, non solo la lista nelle variabili.
+  const shown = eaten.filter((e) => Number.isFinite(e.drawn_before) && Number.isFinite(e.drawn_after) && (e.drawn_before > 0 || e.drawn_after > 0));
+  out.drawn_grows = shown.length ? shown.every((e) => e.drawn_after > e.drawn_before) : null;
+  if (out.drawn_grows === false) out.notes.push('la lista del serpente si allunga ma il serpente disegnato sulla pagina no');
+  if (swap) out.notes.push('caselle scritte come [riga, colonna]: la prova ha scambiato x e y');
   if (out.score_increases === null) out.notes.push('punteggio non trovato: da controllare a mano');
 
   // Ripartenza: premere di nuovo il pulsante d'avvio non deve far andare il gioco al doppio della velocita'.
@@ -415,7 +458,7 @@ export async function check(text, options = {}) {
       if (out.restart_doubles_speed) out.notes.push('premendo di nuovo il pulsante d\'avvio a gioco in corso partono piu\' cicli insieme');
     } catch (e) { out.notes.push('ripartenza non provata: ' + String(e.message).slice(0, 80)); }
   }
-  const ok = out.js_syntax_ok && out.runs && out.runtime_errors.length === 0 && out.apples_eaten >= 2 && out.snake_grows && out.score_increases === true;
+  const ok = out.js_syntax_ok && out.runs && out.runtime_errors.length === 0 && out.apples_eaten >= 2 && out.snake_grows && out.score_increases === true && out.body_follows !== false && out.drawn_grows !== false;
   out.verdict = ok ? 'pass' : (out.score_increases === null && out.snake_grows ? 'non_verificabile' : 'fail');
   window.close();
   return out;

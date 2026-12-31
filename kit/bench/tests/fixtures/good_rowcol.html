@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><style>#campo{display:grid;grid-template-columns:repeat(14,18px)}.cella{width:18px;height:18px}.serpente{background:green}.mela{background:red}</style></head>
+<body><p>Punti: <span id="punti">0</span></p><div id="campo"></div><script>
+// Caselle scritte come [riga, colonna]: la prima coordinata va in giu', la seconda a destra.
+const lato = 14; let serpente = [[7, 3], [7, 2]]; let direzione = 'destra'; let mela = [0, 0]; let punti = 0;
+const campo = document.getElementById('campo');
+for (let i = 0; i < lato * lato; i++) { const c = document.createElement('div'); c.className = 'cella'; campo.appendChild(c); }
+function nuovaMela() { do { mela = [Math.floor(Math.random() * lato), Math.floor(Math.random() * lato)]; } while (serpente.some((p) => p[0] === mela[0] && p[1] === mela[1])); }
+function disegna() {
+  const celle = document.querySelectorAll('.cella');
+  celle.forEach((c) => c.classList.remove('serpente', 'mela'));
+  serpente.forEach((p) => celle[p[0] * lato + p[1]].classList.add('serpente'));
+  celle[mela[0] * lato + mela[1]].classList.add('mela');
+}
+function passo() {
+  const t = serpente[0], n = [t[0] + (direzione === 'giu' ? 1 : direzione === 'su' ? -1 : 0), t[1] + (direzione === 'destra' ? 1 : direzione === 'sinistra' ? -1 : 0)];
+  if (n[0] < 0 || n[1] < 0 || n[0] >= lato || n[1] >= lato || serpente.some((p) => p[0] === n[0] && p[1] === n[1])) { clearInterval(giro); return; }
+  serpente.unshift(n);
+  if (n[0] === mela[0] && n[1] === mela[1]) { punti++; document.getElementById('punti').textContent = punti; nuovaMela(); } else serpente.pop();
+  disegna();
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp' && direzione !== 'giu') direzione = 'su';
+  if (e.key === 'ArrowDown' && direzione !== 'su') direzione = 'giu';
+  if (e.key === 'ArrowLeft' && direzione !== 'destra') direzione = 'sinistra';
+  if (e.key === 'ArrowRight' && direzione !== 'sinistra') direzione = 'destra';
+});
+nuovaMela(); disegna(); const giro = setInterval(passo, 150);
+</script></body></html>

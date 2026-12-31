@@ -24,6 +24,9 @@ expect('lo stesso con lo stato nascosto in una funzione (dalle classi delle cell
 expect('celle della pagina, il serpente non cresce', await check(fixture('bad_cells_no_growth.html')), { verdict: 'fail', score_increases: true, snake_grows: false });
 expect('il gioco finisce al primo passo (la testa urta se stessa)', await check(fixture('bad_selfhit.html')), { verdict: 'fail', apples_eaten: 0 });
 expect('la mela non sta sulla griglia: non si puo\' mangiare', await check(fixture('bad_offgrid.html')), { verdict: 'fail', apples_eaten: 0 });
+expect('caselle scritte [riga, colonna]', await check(fixture('good_rowcol.html')), { verdict: 'pass', score_increases: true, snake_grows: true, body_follows: true, drawn_grows: true, state_from: 'variabili' });
+expect('i pezzi restano indietro: il corpo non segue la testa', await check(fixture('bad_body_left_behind.html')), { verdict: 'fail', body_follows: false });
+expect('la lista cresce, il serpente disegnato no', await check(fixture('bad_drawn_no_growth.html')), { verdict: 'fail', snake_grows: true, drawn_grows: false });
 expect('la pagina lancia errori mentre gira', await check(fixture('bad_throws.html')), { verdict: 'fail' });
 expect('errore di sintassi', await check(fixture('bad_syntax.txt')), { verdict: 'fail', js_syntax_ok: false });
 expect('nessuna pagina', await check('Certo! Il gioco del serpente e\' un classico.'), { verdict: 'fail', html_found: false });
