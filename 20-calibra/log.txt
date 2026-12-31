@@ -38,3 +38,18 @@ total 17724788
  23/118 fit/calibrazione/derivate/2                  stop      53 token, 106 righe, 4.99 tok/s
  24/118 fit/calibrazione/derivate/4                  stop      67 token, 119 righe, 5.71 tok/s
  25/118 fit/calibrazione/integrali/0                 stop     139 token, 204 righe, 7.26 tok/s
+ 26/118 fit/calibrazione/integrali/2                 stop     119 token, 184 righe, 6.11 tok/s
+ 27/118 fit/calibrazione/integrali/4                 stop     172 token, 237 righe, 5.92 tok/s
+ 28/118 fit/calibrazione/piu_passaggi/0              stop      90 token, 160 righe, 5.52 tok/s
+ 29/118 fit/calibrazione/piu_passaggi/2              stop      56 token, 127 righe, 5.05 tok/s
+ 30/118 fit/calibrazione/piu_passaggi/4              stop     179 token, 249 righe, 5.69 tok/s
+ 31/118 fit/calibrazione/logica_ordine/0             stop      35 token, 94 righe, 4.72 tok/s
+ 32/118 fit/calibrazione/logica_ordine/2             stop      42 token, 110 righe, 4.83 tok/s
+ 33/118 fit/calibrazione/logica_ordine/4             stop      48 token, 120 righe, 5.43 tok/s
+ 34/118 fit/calibrazione/logica_proposizioni/0       stop      58 token, 118 righe, 5.24 tok/s
+ 35/118 fit/calibrazione/logica_proposizioni/2       stop      54 token, 118 righe, 4.74 tok/s
+ 36/118 fit/calibrazione/logica_proposizioni/4       stop      54 token, 114 righe, 5.14 tok/s
+ 37/118 fit/aperta/0                                 stop     496 token, 537 righe, 5.04 tok/s
+ 38/118 fit/aperta-pensa/0                           length   700 token, 740 righe, 5.96 tok/s
+ 39/118 fit/aperta/1                                 length   700 token, 736 righe, 6.2 tok/s
+ 40/118 fit/aperta/2                                 stop     615 token, 651 righe, 6.04 tok/s
