@@ -302,8 +302,8 @@ def fit_all(a):
     (out / 'fit.json').write_text(json.dumps(report, indent=1))
 
 
-def candidate(parts_dir, swift, spec, target):
-    """Un file sottile: Swift piu' le parti scelte. spec: "39:r16_l10,38:r16_l10*0.5" (strato:variante[*scala])."""
+def spec_parts(parts_dir, spec):
+    """Le parti nominate da una spec: "39:r16_l10,38:r16_l10*0.5" (strato:variante[*scala]) -> {(strato, 1): Part}."""
     more = {}
     for item in spec.split(','):
         l, name = item.split(':')
@@ -311,7 +311,12 @@ def candidate(parts_dir, swift, spec, target):
         d = np.load(Path(parts_dir) / f'parts-{l}.npz')
         p = zdthin.Part(d[f'{name}/D'], d[f'{name}/U'], d[f'{name}/unit'] * float(scale or 1), d[f'{name}/base'] * float(scale or 1))
         more[int(l), 1] = more[int(l), 1].join(p) if (int(l), 1) in more else p  # piu' parti per lo stesso strato si sommano
-    thin = zdthin.merge(zdthin.read(swift), more)
+    return more
+
+
+def candidate(parts_dir, swift, spec, target):
+    """Un file sottile: Swift piu' le parti scelte."""
+    thin = zdthin.merge(zdthin.read(swift), spec_parts(parts_dir, spec))
     return thin.write(target, overwrite=True)
 
 
@@ -425,7 +430,7 @@ def evaluate(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    p.add_argument('what', choices=('generate', 'replay', 'fit', 'evaluate', 'rows', 'candidate'))
+    p.add_argument('what', choices=('generate', 'replay', 'fit', 'evaluate', 'rows', 'candidate', 'parts'))
     p.add_argument('--program'), p.add_argument('--model'), p.add_argument('--out'), p.add_argument('--data'), p.add_argument('--stats'), p.add_argument('--parts')
     p.add_argument('--seed', type=int, default=11), p.add_argument('--temperature', type=float, default=.2)
     p.add_argument('--layers', default='32,34,35,36,37,38,39'), p.add_argument('--copies', type=int, default=5), p.add_argument('--per-source', type=int, default=4)
@@ -437,5 +442,7 @@ if __name__ == '__main__':
         Path(a.out).write_text(json.dumps(measure(a.model, a.data, a.copies, a.per_source, a.memory, ref=json.loads(Path(a.ref).read_text()) if a.ref else None)))
     elif a.what == 'candidate':
         print(candidate(a.parts, a.model, a.spec, a.target))
+    elif a.what == 'parts':  # le parti di una spec in un file solo, per build.py
+        zdthin.save_parts(a.target, spec_parts(a.parts, a.spec))
     else:
         dict(generate=generate, replay=replay, fit=fit_all, evaluate=evaluate)[a.what](a)
