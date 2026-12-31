@@ -1,0 +1,19 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 69 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 0 s
+runner: 4 core, 15 GB, disco libero 71G,  Intel(R) Xeon(R) 6975P-C
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:55 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:55 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:55 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 11:55 swift-qwen4-35b.zdram
+presi i risultati di 40-indotti: 5 file
+  16 swift      181 s
+  34 swift      369 s
+  52 swift      554 s
