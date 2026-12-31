@@ -103,3 +103,20 @@ total 17674964
   29 base     sfida-validazione/integrali_razionali/2      seme 813   pensa stop      613 token    3.6/s sbagliata 
   30 base     sfida-validazione/fila_logica/0              seme 813   pensa stop      232 token    3.6/s giusta    
   31 base     sfida-validazione/tavole_di_verita/0         seme 813   pensa stop       83 token    3.6/s giusta    
+  32 base     sfida-validazione/poligoni/0                 seme 813   pensa stop     1112 token    3.6/s giusta    
+  33 base     sfida-validazione/integrali_razionali/4      seme 813   pensa stop      756 token    3.6/s sbagliata 
+  34 base     sfida-validazione/resti/0                    seme 813   pensa stop       89 token    3.7/s giusta    
+  35 base     sfida-validazione/fila_logica/4              seme 813   pensa stop      384 token    3.6/s giusta    
+  36 base     sfida-validazione/resti/2                    seme 813   pensa stop      247 token    3.8/s giusta    
+  37 base     sfida-validazione/percentuali/0              seme 813   pensa stop      336 token    3.9/s giusta    
+  38 base     sfida-validazione/tavole_di_verita/4         seme 813   pensa stop      570 token    3.8/s giusta    
+  39 base     sfida-validazione/fila_logica/2              seme 813   pensa stop      800 token    3.7/s giusta    
+  40 base     sfida-validazione/percentuali/2              seme 813   pensa stop      285 token    4.3/s sbagliata 
+  41 base     sfida-validazione/percentuali/4              seme 813   pensa stop      314 token    5.4/s giusta    
+  42 base     sfida-validazione/resti/4                    seme 813   pensa stop     1084 token    5.1/s giusta    
+  43 base     sfida-validazione/poligoni/4                 seme 813   pensa stop     2472 token    4.4/s sbagliata 
+  44 base     sfida-validazione/potenze_modulo/0           seme 813   pensa length   4096 token    4.2/s sbagliata LOOP thinking_paragraphs
+  45 base     sfida-validazione/tavole_di_verita/2         seme 813   pensa length   4096 token    8.4/s sbagliata 
+base {'answers': 45, 'graded': 45, 'correct': 35, 'loops': 1, 'loop_kinds': {'thinking_paragraphs': 1}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 2, 'errors': 0, 'tokens_per_second_median': 3.75, 'tokens_total': 29853}
+   {'sistemi_tre': '3/3', 'prodotti': '3/3', 'potenze_modulo': '1/3', 'conta_multipli': '3/3', 'conta_cifre': '3/3', 'urna': '2/3', 'posti_a_sedere': '3/3', 'successioni': '2/3', 'integrali_razionali': '1/3', 'poligoni': '1/3', 'traccia_codice': '3/3', 'fila_logica': '3/3', 'tavole_di_verita': '2/3', 'resti': '3/3', 'percentuali': '2/3'}
+stato: 0 (3 = tempo finito, da riprendere)
