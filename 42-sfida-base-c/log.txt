@@ -1,0 +1,244 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 98 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V45 96-Core Processor
+total 17674964
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:33 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:33 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:32 qwen4-35b.zdram
+   1 base     validazione/aritmetica/0                     seme 813         stop        4 token    8.5/s sbagliata 
+   2 base     validazione/aritmetica/0                     seme 813   pensa stop       45 token   13.2/s giusta    
+   3 base     validazione/aritmetica/1                     seme 813         stop        4 token   12.8/s sbagliata 
+   4 base     validazione/aritmetica/1                     seme 813   pensa stop       46 token   18.3/s giusta    
+{
+ "state": "stop",
+ "answer_text": "617",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5474.1,
+  "total_ms": 5827.5,
+  "passes": 3,
+  "experts": 4249,
+  "experts_read": 3084,
+  "bytes_read": 3871729552
+ },
+ "round": false,
+ "first_ms": 5474.1,
+ "total_ms": 5827.5,
+ "experts_read": 3084,
+ "bytes_read": 3871729552,
+ "tokens_per_second": 8.49,
+ "wall_s": 5.83,
+ "answer": "617",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "617",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 7845.2,
+ "rss_peak_mb": 7845.2,
+ "model": "base",
+ "file": "qwen4-35b.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 base     sfida-validazione/prodotti/1                 seme 813         stop        8 token    2.1/s sbagliata 
+   2 base     sfida-validazione/prodotti/2                 seme 813         stop       10 token    2.7/s sbagliata 
+   3 base     sfida-validazione/prodotti/2                 seme 7           stop       10 token    2.7/s sbagliata 
+   4 base     sfida-validazione/prodotti/1                 seme 7           stop        8 token    2.1/s sbagliata 
+   5 base     sfida-validazione/prodotti/0                 seme 7           stop        9 token    2.2/s sbagliata 
+   6 base     sfida-validazione/prodotti/0                 seme 813         stop        9 token    1.1/s sbagliata 
+   7 base     sfida-validazione/prodotti/3                 seme 813         stop        8 token    1.9/s sbagliata 
+   8 base     sfida-validazione/prodotti/3                 seme 7           stop        9 token    1.3/s sbagliata 
+   9 base     sfida-validazione/potenze_modulo/0           seme 813         stop        3 token    0.8/s sbagliata 
+  10 base     sfida-validazione/potenze_modulo/1           seme 813         stop        4 token    1.2/s sbagliata 
+  11 base     sfida-validazione/potenze_modulo/0           seme 7           stop        3 token    2.1/s sbagliata 
+  12 base     sfida-validazione/potenze_modulo/1           seme 7           stop        4 token    0.9/s sbagliata 
+  13 base     sfida-validazione/potenze_modulo/3           seme 813         stop        3 token    2.3/s sbagliata 
+  14 base     sfida-validazione/prodotti/5                 seme 813         stop       10 token    1.5/s sbagliata 
+  15 base     sfida-validazione/prodotti/4                 seme 813         stop       11 token    1.2/s sbagliata 
+  16 base     sfida-validazione/prodotti/5                 seme 7           stop       10 token    1.1/s sbagliata 
+  17 base     sfida-validazione/potenze_modulo/3           seme 7           stop        3 token    0.8/s sbagliata 
+  18 base     sfida-validazione/prodotti/4                 seme 7           stop       11 token    1.0/s sbagliata 
+  19 base     sfida-validazione/sistemi_tre/0              seme 813         stop        3 token    1.6/s sbagliata 
+  20 base     sfida-validazione/sistemi_tre/0              seme 7           stop        3 token    1.0/s sbagliata 
+  21 base     sfida-validazione/sistemi_tre/1              seme 813         stop        3 token    2.1/s sbagliata 
+  22 base     sfida-validazione/sistemi_tre/1              seme 7           stop        3 token    0.9/s giusta    
+  23 base     sfida-validazione/sistemi_tre/2              seme 813         stop        3 token    2.7/s sbagliata 
+  24 base     sfida-validazione/sistemi_tre/2              seme 7           stop        3 token    0.9/s sbagliata 
+  25 base     sfida-validazione/potenze_modulo/5           seme 813         stop       23 token    2.1/s sbagliata 
+  26 base     sfida-validazione/sistemi_tre/3              seme 7           stop        4 token    1.0/s sbagliata 
+  27 base     sfida-validazione/sistemi_tre/4              seme 813         stop       13 token    2.2/s sbagliata 
+  28 base     sfida-validazione/sistemi_tre/5              seme 813         stop        3 token    1.2/s sbagliata 
+  29 base     sfida-validazione/sistemi_tre/5              seme 7           stop        3 token    2.0/s sbagliata 
+  30 base     sfida-validazione/conta_multipli/0           seme 813         stop        3 token    1.9/s sbagliata 
+  31 base     sfida-validazione/conta_multipli/0           seme 7           stop        3 token    1.8/s sbagliata 
+  32 base     sfida-validazione/potenze_modulo/5           seme 7           stop       90 token    2.8/s sbagliata 
+  33 base     sfida-validazione/conta_multipli/1           seme 813         stop        4 token    2.3/s sbagliata 
+  34 base     sfida-validazione/sistemi_tre/4              seme 7           stop       46 token    2.3/s sbagliata 
+  35 base     sfida-validazione/conta_multipli/2           seme 813         stop        3 token    3.0/s sbagliata 
+  36 base     sfida-validazione/conta_multipli/1           seme 7           stop        4 token    3.5/s sbagliata 
+  37 base     sfida-validazione/conta_multipli/2           seme 7           stop        3 token    0.7/s sbagliata 
+  38 base     sfida-validazione/conta_multipli/3           seme 7           stop        4 token    1.0/s sbagliata 
+  39 base     sfida-validazione/conta_multipli/3           seme 813         stop        4 token    1.0/s sbagliata 
+  40 base     sfida-validazione/conta_multipli/4           seme 813         stop        3 token    2.7/s sbagliata 
+  41 base     sfida-validazione/conta_multipli/4           seme 7           stop        3 token    1.9/s sbagliata 
+  42 base     sfida-validazione/conta_multipli/5           seme 7           stop        4 token    2.3/s sbagliata 
+  43 base     sfida-validazione/conta_multipli/5           seme 813         stop        4 token    2.3/s sbagliata 
+  44 base     sfida-validazione/conta_cifre/0              seme 813         stop        5 token    2.4/s sbagliata 
+  45 base     sfida-validazione/conta_cifre/0              seme 7           stop        5 token    2.4/s sbagliata 
+  46 base     sfida-validazione/conta_cifre/1              seme 813         stop        5 token    2.4/s sbagliata 
+  47 base     sfida-validazione/conta_cifre/2              seme 7           stop        3 token    1.8/s sbagliata 
+  48 base     sfida-validazione/conta_cifre/2              seme 813         stop        3 token    1.8/s sbagliata 
+  49 base     sfida-validazione/conta_cifre/1              seme 7           stop        5 token    1.6/s sbagliata 
+  50 base     sfida-validazione/conta_cifre/3              seme 7           stop        3 token    1.6/s sbagliata 
+  51 base     sfida-validazione/conta_cifre/3              seme 813         stop        3 token    1.6/s sbagliata 
+  52 base     sfida-validazione/conta_cifre/4              seme 813         stop        3 token    1.6/s sbagliata 
+  53 base     sfida-validazione/conta_cifre/4              seme 7           stop        3 token    2.7/s sbagliata 
+  54 base     sfida-validazione/conta_cifre/5              seme 813         stop        4 token    2.6/s sbagliata 
+  55 base     sfida-validazione/conta_cifre/5              seme 7           stop        3 token    0.7/s sbagliata 
+  56 base     sfida-validazione/posti_a_sedere/0           seme 7           stop        5 token    1.5/s sbagliata 
+  57 base     sfida-validazione/posti_a_sedere/0           seme 813         stop        5 token    1.5/s sbagliata 
+  58 base     sfida-validazione/posti_a_sedere/1           seme 813         stop        3 token    2.5/s sbagliata 
+  59 base     sfida-validazione/posti_a_sedere/1           seme 7           stop        3 token    1.5/s sbagliata 
+  60 base     sfida-validazione/posti_a_sedere/3           seme 813         stop        5 token    2.4/s sbagliata 
+  61 base     sfida-validazione/posti_a_sedere/3           seme 7           stop        5 token    2.4/s sbagliata 
+  62 base     sfida-validazione/posti_a_sedere/4           seme 813         stop        6 token    2.0/s sbagliata 
+  63 base     sfida-validazione/potenze_modulo/2           seme 7           stop      378 token    2.8/s giusta    
+  64 base     sfida-validazione/potenze_modulo/4           seme 7           length    384 token    2.9/s sbagliata 
+  65 base     sfida-validazione/potenze_modulo/2           seme 813         length    384 token    2.8/s sbagliata 
+  66 base     sfida-validazione/posti_a_sedere/5           seme 7           stop        4 token    1.4/s sbagliata 
+  67 base     sfida-validazione/posti_a_sedere/5           seme 813         stop        4 token    1.4/s sbagliata 
+  68 base     sfida-validazione/potenze_modulo/4           seme 813         length    384 token    2.7/s sbagliata 
+  69 base     sfida-validazione/sistemi_tre/3              seme 813         length    384 token    2.9/s sbagliata 
+  70 base     sfida-validazione/urna/1                     seme 813         stop      119 token    3.5/s giusta    
+  71 base     sfida-validazione/urna/1                     seme 7           stop      129 token    3.5/s giusta    
+  72 base     sfida-validazione/posti_a_sedere/2           seme 7           length    384 token    3.0/s sbagliata 
+  73 base     sfida-validazione/urna/0                     seme 7           stop      205 token    3.6/s giusta    
+  74 base     sfida-validazione/posti_a_sedere/2           seme 813         length    384 token    2.9/s sbagliata 
+  75 base     sfida-validazione/posti_a_sedere/4           seme 7           length    384 token    3.1/s sbagliata 
+  76 base     sfida-validazione/urna/0                     seme 813         stop      242 token    3.4/s giusta    
+  77 base     sfida-validazione/urna/3                     seme 813         stop      188 token    3.9/s giusta    
+  78 base     sfida-validazione/successioni/0              seme 813         stop        2 token    2.1/s sbagliata 
+  79 base     sfida-validazione/successioni/0              seme 7           stop        2 token    4.5/s sbagliata 
+  80 base     sfida-validazione/successioni/1              seme 813         stop        4 token    3.7/s sbagliata 
+  81 base     sfida-validazione/successioni/1              seme 7           stop        4 token    3.5/s sbagliata 
+  82 base     sfida-validazione/successioni/2              seme 813         stop       13 token    2.3/s sbagliata 
+  83 base     sfida-validazione/urna/5                     seme 813         stop      142 token    3.4/s sbagliata 
+  84 base     sfida-validazione/successioni/2              seme 7           stop       13 token    3.1/s sbagliata 
+  85 base     sfida-validazione/successioni/3              seme 7           stop        3 token    3.8/s sbagliata 
+  86 base     sfida-validazione/successioni/3              seme 813         stop       13 token    2.3/s sbagliata 
+  87 base     sfida-validazione/successioni/4              seme 813         stop       15 token    3.1/s sbagliata 
+  88 base     sfida-validazione/urna/2                     seme 813         length    384 token    3.5/s sbagliata 
+  89 base     sfida-validazione/successioni/5              seme 7           stop       13 token    2.9/s sbagliata 
+  90 base     sfida-validazione/successioni/5              seme 813         stop       13 token    2.9/s sbagliata 
+  91 base     sfida-validazione/successioni/4              seme 7           stop       15 token    1.8/s sbagliata 
+  92 base     sfida-validazione/urna/3                     seme 7           stop      219 token    3.0/s giusta    
+  93 base     sfida-validazione/urna/5                     seme 7           stop      202 token    3.0/s giusta    
+  94 base     sfida-validazione/urna/2                     seme 7           stop      359 token    3.3/s giusta    
+  95 base     sfida-validazione/urna/4                     seme 813         length    384 token    3.2/s sbagliata 
+  96 base     sfida-validazione/urna/4                     seme 7           length    384 token    3.1/s sbagliata 
+  97 base     sfida-validazione/poligoni/1                 seme 813         stop      231 token    3.3/s giusta    
+  98 base     sfida-validazione/poligoni/0                 seme 813         stop      268 token    3.4/s giusta    
+  99 base     sfida-validazione/poligoni/0                 seme 7           length    384 token    3.9/s sbagliata 
+ 100 base     sfida-validazione/poligoni/1                 seme 7           stop      328 token    3.3/s giusta    
+ 101 base     sfida-validazione/poligoni/2                 seme 813         length    384 token    3.8/s sbagliata 
+ 102 base     sfida-validazione/poligoni/3                 seme 813         stop      269 token    3.9/s sbagliata 
+ 103 base     sfida-validazione/poligoni/2                 seme 7           length    384 token    3.5/s sbagliata 
+ 104 base     sfida-validazione/integrali_razionali/0      seme 813         stop       57 token    3.7/s giusta    
+ 105 base     sfida-validazione/integrali_razionali/0      seme 7           stop       62 token    3.8/s giusta    
+ 106 base     sfida-validazione/poligoni/3                 seme 7           stop      383 token    3.9/s giusta    
+ 107 base     sfida-validazione/integrali_razionali/1      seme 813         stop      112 token    3.9/s sbagliata 
+ 108 base     sfida-validazione/integrali_razionali/1      seme 7           stop      112 token    3.8/s sbagliata 
+ 109 base     sfida-validazione/poligoni/4                 seme 813         length    384 token    3.9/s sbagliata 
+ 110 base     sfida-validazione/poligoni/4                 seme 7           length    384 token    3.8/s sbagliata 
+ 111 base     sfida-validazione/poligoni/5                 seme 813         length    384 token    3.8/s sbagliata 
+ 112 base     sfida-validazione/poligoni/5                 seme 7           length    384 token    3.8/s sbagliata 
+ 113 base     sfida-validazione/integrali_razionali/5      seme 813         stop        9 token    3.7/s sbagliata 
+ 114 base     sfida-validazione/integrali_razionali/5      seme 7           stop        9 token    4.6/s sbagliata 
+ 115 base     sfida-validazione/traccia_codice/0           seme 813         stop        5 token    1.4/s sbagliata 
+ 116 base     sfida-validazione/traccia_codice/0           seme 7           stop        5 token    1.4/s sbagliata 
+ 117 base     sfida-validazione/traccia_codice/1           seme 813         stop        5 token    1.6/s sbagliata 
+ 118 base     sfida-validazione/traccia_codice/1           seme 7           stop        5 token    1.6/s sbagliata 
+ 119 base     sfida-validazione/traccia_codice/2           seme 7           stop        5 token    1.4/s sbagliata 
+ 120 base     sfida-validazione/traccia_codice/2           seme 813         stop        5 token    1.4/s sbagliata 
+ 121 base     sfida-validazione/traccia_codice/3           seme 7           stop        5 token    1.5/s sbagliata 
+ 122 base     sfida-validazione/traccia_codice/3           seme 813         stop        5 token    1.5/s sbagliata 
+ 123 base     sfida-validazione/traccia_codice/4           seme 813         stop        5 token    1.5/s sbagliata 
+ 124 base     sfida-validazione/traccia_codice/4           seme 7           stop        5 token    1.5/s sbagliata 
+ 125 base     sfida-validazione/traccia_codice/5           seme 813         stop        5 token    1.4/s sbagliata 
+ 126 base     sfida-validazione/traccia_codice/5           seme 7           stop        5 token    1.4/s sbagliata 
+ 127 base     sfida-validazione/fila_logica/0              seme 813         stop        5 token    2.0/s sbagliata 
+ 128 base     sfida-validazione/fila_logica/0              seme 7           stop        5 token    2.0/s sbagliata 
+ 129 base     sfida-validazione/fila_logica/1              seme 813         stop        5 token    2.1/s giusta    
+ 130 base     sfida-validazione/integrali_razionali/2      seme 813         length    384 token    3.4/s sbagliata 
+ 131 base     sfida-validazione/fila_logica/1              seme 7           stop        5 token    2.1/s giusta    
+ 132 base     sfida-validazione/fila_logica/3              seme 813         stop        5 token    2.2/s sbagliata 
+ 133 base     sfida-validazione/fila_logica/2              seme 813         stop        5 token    0.8/s giusta    
+ 134 base     sfida-validazione/fila_logica/2              seme 7           stop        5 token    0.8/s giusta    
+ 135 base     sfida-validazione/fila_logica/3              seme 7           stop        5 token    3.7/s sbagliata 
+ 136 base     sfida-validazione/fila_logica/4              seme 813         stop        6 token    4.0/s giusta    
+ 137 base     sfida-validazione/fila_logica/4              seme 7           stop        6 token    0.9/s giusta    
+ 138 base     sfida-validazione/fila_logica/5              seme 7           stop        5 token    1.2/s sbagliata 
+ 139 base     sfida-validazione/fila_logica/5              seme 813         stop        5 token    1.3/s sbagliata 
+ 140 base     sfida-validazione/tavole_di_verita/0         seme 813         stop        5 token    1.2/s sbagliata 
+ 141 base     sfida-validazione/tavole_di_verita/1         seme 813         stop        4 token    2.9/s sbagliata 
+ 142 base     sfida-validazione/tavole_di_verita/0         seme 7           stop        5 token    1.3/s sbagliata 
+ 143 base     sfida-validazione/tavole_di_verita/1         seme 7           stop        4 token    0.9/s sbagliata 
+ 144 base     sfida-validazione/integrali_razionali/3      seme 813         length    384 token    3.1/s sbagliata 
+ 145 base     sfida-validazione/tavole_di_verita/2         seme 813         stop        3 token    0.6/s sbagliata 
+ 146 base     sfida-validazione/integrali_razionali/2      seme 7           length    384 token    3.0/s sbagliata 
+ 147 base     sfida-validazione/tavole_di_verita/2         seme 7           stop        3 token    0.6/s sbagliata 
+ 148 base     sfida-validazione/tavole_di_verita/3         seme 7           stop        3 token    0.6/s sbagliata 
+ 149 base     sfida-validazione/tavole_di_verita/3         seme 813         stop        3 token    0.6/s sbagliata 
+ 150 base     sfida-validazione/tavole_di_verita/4         seme 7           stop        3 token    1.1/s sbagliata 
+ 151 base     sfida-validazione/integrali_razionali/3      seme 7           length    384 token    2.9/s sbagliata 
+ 152 base     sfida-validazione/tavole_di_verita/4         seme 813         stop        3 token    1.1/s sbagliata 
+ 153 base     sfida-validazione/tavole_di_verita/5         seme 813         stop        3 token    0.5/s sbagliata 
+ 154 base     sfida-validazione/tavole_di_verita/5         seme 7           stop        3 token    1.5/s sbagliata 
+ 155 base     sfida-validazione/resti/1                    seme 813         stop        4 token    0.8/s giusta    
+ 156 base     sfida-validazione/resti/1                    seme 7           stop        4 token    0.8/s giusta    
+ 157 base     sfida-validazione/resti/2                    seme 7           stop        6 token    1.0/s sbagliata 
+ 158 base     sfida-validazione/resti/4                    seme 813         stop        6 token    1.7/s sbagliata 
+ 159 base     sfida-validazione/resti/0                    seme 813         stop       36 token    2.4/s giusta    
+ 160 base     sfida-validazione/resti/0                    seme 7           stop       38 token    2.5/s giusta    
+ 161 base     sfida-validazione/resti/4                    seme 7           stop        6 token    1.3/s sbagliata 
+ 162 base     sfida-validazione/integrali_razionali/4      seme 813         length    384 token    2.7/s sbagliata 
+ 163 base     sfida-validazione/integrali_razionali/4      seme 7           length    384 token    2.7/s sbagliata 
+ 164 base     sfida-validazione/resti/3                    seme 813         stop       59 token    2.7/s giusta    
+ 165 base     sfida-validazione/resti/3                    seme 7           stop       59 token    2.7/s giusta    
+ 166 base     sfida-validazione/percentuali/1              seme 813         stop        7 token    2.1/s sbagliata 
+ 167 base     sfida-validazione/resti/5                    seme 7           stop       55 token    2.5/s sbagliata 
+ 168 base     sfida-validazione/resti/5                    seme 813         stop       55 token    2.5/s sbagliata 
+ 169 base     sfida-validazione/percentuali/0              seme 7           stop       85 token    2.6/s giusta    
+ 170 base     sfida-validazione/percentuali/0              seme 813         stop      135 token    2.8/s giusta    
