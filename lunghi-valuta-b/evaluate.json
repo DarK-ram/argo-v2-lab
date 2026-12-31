@@ -1,0 +1,39 @@
+{
+ "swift": {
+  "dopo_2": {
+   "n": 184,
+   "p_again": 0.139940422752411,
+   "p_onward": 0.7929548974221976,
+   "first_again": 0.1358695652173913,
+   "first_onward": 0.8695652173913043
+  },
+  "dopo_3": {
+   "n": 184,
+   "p_again": 0.32373816817205264,
+   "p_onward": 0.5774455045168225,
+   "first_again": 0.3532608695652174,
+   "first_onward": 0.657608695652174
+  },
+  "normale": {
+   "n": 920,
+   "kl_mean": 0.0,
+   "kl_p95": 0.0,
+   "same_first": 1.0
+  }
+ },
+ "L34": {
+  "error": "tempo finito"
+ },
+ "L32": {
+  "error": "tempo finito"
+ },
+ "m39": {
+  "error": "tempo finito"
+ },
+ "c39": {
+  "error": "tempo finito"
+ },
+ "d39r32": {
+  "error": "tempo finito"
+ }
+}
