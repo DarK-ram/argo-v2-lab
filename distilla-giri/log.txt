@@ -372,3 +372,4 @@ d31              KL 0.2152 (mediana 0.0006), stesso primo token 0.907, loop: con
 swift64          KL 0.2542 (mediana 0.0009), stesso primo token 0.904, loop: continua 0.330 riprende 0.690 (insegnante 0.348 / 0.652)
 argo1            KL 0.2563 (mediana 0.0009), stesso primo token 0.903, loop: continua 0.310 riprende 0.673 (insegnante 0.348 / 0.652)
 d63              KL 0.2121 (mediana 0.0006), stesso primo token 0.906, loop: continua 0.381 riprende 0.646 (insegnante 0.348 / 0.652)
+d31_mezzo        KL 0.2220 (mediana 0.0006), stesso primo token 0.906, loop: continua 0.330 riprende 0.688 (insegnante 0.348 / 0.652)
