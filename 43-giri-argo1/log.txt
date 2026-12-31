@@ -78,3 +78,10 @@ total 17775008
  "expected": "629",
  "together": 1
 }   1 argo1    giri/07                                      seme 813   pensa stop     1757 token    2.8/s -         
+   2 argo1    giri/05                                      seme 813   pensa stop     1872 token    2.6/s -         
+   3 argo1    giri/01                                      seme 813   pensa stop     2037 token    2.6/s -         
+   4 argo1    giri/06                                      seme 813   pensa stop     2825 token    2.7/s -         
+   5 argo1    giri/09                                      seme 813   pensa stop      810 token    2.3/s -         LOOP thinking_circling,thinking_paragraphs
+   6 argo1    giri/02                                      seme 813   pensa stop     3200 token    2.6/s -         
+   7 argo1    giri/04                                      seme 813   pensa stop     3395 token    2.6/s -         LOOP thinking_paragraphs
+   8 argo1    giri/08                                      seme 813   pensa stop     2047 token    2.9/s -         
