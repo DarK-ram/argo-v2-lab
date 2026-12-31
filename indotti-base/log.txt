@@ -21,3 +21,6 @@ presi i risultati di 40-indotti: 5 file
  140 base      1996 s
  158 base      2232 s
  174 base      2447 s
+ 192 base      2698 s
+ 210 base      2953 s
+ 228 base      3186 s
