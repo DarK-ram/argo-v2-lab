@@ -1,0 +1,539 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 312 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 3 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 2 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 10:23 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:23 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:23 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:22 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 10:23 swift-qwen4-35b.zdram
+   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    5.3/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token    9.8/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813         stop        4 token    7.4/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token   12.6/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5704.1,
+  "total_ms": 6268.8,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 2710,
+  "bytes_read": 3371276704
+ },
+ "round": false,
+ "first_ms": 5704.1,
+ "total_ms": 6268.8,
+ "experts_read": 2710,
+ "bytes_read": 3371276704,
+ "tokens_per_second": 5.31,
+ "wall_s": 6.27
+}   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    4.3/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 7           stop        4 token    9.1/s sbagliata 
+   3 argo1    validazione/aritmetica/0                     seme 2026        stop        4 token   10.4/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813         stop        4 token    7.3/s sbagliata 
+   5 argo1    validazione/aritmetica/1                     seme 7           stop        4 token    8.3/s sbagliata 
+   6 argo1    validazione/aritmetica/1                     seme 2026        stop        4 token    8.8/s sbagliata 
+   7 argo1    validazione/aritmetica/2                     seme 813         stop        4 token    7.1/s sbagliata 
+   8 argo1    validazione/aritmetica/2                     seme 7           stop        4 token    9.1/s sbagliata 
+   9 argo1    validazione/aritmetica/2                     seme 2026        stop        4 token    9.1/s sbagliata 
+  10 argo1    validazione/aritmetica/3                     seme 813         stop        4 token   10.8/s giusta    
+  11 argo1    validazione/aritmetica/3                     seme 7           stop        4 token   13.9/s giusta    
+  12 argo1    validazione/aritmetica/3                     seme 2026        stop        4 token   13.7/s giusta    
+  13 argo1    validazione/aritmetica/4                     seme 813         stop        7 token   10.4/s sbagliata 
+  14 argo1    validazione/aritmetica/4                     seme 7           stop        7 token    8.1/s sbagliata 
+  15 argo1    validazione/aritmetica/4                     seme 2026        stop        7 token    7.6/s sbagliata 
+  16 argo1    validazione/aritmetica/5                     seme 813         stop        7 token    6.7/s sbagliata 
+  17 argo1    validazione/aritmetica/5                     seme 7           stop        7 token    7.3/s sbagliata 
+  18 argo1    validazione/aritmetica/5                     seme 2026        stop        7 token    7.8/s sbagliata 
+  19 argo1    validazione/frazioni/0                       seme 813         stop        4 token    7.3/s giusta    
+  20 argo1    validazione/frazioni/0                       seme 7           stop        4 token    6.8/s giusta    
+  21 argo1    validazione/frazioni/0                       seme 2026        stop        4 token    6.6/s giusta    
+  22 argo1    validazione/frazioni/1                       seme 813         stop       43 token   15.3/s sbagliata 
+  23 argo1    validazione/frazioni/1                       seme 7           stop       45 token   15.4/s sbagliata 
+  24 argo1    validazione/frazioni/1                       seme 2026        stop       43 token   15.3/s sbagliata 
+  25 argo1    validazione/frazioni/2                       seme 813         stop       37 token   16.1/s sbagliata 
+  26 argo1    validazione/frazioni/2                       seme 7           stop       37 token   17.6/s sbagliata 
+  27 argo1    validazione/frazioni/2                       seme 2026        stop       37 token   16.7/s sbagliata 
+  28 argo1    validazione/frazioni/3                       seme 813         length     64 token   14.6/s sbagliata 
+  29 argo1    validazione/frazioni/3                       seme 7           length     64 token   15.2/s sbagliata 
+  30 argo1    validazione/frazioni/3                       seme 2026        length     64 token   15.3/s sbagliata 
+  31 argo1    validazione/frazioni/4                       seme 813         stop       47 token   17.3/s sbagliata 
+  32 argo1    validazione/frazioni/4                       seme 7           stop       46 token   16.7/s sbagliata 
+  33 argo1    validazione/frazioni/4                       seme 2026        stop       47 token   17.6/s sbagliata 
+  34 argo1    validazione/frazioni/5                       seme 813         stop       30 token   17.0/s sbagliata 
+  35 argo1    validazione/frazioni/5                       seme 7           stop       30 token   15.0/s sbagliata 
+  36 argo1    validazione/frazioni/5                       seme 2026        stop       30 token   15.3/s sbagliata 
+  37 argo1    validazione/equazioni_lineari/0              seme 813         stop        2 token    9.6/s giusta    
+  38 argo1    validazione/equazioni_lineari/0              seme 7           stop        2 token   11.3/s giusta    
+  39 argo1    validazione/equazioni_lineari/0              seme 2026        stop        2 token   11.3/s giusta    
+  40 argo1    validazione/equazioni_lineari/1              seme 813         stop        2 token    9.7/s giusta    
+  41 argo1    validazione/equazioni_lineari/1              seme 7           stop        2 token    8.5/s giusta    
+  42 argo1    validazione/equazioni_lineari/1              seme 2026        stop        2 token    8.1/s giusta    
+  43 argo1    validazione/equazioni_lineari/2              seme 813         stop       57 token   18.8/s sbagliata 
+  44 argo1    validazione/equazioni_lineari/2              seme 7           stop       57 token   13.9/s sbagliata 
+  45 argo1    validazione/equazioni_lineari/2              seme 2026        stop       57 token   14.0/s sbagliata 
+  46 argo1    validazione/equazioni_lineari/3              seme 813         stop       59 token   16.2/s sbagliata 
+  47 argo1    validazione/equazioni_lineari/3              seme 7           stop       59 token   15.0/s sbagliata 
+  48 argo1    validazione/equazioni_lineari/3              seme 2026        stop       59 token   16.9/s sbagliata 
+  49 argo1    validazione/equazioni_lineari/4              seme 813         stop       46 token   16.6/s sbagliata 
+  50 argo1    validazione/equazioni_lineari/4              seme 7           stop       46 token   13.6/s sbagliata 
+  51 argo1    validazione/equazioni_lineari/4              seme 2026        stop       46 token   14.7/s sbagliata 
+  52 argo1    validazione/equazioni_lineari/5              seme 813         stop       58 token   17.6/s sbagliata 
+  53 argo1    validazione/equazioni_lineari/5              seme 7           stop       56 token   16.6/s sbagliata 
+  54 argo1    validazione/equazioni_lineari/5              seme 2026        stop       56 token   15.2/s sbagliata 
+  55 argo1    validazione/equazioni_quadratiche/0          seme 813         stop        2 token    7.4/s giusta    
+  56 argo1    validazione/equazioni_quadratiche/0          seme 7           stop        2 token    7.1/s giusta    
+  57 argo1    validazione/equazioni_quadratiche/0          seme 2026        stop        2 token    7.4/s giusta    
+  58 argo1    validazione/equazioni_quadratiche/1          seme 813         stop        2 token    9.5/s sbagliata 
+  59 argo1    validazione/equazioni_quadratiche/1          seme 7           stop        2 token   10.9/s sbagliata 
+  60 argo1    validazione/equazioni_quadratiche/1          seme 2026        stop        2 token   11.4/s sbagliata 
+  61 argo1    validazione/equazioni_quadratiche/2          seme 813         stop        2 token    9.0/s giusta    
+  62 argo1    validazione/equazioni_quadratiche/2          seme 7           stop        2 token   11.1/s giusta    
+  63 argo1    validazione/equazioni_quadratiche/2          seme 2026        stop        2 token   11.3/s giusta    
+  64 argo1    validazione/equazioni_quadratiche/3          seme 813         stop        2 token    9.4/s giusta    
+  65 argo1    validazione/equazioni_quadratiche/3          seme 7           stop        2 token    6.5/s giusta    
+  66 argo1    validazione/equazioni_quadratiche/3          seme 2026        stop        2 token    4.3/s giusta    
+  67 argo1    validazione/equazioni_quadratiche/4          seme 813         stop        2 token    6.5/s sbagliata 
+  68 argo1    validazione/equazioni_quadratiche/4          seme 7           stop        2 token    7.6/s sbagliata 
+  69 argo1    validazione/equazioni_quadratiche/4          seme 2026        stop        2 token    6.6/s sbagliata 
+  70 argo1    validazione/equazioni_quadratiche/5          seme 813         stop        2 token    6.7/s sbagliata 
+  71 argo1    validazione/equazioni_quadratiche/5          seme 7           stop        4 token   10.4/s sbagliata 
+  72 argo1    validazione/equazioni_quadratiche/5          seme 2026        stop        2 token    7.0/s sbagliata 
+  73 argo1    validazione/sistemi/0                        seme 813         stop        3 token    4.7/s sbagliata 
+  74 argo1    validazione/sistemi/0                        seme 7           stop        3 token    7.4/s sbagliata 
+  75 argo1    validazione/sistemi/0                        seme 2026        stop        3 token    7.4/s sbagliata 
+  76 argo1    validazione/sistemi/1                        seme 813         stop        3 token    8.8/s sbagliata 
+  77 argo1    validazione/sistemi/1                        seme 7           stop        3 token    9.1/s sbagliata 
+  78 argo1    validazione/sistemi/1                        seme 2026        stop        4 token   12.5/s sbagliata 
+  79 argo1    validazione/sistemi/2                        seme 813         stop        2 token    5.9/s sbagliata 
+  80 argo1    validazione/sistemi/2                        seme 7           stop        2 token    5.0/s sbagliata 
+  81 argo1    validazione/sistemi/2                        seme 2026        stop        2 token    4.8/s sbagliata 
+  82 argo1    validazione/sistemi/3                        seme 813         stop       60 token   16.2/s sbagliata 
+  83 argo1    validazione/sistemi/3                        seme 7           stop        2 token    6.9/s sbagliata 
+  84 argo1    validazione/sistemi/3                        seme 2026        length     64 token   16.8/s sbagliata 
+  85 argo1    validazione/sistemi/4                        seme 813         stop        2 token    5.8/s sbagliata 
+  86 argo1    validazione/sistemi/4                        seme 7           stop        2 token    5.9/s sbagliata 
+  87 argo1    validazione/sistemi/4                        seme 2026        stop        2 token    4.3/s sbagliata 
+  88 argo1    validazione/sistemi/5                        seme 813         stop        4 token   11.3/s sbagliata 
+  89 argo1    validazione/sistemi/5                        seme 7           stop        2 token    5.1/s sbagliata 
+  90 argo1    validazione/sistemi/5                        seme 2026        stop        4 token   12.4/s sbagliata 
+  91 argo1    validazione/geometria/0                      seme 813         stop        3 token   13.2/s giusta    
+  92 argo1    validazione/geometria/0                      seme 7           stop        3 token   10.3/s giusta    
+  93 argo1    validazione/geometria/0                      seme 2026        stop        3 token    6.9/s giusta    
+  94 argo1    validazione/geometria/1                      seme 813         stop        3 token    9.6/s sbagliata 
+  95 argo1    validazione/geometria/1                      seme 7           stop        3 token    9.9/s sbagliata 
+  96 argo1    validazione/geometria/1                      seme 2026        stop        3 token    9.5/s sbagliata 
+  97 argo1    validazione/geometria/2                      seme 813         stop        4 token    5.7/s sbagliata 
+  98 argo1    validazione/geometria/2                      seme 7           stop        3 token    5.9/s sbagliata 
+  99 argo1    validazione/geometria/2                      seme 2026        stop        4 token    9.2/s sbagliata 
+ 100 argo1    validazione/geometria/3                      seme 813         stop        4 token   16.4/s giusta    
+ 101 argo1    validazione/geometria/3                      seme 7           stop        4 token    7.5/s giusta    
+ 102 argo1    validazione/geometria/3                      seme 2026        stop        4 token    9.4/s giusta    
+ 103 argo1    validazione/geometria/4                      seme 813         stop        3 token    9.1/s giusta    
+ 104 argo1    validazione/geometria/4                      seme 7           stop        3 token    8.4/s giusta    
+ 105 argo1    validazione/geometria/4                      seme 2026        stop        3 token   10.5/s giusta    
+ 106 argo1    validazione/geometria/5                      seme 813         stop        3 token   13.0/s giusta    
+ 107 argo1    validazione/geometria/5                      seme 7           stop        3 token    9.8/s giusta    
+ 108 argo1    validazione/geometria/5                      seme 2026        stop        3 token    8.1/s giusta    
+ 109 argo1    validazione/probabilita/0                    seme 813         stop        4 token   13.9/s sbagliata 
+ 110 argo1    validazione/probabilita/0                    seme 7           stop        4 token   10.7/s sbagliata 
+ 111 argo1    validazione/probabilita/0                    seme 2026        stop        4 token    8.1/s sbagliata 
+ 112 argo1    validazione/probabilita/1                    seme 813         stop        5 token    7.9/s giusta    
+ 113 argo1    validazione/probabilita/1                    seme 7           stop        5 token   14.6/s giusta    
+ 114 argo1    validazione/probabilita/1                    seme 2026        stop        5 token   21.5/s giusta    
+ 115 argo1    validazione/probabilita/2                    seme 813         stop       30 token   13.5/s sbagliata 
+ 116 argo1    validazione/probabilita/2                    seme 7           stop       30 token   13.9/s sbagliata 
+ 117 argo1    validazione/probabilita/2                    seme 2026        stop       54 token   14.6/s sbagliata 
+ 118 argo1    validazione/probabilita/3                    seme 813         length     64 token   14.2/s sbagliata 
+ 119 argo1    validazione/probabilita/3                    seme 7           length     64 token   14.6/s sbagliata 
+ 120 argo1    validazione/probabilita/3                    seme 2026        length     64 token   14.0/s sbagliata 
+ 121 argo1    validazione/probabilita/4                    seme 813         stop       33 token   15.0/s sbagliata 
+ 122 argo1    validazione/probabilita/4                    seme 7           stop       33 token   14.8/s sbagliata 
+ 123 argo1    validazione/probabilita/4                    seme 2026        stop       33 token   15.1/s sbagliata 
+ 124 argo1    validazione/probabilita/5                    seme 813         stop        5 token    7.7/s giusta    
+ 125 argo1    validazione/probabilita/5                    seme 7           stop        5 token   11.7/s giusta    
+ 126 argo1    validazione/probabilita/5                    seme 2026        stop        5 token   11.9/s giusta    
+ 127 argo1    validazione/derivate/0                       seme 813         stop        2 token    4.8/s giusta    
+ 128 argo1    validazione/derivate/0                       seme 7           stop        2 token   11.3/s giusta    
+ 129 argo1    validazione/derivate/0                       seme 2026        stop        2 token   10.2/s giusta    
+ 130 argo1    validazione/derivate/1                       seme 813         stop       39 token   16.9/s sbagliata 
+ 131 argo1    validazione/derivate/1                       seme 7           stop       39 token   16.0/s sbagliata 
+ 132 argo1    validazione/derivate/1                       seme 2026        stop       39 token   15.0/s sbagliata 
+ 133 argo1    validazione/derivate/2                       seme 813         stop       37 token   12.3/s sbagliata 
+ 134 argo1    validazione/derivate/2                       seme 7           stop       37 token   13.1/s sbagliata 
+ 135 argo1    validazione/derivate/2                       seme 2026        stop       37 token   12.4/s sbagliata 
+ 136 argo1    validazione/derivate/3                       seme 813         stop       43 token   14.4/s sbagliata 
+ 137 argo1    validazione/derivate/3                       seme 7           stop       43 token   14.8/s sbagliata 
+ 138 argo1    validazione/derivate/3                       seme 2026        stop       46 token   16.1/s sbagliata 
+ 139 argo1    validazione/derivate/4                       seme 813         stop       34 token   14.7/s sbagliata 
+ 140 argo1    validazione/derivate/4                       seme 7           stop       34 token   15.6/s sbagliata 
+ 141 argo1    validazione/derivate/4                       seme 2026        stop       34 token   15.2/s sbagliata 
+ 142 argo1    validazione/derivate/5                       seme 813         length     64 token   13.8/s sbagliata 
+ 143 argo1    validazione/derivate/5                       seme 7           length     64 token   15.5/s sbagliata 
+ 144 argo1    validazione/derivate/5                       seme 2026        length     64 token   15.8/s sbagliata 
+ 145 argo1    validazione/integrali/0                      seme 813         stop       46 token   15.6/s sbagliata 
+ 146 argo1    validazione/integrali/0                      seme 7           stop       48 token   16.8/s sbagliata 
+ 147 argo1    validazione/integrali/0                      seme 2026        stop       46 token   17.2/s sbagliata 
+ 148 argo1    validazione/integrali/1                      seme 813         stop       60 token   17.2/s sbagliata 
+ 149 argo1    validazione/integrali/1                      seme 7           stop       60 token   16.1/s sbagliata 
+ 150 argo1    validazione/integrali/1                      seme 2026        stop       60 token   16.4/s sbagliata 
+ 151 argo1    validazione/integrali/2                      seme 813         stop       42 token   15.0/s sbagliata 
+ 152 argo1    validazione/integrali/2                      seme 7           stop       42 token   15.3/s sbagliata 
+ 153 argo1    validazione/integrali/2                      seme 2026        stop       42 token   15.7/s sbagliata 
+ 154 argo1    validazione/integrali/3                      seme 813         stop       43 token   16.8/s sbagliata 
+ 155 argo1    validazione/integrali/3                      seme 7           stop       39 token   15.6/s sbagliata 
+ 156 argo1    validazione/integrali/3                      seme 2026        stop       39 token   15.3/s sbagliata 
+ 157 argo1    validazione/integrali/4                      seme 813         stop       62 token   15.1/s sbagliata 
+ 158 argo1    validazione/integrali/4                      seme 7           stop       62 token   15.4/s sbagliata 
+ 159 argo1    validazione/integrali/4                      seme 2026        stop       62 token   15.3/s sbagliata 
+ 160 argo1    validazione/integrali/5                      seme 813         stop       45 token   15.0/s sbagliata 
+ 161 argo1    validazione/integrali/5                      seme 7           stop       45 token   14.7/s sbagliata 
+ 162 argo1    validazione/integrali/5                      seme 2026        stop       45 token   15.2/s sbagliata 
+ 163 argo1    validazione/piu_passaggi/0                   seme 813         stop        3 token   10.6/s giusta    
+ 164 argo1    validazione/piu_passaggi/0                   seme 7           stop        4 token   10.5/s sbagliata 
+ 165 argo1    validazione/piu_passaggi/0                   seme 2026        stop        4 token   13.8/s sbagliata 
+ 166 argo1    validazione/piu_passaggi/1                   seme 813         stop        4 token    7.1/s sbagliata 
+ 167 argo1    validazione/piu_passaggi/1                   seme 7           stop        4 token   11.7/s sbagliata 
+ 168 argo1    validazione/piu_passaggi/1                   seme 2026        stop        4 token   11.6/s sbagliata 
+ 169 argo1    validazione/piu_passaggi/2                   seme 813         length     64 token   14.7/s sbagliata 
+ 170 argo1    validazione/piu_passaggi/2                   seme 7           length     64 token   13.7/s sbagliata 
+ 171 argo1    validazione/piu_passaggi/2                   seme 2026        length     64 token   15.6/s sbagliata 
+ 172 argo1    validazione/piu_passaggi/3                   seme 813         stop        4 token   12.9/s sbagliata 
+ 173 argo1    validazione/piu_passaggi/3                   seme 7           stop        4 token   12.5/s sbagliata 
+ 174 argo1    validazione/piu_passaggi/3                   seme 2026        stop        4 token    9.3/s sbagliata 
+ 175 argo1    validazione/piu_passaggi/4                   seme 813         stop        4 token   10.9/s sbagliata 
+ 176 argo1    validazione/piu_passaggi/4                   seme 7           stop        4 token   11.3/s giusta    
+ 177 argo1    validazione/piu_passaggi/4                   seme 2026        stop        4 token   10.1/s sbagliata 
+ 178 argo1    validazione/piu_passaggi/5                   seme 813         length     64 token   15.6/s sbagliata 
+ 179 argo1    validazione/piu_passaggi/5                   seme 7           length     64 token   15.2/s sbagliata 
+ 180 argo1    validazione/piu_passaggi/5                   seme 2026        length     64 token   14.2/s sbagliata 
+ 181 argo1    validazione/logica_ordine/0                  seme 813         stop        2 token    9.1/s giusta    
+ 182 argo1    validazione/logica_ordine/0                  seme 7           stop        2 token   11.1/s giusta    
+ 183 argo1    validazione/logica_ordine/0                  seme 2026        stop        2 token    5.0/s giusta    
+ 184 argo1    validazione/logica_ordine/1                  seme 813         stop        3 token   12.9/s giusta    
+ 185 argo1    validazione/logica_ordine/1                  seme 7           stop        3 token   14.7/s giusta    
+ 186 argo1    validazione/logica_ordine/1                  seme 2026        stop        3 token   14.8/s giusta    
+ 187 argo1    validazione/logica_ordine/2                  seme 813         stop        3 token   12.9/s giusta    
+ 188 argo1    validazione/logica_ordine/2                  seme 7           stop        3 token   14.7/s giusta    
+ 189 argo1    validazione/logica_ordine/2                  seme 2026        stop        3 token   14.8/s giusta    
+ 190 argo1    validazione/logica_ordine/3                  seme 813         stop        3 token   13.0/s sbagliata 
+ 191 argo1    validazione/logica_ordine/3                  seme 7           stop        3 token   10.9/s sbagliata 
+ 192 argo1    validazione/logica_ordine/3                  seme 2026        stop        3 token   11.3/s sbagliata 
+ 193 argo1    validazione/logica_ordine/4                  seme 813         stop        3 token   12.8/s giusta    
+ 194 argo1    validazione/logica_ordine/4                  seme 7           stop        3 token   11.6/s giusta    
+ 195 argo1    validazione/logica_ordine/4                  seme 2026        stop        3 token   11.6/s giusta    
+ 196 argo1    validazione/logica_ordine/5                  seme 813         stop        3 token   13.1/s giusta    
+ 197 argo1    validazione/logica_ordine/5                  seme 7           stop        3 token    7.7/s giusta    
+ 198 argo1    validazione/logica_ordine/5                  seme 2026        stop        3 token    7.1/s giusta    
+ 199 argo1    validazione/logica_proposizioni/0            seme 813         stop        3 token   13.3/s giusta    
+ 200 argo1    validazione/logica_proposizioni/0            seme 7           stop        3 token   13.9/s giusta    
+ 201 argo1    validazione/logica_proposizioni/0            seme 2026        stop        3 token   15.0/s giusta    
+ 202 argo1    validazione/logica_proposizioni/1            seme 813         stop        3 token    9.0/s giusta    
+ 203 argo1    validazione/logica_proposizioni/1            seme 7           stop        3 token   15.0/s giusta    
+ 204 argo1    validazione/logica_proposizioni/1            seme 2026        stop        3 token   15.2/s giusta    
+ 205 argo1    validazione/logica_proposizioni/2            seme 813         stop        2 token    6.8/s giusta    
+ 206 argo1    validazione/logica_proposizioni/2            seme 7           stop        2 token    8.8/s giusta    
+ 207 argo1    validazione/logica_proposizioni/2            seme 2026        stop        2 token   11.2/s giusta    
+ 208 argo1    validazione/logica_proposizioni/3            seme 813         stop        3 token   13.3/s giusta    
+ 209 argo1    validazione/logica_proposizioni/3            seme 7           stop        5 token   12.3/s giusta    
+ 210 argo1    validazione/logica_proposizioni/3            seme 2026        stop        5 token    8.9/s giusta    
+ 211 argo1    validazione/logica_proposizioni/4            seme 813         stop        2 token    9.3/s sbagliata 
+ 212 argo1    validazione/logica_proposizioni/4            seme 7           stop        2 token   11.1/s sbagliata 
+ 213 argo1    validazione/logica_proposizioni/4            seme 2026        stop        2 token    8.5/s sbagliata 
+ 214 argo1    validazione/logica_proposizioni/5            seme 813         stop        2 token    9.4/s giusta    
+ 215 argo1    validazione/logica_proposizioni/5            seme 7           stop        2 token   11.2/s giusta    
+ 216 argo1    validazione/logica_proposizioni/5            seme 2026        stop        2 token   11.2/s giusta    
+ 217 argo1    validazione/comprensione/0                   seme 813         stop        3 token   10.6/s giusta    
+ 218 argo1    validazione/comprensione/0                   seme 7           stop        3 token   10.0/s giusta    
+ 219 argo1    validazione/comprensione/0                   seme 2026        stop        3 token    5.5/s giusta    
+ 220 argo1    validazione/comprensione/1                   seme 813         stop        3 token    9.0/s sbagliata 
+ 221 argo1    validazione/comprensione/1                   seme 7           stop        3 token    7.3/s sbagliata 
+ 222 argo1    validazione/comprensione/1                   seme 2026        stop        3 token   10.4/s sbagliata 
+ 223 argo1    validazione/comprensione/2                   seme 813         stop        4 token   13.5/s giusta    
+ 224 argo1    validazione/comprensione/2                   seme 7           stop        4 token   15.2/s giusta    
+ 225 argo1    validazione/comprensione/2                   seme 2026        stop        4 token   15.3/s giusta    
+ 226 argo1    validazione/comprensione/3                   seme 813         stop        3 token    8.3/s giusta    
+ 227 argo1    validazione/comprensione/3                   seme 7           stop        3 token    6.5/s giusta    
+ 228 argo1    validazione/comprensione/3                   seme 2026        stop        3 token    6.0/s giusta    
+ 229 argo1    validazione/comprensione/4                   seme 813         stop        4 token   13.7/s giusta    
+ 230 argo1    validazione/comprensione/4                   seme 7           stop        4 token    8.1/s giusta    
+ 231 argo1    validazione/comprensione/4                   seme 2026        stop        4 token    7.9/s giusta    
+ 232 argo1    validazione/comprensione/5                   seme 813         stop        3 token    7.3/s sbagliata 
+ 233 argo1    validazione/comprensione/5                   seme 7           length     64 token   12.9/s sbagliata 
+ 234 argo1    validazione/comprensione/5                   seme 2026        stop        3 token    4.0/s sbagliata 
+ 235 argo1    codice/validazione/somma_pari                seme 813         stop       32 token   18.2/s giusta    
+ 236 argo1    codice/validazione/somma_pari                seme 7           stop       32 token   16.0/s giusta    
+ 237 argo1    codice/validazione/somma_pari                seme 2026        stop       32 token   15.2/s giusta    
+ 238 argo1    codice/validazione/inverti_parole            seme 813         stop       32 token   17.8/s giusta    
+ 239 argo1    codice/validazione/inverti_parole            seme 7           stop       32 token   15.0/s giusta    
+ 240 argo1    codice/validazione/inverti_parole            seme 2026        stop       27 token   12.2/s giusta    
+ 241 argo1    codice/validazione/conta_vocali              seme 813         stop       42 token   14.9/s giusta    
+ 242 argo1    codice/validazione/conta_vocali              seme 7           stop       42 token   13.3/s giusta    
+ 243 argo1    codice/validazione/conta_vocali              seme 2026        stop       42 token   14.8/s giusta    
+ 244 argo1    codice/validazione/e_primo                   seme 813         stop       92 token   17.7/s giusta    
+ 245 argo1    codice/validazione/e_primo                   seme 7           stop       92 token   15.4/s giusta    
+ 246 argo1    codice/validazione/e_primo                   seme 2026        stop       92 token   13.0/s giusta    
+ 247 argo1    codice/validazione/fibonacci                 seme 813         stop       61 token   17.4/s giusta    
+ 248 argo1    codice/validazione/fibonacci                 seme 7           stop       61 token   17.4/s giusta    
+ 249 argo1    codice/validazione/fibonacci                 seme 2026        stop       61 token   17.9/s giusta    
+ 250 argo1    codice/validazione/palindromo                seme 813         stop       54 token   14.8/s giusta    
+ 251 argo1    codice/validazione/palindromo                seme 7           stop       54 token   13.7/s giusta    
+ 252 argo1    codice/validazione/palindromo                seme 2026        stop       54 token   13.3/s giusta    
+ 253 argo1    codice/validazione/appiattisci               seme 813         stop       60 token   17.9/s giusta    
+ 254 argo1    codice/validazione/appiattisci               seme 7           stop       60 token   16.4/s giusta    
+ 255 argo1    codice/validazione/appiattisci               seme 2026        stop       60 token   14.6/s giusta    
+ 256 argo1    codice/validazione/frequenze                 seme 813         stop       59 token   15.9/s giusta    
+ 257 argo1    codice/validazione/frequenze                 seme 7           stop       59 token   15.6/s giusta    
+ 258 argo1    codice/validazione/frequenze                 seme 2026        stop       59 token   15.2/s giusta    
+ 259 argo1    wanted/dieci_ok                              seme 813         stop       20 token   16.7/s giusta    
+ 260 argo1    wanted/dieci_ok                              seme 7           stop       20 token   17.0/s giusta    
+ 261 argo1    wanted/dieci_ok                              seme 2026        stop       20 token   17.1/s giusta    
+ 262 argo1    wanted/sei_print                             seme 813         stop       30 token   19.0/s giusta    
+ 263 argo1    wanted/sei_print                             seme 7           stop       30 token   16.6/s giusta    
+ 264 argo1    wanted/sei_print                             seme 2026        stop       30 token   13.5/s giusta    
+ 265 argo1    wanted/cinque_la                             seme 813         stop        7 token   10.4/s sbagliata 
+ 266 argo1    wanted/cinque_la                             seme 7           stop        7 token    9.2/s sbagliata 
+ 267 argo1    wanted/cinque_la                             seme 2026        stop        7 token    9.7/s sbagliata 
+ 268 argo1    wanted/tabella_zeri                          seme 813         stop      109 token   20.2/s giusta    
+ 269 argo1    wanted/tabella_zeri                          seme 7           stop      109 token   17.3/s giusta    
+ 270 argo1    wanted/tabella_zeri                          seme 2026        stop      109 token   15.5/s giusta    
+argo1 {'answers': 270, 'graded': 270, 'correct': 119, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 17, 'errors': 0, 'tokens_per_second_median': 15.32, 'tokens_total': 6134}
+   {'aritmetica': '3/18', 'frazioni': '3/18', 'equazioni_lineari': '6/18', 'equazioni_quadratiche': '9/18', 'sistemi': '0/18', 'geometria': '12/18', 'probabilita': '6/18', 'derivate': '3/18', 'integrali': '0/18', 'piu_passaggi': '2/18', 'logica_ordine': '15/18', 'logica_proposizioni': '15/18', 'comprensione': '12/18', 'programmazione': '24/24', 'ripetizioni_volute': '9/12'}
+stato: 0 (3 = tempo finito, da riprendere)
+   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    4.5/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token    7.7/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813         stop        4 token    8.5/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token   12.2/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 10527.4,
+  "total_ms": 11192.5,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3237,
+  "bytes_read": 4195457408
+ },
+ "round": false,
+ "first_ms": 10527.4,
+ "total_ms": 11192.5,
+ "experts_read": 3237,
+ "bytes_read": 4195457408,
+ "tokens_per_second": 4.51,
+ "wall_s": 11.193
+}   1 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token    8.4/s giusta    
+   2 argo1    validazione/aritmetica/0                     seme 7     pensa stop       37 token   11.2/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token   14.4/s giusta    
+   4 argo1    validazione/aritmetica/1                     seme 7     pensa stop       37 token   12.5/s giusta    
+   5 argo1    validazione/aritmetica/2                     seme 813   pensa stop       48 token   18.2/s giusta    
+   6 argo1    validazione/aritmetica/2                     seme 7     pensa stop       48 token   16.0/s giusta    
+   7 argo1    validazione/aritmetica/3                     seme 813   pensa stop       19 token   13.5/s giusta    
+   8 argo1    validazione/aritmetica/3                     seme 7     pensa stop       19 token   15.5/s giusta    
+   9 argo1    validazione/aritmetica/4                     seme 813   pensa stop       59 token   18.3/s giusta    
+  10 argo1    validazione/aritmetica/4                     seme 7     pensa stop       59 token   16.3/s giusta    
+  11 argo1    validazione/aritmetica/5                     seme 813   pensa stop       69 token   18.0/s giusta    
+  12 argo1    validazione/aritmetica/5                     seme 7     pensa stop       69 token   16.8/s giusta    
+  13 argo1    validazione/frazioni/0                       seme 813   pensa stop       72 token   17.0/s giusta    
+  14 argo1    validazione/frazioni/0                       seme 7     pensa stop       72 token   15.2/s giusta    
+  15 argo1    validazione/frazioni/1                       seme 813   pensa stop       52 token   14.1/s giusta    
+  16 argo1    validazione/frazioni/1                       seme 7     pensa stop       43 token   13.4/s giusta    
+  17 argo1    validazione/frazioni/2                       seme 813   pensa stop       38 token   16.1/s giusta    
+  18 argo1    validazione/frazioni/2                       seme 7     pensa stop       38 token   18.9/s giusta    
+  19 argo1    validazione/frazioni/3                       seme 813   pensa stop       77 token   15.7/s giusta    
+  20 argo1    validazione/frazioni/3                       seme 7     pensa stop       77 token   16.2/s giusta    
+  21 argo1    validazione/frazioni/4                       seme 813   pensa stop       47 token   19.2/s giusta    
+  22 argo1    validazione/frazioni/4                       seme 7     pensa stop       47 token   17.4/s giusta    
+  23 argo1    validazione/frazioni/5                       seme 813   pensa stop       47 token   14.5/s giusta    
+  24 argo1    validazione/frazioni/5                       seme 7     pensa stop       47 token   15.4/s giusta    
+  25 argo1    validazione/equazioni_lineari/0              seme 813   pensa stop       26 token   16.1/s giusta    
+  26 argo1    validazione/equazioni_lineari/0              seme 7     pensa stop       26 token   14.6/s giusta    
+  27 argo1    validazione/equazioni_lineari/1              seme 813   pensa stop       24 token   13.1/s giusta    
+  28 argo1    validazione/equazioni_lineari/1              seme 7     pensa stop       24 token   13.4/s giusta    
+  29 argo1    validazione/equazioni_lineari/2              seme 813   pensa stop       42 token   17.7/s giusta    
+  30 argo1    validazione/equazioni_lineari/2              seme 7     pensa stop       42 token   16.6/s giusta    
+  31 argo1    validazione/equazioni_lineari/3              seme 813   pensa stop       43 token   17.9/s giusta    
+  32 argo1    validazione/equazioni_lineari/3              seme 7     pensa stop       43 token   16.2/s giusta    
+  33 argo1    validazione/equazioni_lineari/4              seme 813   pensa stop       45 token   18.0/s giusta    
+  34 argo1    validazione/equazioni_lineari/4              seme 7     pensa stop       45 token   15.4/s giusta    
+  35 argo1    validazione/equazioni_lineari/5              seme 813   pensa stop       42 token   17.9/s giusta    
+  36 argo1    validazione/equazioni_lineari/5              seme 7     pensa stop       42 token   18.0/s giusta    
+  37 argo1    validazione/equazioni_quadratiche/0          seme 813   pensa stop       41 token   16.2/s giusta    
+  38 argo1    validazione/equazioni_quadratiche/0          seme 7     pensa stop       41 token   15.6/s giusta    
+  39 argo1    validazione/equazioni_quadratiche/1          seme 813   pensa stop       45 token   16.5/s giusta    
+  40 argo1    validazione/equazioni_quadratiche/1          seme 7     pensa stop       45 token   16.5/s giusta    
+  41 argo1    validazione/equazioni_quadratiche/2          seme 813   pensa stop       43 token   15.5/s giusta    
+  42 argo1    validazione/equazioni_quadratiche/2          seme 7     pensa stop       42 token   17.0/s giusta    
+  43 argo1    validazione/equazioni_quadratiche/3          seme 813   pensa stop       42 token   17.4/s giusta    
+  44 argo1    validazione/equazioni_quadratiche/3          seme 7     pensa stop       42 token   18.0/s giusta    
+  45 argo1    validazione/equazioni_quadratiche/4          seme 813   pensa stop       58 token   16.4/s giusta    
+  46 argo1    validazione/equazioni_quadratiche/4          seme 7     pensa stop       58 token   16.8/s giusta    
+  47 argo1    validazione/equazioni_quadratiche/5          seme 813   pensa stop       62 token   15.3/s giusta    
+  48 argo1    validazione/equazioni_quadratiche/5          seme 7     pensa stop       67 token   17.3/s giusta    
+  49 argo1    validazione/sistemi/0                        seme 813   pensa stop       53 token   15.2/s giusta    
+  50 argo1    validazione/sistemi/0                        seme 7     pensa stop       52 token   17.0/s giusta    
+  51 argo1    validazione/sistemi/1                        seme 813   pensa stop      105 token   17.5/s giusta    
+  52 argo1    validazione/sistemi/1                        seme 7     pensa stop      107 token   16.9/s giusta    
+  53 argo1    validazione/sistemi/2                        seme 813   pensa stop      102 token   16.2/s giusta    
+  54 argo1    validazione/sistemi/2                        seme 7     pensa stop      105 token   16.2/s giusta    
+  55 argo1    validazione/sistemi/3                        seme 813   pensa stop       68 token   17.9/s giusta    
+  56 argo1    validazione/sistemi/3                        seme 7     pensa stop       68 token   16.6/s giusta    
+  57 argo1    validazione/sistemi/4                        seme 813   pensa stop       65 token   16.4/s giusta    
+  58 argo1    validazione/sistemi/4                        seme 7     pensa stop       65 token   15.4/s giusta    
+  59 argo1    validazione/sistemi/5                        seme 813   pensa stop       28 token   17.5/s giusta    
+  60 argo1    validazione/sistemi/5                        seme 7     pensa stop       28 token   14.3/s giusta    
+  61 argo1    validazione/geometria/0                      seme 813   pensa stop       20 token   13.3/s giusta    
+  62 argo1    validazione/geometria/0                      seme 7     pensa stop       18 token   11.9/s giusta    
+  63 argo1    validazione/geometria/1                      seme 813   pensa stop       41 token   17.7/s giusta    
+  64 argo1    validazione/geometria/1                      seme 7     pensa stop       41 token   17.5/s giusta    
+  65 argo1    validazione/geometria/2                      seme 813   pensa stop       34 token   14.9/s giusta    
+  66 argo1    validazione/geometria/2                      seme 7     pensa stop       34 token   12.4/s giusta    
+  67 argo1    validazione/geometria/3                      seme 813   pensa stop       25 token   16.3/s giusta    
+  68 argo1    validazione/geometria/3                      seme 7     pensa stop       25 token   16.2/s giusta    
+  69 argo1    validazione/geometria/4                      seme 813   pensa stop       40 token   16.0/s giusta    
+  70 argo1    validazione/geometria/4                      seme 7     pensa stop       36 token   16.5/s giusta    
+  71 argo1    validazione/geometria/5                      seme 813   pensa stop       22 token   13.2/s giusta    
+  72 argo1    validazione/geometria/5                      seme 7     pensa stop       22 token   13.7/s giusta    
+  73 argo1    validazione/probabilita/0                    seme 813   pensa stop       27 token   16.1/s giusta    
+  74 argo1    validazione/probabilita/0                    seme 7     pensa stop       27 token   14.2/s giusta    
+  75 argo1    validazione/probabilita/1                    seme 813   pensa stop       27 token   15.2/s giusta    
+  76 argo1    validazione/probabilita/1                    seme 7     pensa stop       27 token   13.9/s giusta    
+  77 argo1    validazione/probabilita/2                    seme 813   pensa stop       30 token   15.2/s giusta    
+  78 argo1    validazione/probabilita/2                    seme 7     pensa stop       30 token   15.4/s giusta    
+  79 argo1    validazione/probabilita/3                    seme 813   pensa stop       96 token   15.6/s sbagliata 
+  80 argo1    validazione/probabilita/3                    seme 7     pensa stop       46 token   16.4/s giusta    
+  81 argo1    validazione/probabilita/4                    seme 813   pensa stop      126 token   15.8/s sbagliata 
+  82 argo1    validazione/probabilita/4                    seme 7     pensa stop      126 token   15.4/s sbagliata 
+  83 argo1    validazione/probabilita/5                    seme 813   pensa stop       42 token   16.8/s giusta    
+  84 argo1    validazione/probabilita/5                    seme 7     pensa stop       45 token   15.1/s giusta    
+  85 argo1    validazione/derivate/0                       seme 813   pensa stop       43 token   17.4/s giusta    
+  86 argo1    validazione/derivate/0                       seme 7     pensa stop       43 token   16.3/s giusta    
+  87 argo1    validazione/derivate/1                       seme 813   pensa stop       58 token   17.2/s giusta    
+  88 argo1    validazione/derivate/1                       seme 7     pensa stop       58 token   16.9/s giusta    
+  89 argo1    validazione/derivate/2                       seme 813   pensa stop       43 token   17.0/s giusta    
+  90 argo1    validazione/derivate/2                       seme 7     pensa stop       43 token   15.5/s giusta    
+  91 argo1    validazione/derivate/3                       seme 813   pensa stop       65 token   17.6/s giusta    
+  92 argo1    validazione/derivate/3                       seme 7     pensa stop       65 token   17.9/s giusta    
+  93 argo1    validazione/derivate/4                       seme 813   pensa stop       48 token   18.5/s giusta    
+  94 argo1    validazione/derivate/4                       seme 7     pensa stop       48 token   16.6/s giusta    
+  95 argo1    validazione/derivate/5                       seme 813   pensa stop       66 token   16.8/s giusta    
+  96 argo1    validazione/derivate/5                       seme 7     pensa stop       66 token   14.6/s giusta    
+  97 argo1    validazione/integrali/0                      seme 813   pensa stop      136 token   13.6/s sbagliata LOOP restart
+  98 argo1    validazione/integrali/0                      seme 7     pensa stop       99 token   17.1/s sbagliata LOOP restart
+  99 argo1    validazione/integrali/1                      seme 813   pensa stop      151 token   17.2/s sbagliata LOOP restart
+ 100 argo1    validazione/integrali/1                      seme 7     pensa stop      147 token   16.0/s sbagliata LOOP restart
+ 101 argo1    validazione/integrali/2                      seme 813   pensa stop       87 token   14.4/s sbagliata 
+ 102 argo1    validazione/integrali/2                      seme 7     pensa stop       87 token   17.1/s sbagliata 
+ 103 argo1    validazione/integrali/3                      seme 813   pensa stop       46 token   15.1/s giusta    
+ 104 argo1    validazione/integrali/3                      seme 7     pensa stop       46 token   15.2/s giusta    
+ 105 argo1    validazione/integrali/4                      seme 813   pensa stop      466 token   15.5/s sbagliata 
+ 106 argo1    validazione/integrali/4                      seme 7     pensa stop      543 token   15.5/s sbagliata 
+ 107 argo1    validazione/integrali/5                      seme 813   pensa stop      129 token   16.3/s sbagliata 
+ 108 argo1    validazione/integrali/5                      seme 7     pensa stop      138 token   17.1/s sbagliata 
+ 109 argo1    validazione/piu_passaggi/0                   seme 813   pensa stop      162 token   13.2/s giusta    
+ 110 argo1    validazione/piu_passaggi/0                   seme 7     pensa stop      131 token   13.3/s giusta    
+ 111 argo1    validazione/piu_passaggi/1                   seme 813   pensa stop       93 token   14.7/s giusta    
+ 112 argo1    validazione/piu_passaggi/1                   seme 7     pensa stop       96 token   14.1/s giusta    
+ 113 argo1    validazione/piu_passaggi/2                   seme 813   pensa stop       88 token   14.6/s sbagliata  INTERROTTA
+ 114 argo1    validazione/piu_passaggi/2                   seme 7     pensa stop       86 token   14.9/s sbagliata  INTERROTTA
+ 115 argo1    validazione/piu_passaggi/3                   seme 813   pensa stop      109 token   15.1/s giusta    
+ 116 argo1    validazione/piu_passaggi/3                   seme 7     pensa stop      147 token   13.7/s giusta    
+ 117 argo1    validazione/piu_passaggi/4                   seme 813   pensa stop      112 token   13.6/s giusta    
+ 118 argo1    validazione/piu_passaggi/4                   seme 7     pensa stop      111 token   12.5/s giusta    
+ 119 argo1    validazione/piu_passaggi/5                   seme 813   pensa stop       76 token   15.6/s sbagliata 
+ 120 argo1    validazione/piu_passaggi/5                   seme 7     pensa stop      108 token   15.8/s sbagliata 
+ 121 argo1    validazione/logica_ordine/0                  seme 813   pensa stop       32 token   13.4/s giusta    
+ 122 argo1    validazione/logica_ordine/0                  seme 7     pensa stop       32 token   12.5/s giusta    
+ 123 argo1    validazione/logica_ordine/1                  seme 813   pensa stop       20 token   12.7/s giusta    
+ 124 argo1    validazione/logica_ordine/1                  seme 7     pensa stop       35 token   11.8/s giusta    
+ 125 argo1    validazione/logica_ordine/2                  seme 813   pensa stop       50 token   13.1/s giusta    
+ 126 argo1    validazione/logica_ordine/2                  seme 7     pensa stop       50 token   12.8/s giusta    
+ 127 argo1    validazione/logica_ordine/3                  seme 813   pensa stop       50 token   12.4/s giusta    
+ 128 argo1    validazione/logica_ordine/3                  seme 7     pensa stop       50 token   12.1/s giusta    
+ 129 argo1    validazione/logica_ordine/4                  seme 813   pensa stop       54 token   13.8/s giusta    
+ 130 argo1    validazione/logica_ordine/4                  seme 7     pensa stop       54 token   12.6/s giusta    
+ 131 argo1    validazione/logica_ordine/5                  seme 813   pensa stop       55 token   13.1/s giusta    
+ 132 argo1    validazione/logica_ordine/5                  seme 7     pensa stop       55 token   12.0/s giusta    
+ 133 argo1    validazione/logica_proposizioni/0            seme 813   pensa stop       52 token   13.9/s giusta    
+ 134 argo1    validazione/logica_proposizioni/0            seme 7     pensa stop       52 token   14.6/s giusta    
+ 135 argo1    validazione/logica_proposizioni/1            seme 813   pensa stop       40 token   15.4/s giusta    
+ 136 argo1    validazione/logica_proposizioni/1            seme 7     pensa stop       40 token   13.4/s giusta    
+ 137 argo1    validazione/logica_proposizioni/2            seme 813   pensa stop       59 token   14.5/s giusta    
+ 138 argo1    validazione/logica_proposizioni/2            seme 7     pensa stop       59 token   14.8/s giusta    
+ 139 argo1    validazione/logica_proposizioni/3            seme 813   pensa stop       75 token   15.6/s giusta    
+ 140 argo1    validazione/logica_proposizioni/3            seme 7     pensa stop       75 token   14.2/s giusta    
+ 141 argo1    validazione/logica_proposizioni/4            seme 813   pensa stop       73 token   15.4/s giusta    
+ 142 argo1    validazione/logica_proposizioni/4            seme 7     pensa stop       73 token   15.7/s giusta    
+ 143 argo1    validazione/logica_proposizioni/5            seme 813   pensa stop       61 token   13.5/s giusta    
+ 144 argo1    validazione/logica_proposizioni/5            seme 7     pensa stop      108 token   13.3/s sbagliata 
+ 145 argo1    validazione/comprensione/0                   seme 813   pensa stop       33 token   11.3/s giusta    
+ 146 argo1    validazione/comprensione/0                   seme 7     pensa stop       72 token   12.7/s giusta    
+ 147 argo1    validazione/comprensione/1                   seme 813   pensa stop       30 token   12.7/s giusta    
+ 148 argo1    validazione/comprensione/1                   seme 7     pensa stop       48 token   12.1/s giusta    
+ 149 argo1    validazione/comprensione/2                   seme 813   pensa stop       23 token   13.1/s giusta    
+ 150 argo1    validazione/comprensione/2                   seme 7     pensa stop       21 token   15.3/s giusta    
+ 151 argo1    validazione/comprensione/3                   seme 813   pensa stop       30 token   13.0/s giusta    
+ 152 argo1    validazione/comprensione/3                   seme 7     pensa stop       33 token   11.2/s giusta    
+ 153 argo1    validazione/comprensione/4                   seme 813   pensa stop       23 token   16.5/s giusta    
+ 154 argo1    validazione/comprensione/4                   seme 7     pensa stop       23 token   14.9/s giusta    
+ 155 argo1    validazione/comprensione/5                   seme 813   pensa stop      100 token   16.3/s giusta    
+ 156 argo1    validazione/comprensione/5                   seme 7     pensa stop      100 token   15.0/s giusta    
+ 157 argo1    codice/validazione/somma_pari                seme 813   pensa stop       36 token   13.3/s giusta    
+ 158 argo1    codice/validazione/somma_pari                seme 7     pensa stop       36 token   13.8/s giusta    
+ 159 argo1    codice/validazione/inverti_parole            seme 813   pensa stop       36 token   16.5/s giusta    
+ 160 argo1    codice/validazione/inverti_parole            seme 7     pensa stop       36 token   15.0/s giusta    
+ 161 argo1    codice/validazione/conta_vocali              seme 813   pensa stop      246 token   15.0/s giusta    
+ 162 argo1    codice/validazione/conta_vocali              seme 7     pensa stop      247 token   14.2/s giusta    
+ 163 argo1    codice/validazione/e_primo                   seme 813   pensa stop      308 token   16.4/s giusta    
+ 164 argo1    codice/validazione/e_primo                   seme 7     pensa stop      180 token   16.1/s giusta    
+ 165 argo1    codice/validazione/fibonacci                 seme 813   pensa stop      170 token   15.7/s giusta    
+ 166 argo1    codice/validazione/fibonacci                 seme 7     pensa stop       95 token   16.0/s giusta    
+ 167 argo1    codice/validazione/palindromo                seme 813   pensa stop      217 token   15.8/s giusta    
+ 168 argo1    codice/validazione/palindromo                seme 7     pensa stop      207 token   14.6/s giusta    
+ 169 argo1    codice/validazione/appiattisci               seme 813   pensa stop      245 token   16.0/s giusta    
+ 170 argo1    codice/validazione/appiattisci               seme 7     pensa stop      294 token   15.0/s giusta    
+ 171 argo1    codice/validazione/frequenze                 seme 813   pensa stop       96 token   15.4/s giusta    
+ 172 argo1    codice/validazione/frequenze                 seme 7     pensa stop       96 token   15.7/s giusta    
+ 173 argo1    wanted/dieci_ok                              seme 813   pensa stop      143 token   14.4/s giusta    
+ 174 argo1    wanted/dieci_ok                              seme 7     pensa stop      161 token   12.5/s giusta    
+ 175 argo1    wanted/sei_print                             seme 813   pensa stop       96 token   15.7/s giusta    
+ 176 argo1    wanted/sei_print                             seme 7     pensa stop       95 token   13.8/s giusta    
+ 177 argo1    wanted/cinque_la                             seme 813   pensa stop       70 token   16.2/s giusta    
+ 178 argo1    wanted/cinque_la                             seme 7     pensa stop       70 token   16.1/s giusta    
+ 179 argo1    wanted/tabella_zeri                          seme 813   pensa stop      285 token   18.9/s giusta    
+ 180 argo1    wanted/tabella_zeri                          seme 7     pensa stop      285 token   17.4/s giusta    
+argo1 {'answers': 180, 'graded': 180, 'correct': 162, 'loops': 4, 'loop_kinds': {'restart': 4}, 'engine_stopped': 0, 'premature': 2, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 15.47, 'tokens_total': 13717}
+   {'aritmetica': '12/12', 'frazioni': '12/12', 'equazioni_lineari': '12/12', 'equazioni_quadratiche': '12/12', 'sistemi': '12/12', 'geometria': '12/12', 'probabilita': '9/12', 'derivate': '12/12', 'integrali': '2/12', 'piu_passaggi': '8/12', 'logica_ordine': '12/12', 'logica_proposizioni': '11/12', 'comprensione': '12/12', 'programmazione': '16/16', 'ripetizioni_volute': '8/8'}
+stato: 0 (3 = tempo finito, da riprendere)
