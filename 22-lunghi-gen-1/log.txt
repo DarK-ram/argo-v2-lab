@@ -95,3 +95,4 @@ pubblicato 22-lunghi-gen-1
   4 fit/lunga/28/12             1670 token, 12 blocchi,   3453 s
   5 fit/lunga/08/12             1730 token, 12 blocchi,   4252 s
   6 fit/lunga/04/12             1898 token, 12 blocchi,   5497 s
+  7 fit/lunga/12/12             3058 token, 12 blocchi,   7354 s
