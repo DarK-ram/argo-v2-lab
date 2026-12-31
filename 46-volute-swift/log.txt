@@ -117,3 +117,12 @@ total 17724788
   40 swift    wanted2/quattro_pass                         seme 2026  pensa stop       79 token    1.0/s giusta    
   41 swift    wanted2/otto_versi                           seme 7           stop       48 token    1.4/s giusta    
   42 swift    wanted2/otto_versi                           seme 2026        stop       48 token    1.4/s giusta    
+  43 swift    wanted2/otto_versi                           seme 813   pensa stop      145 token    1.8/s giusta    
+  44 swift    wanted2/otto_versi                           seme 7     pensa stop      149 token    1.9/s giusta    
+  45 swift    wanted2/otto_versi                           seme 2026  pensa stop      147 token    2.0/s giusta    
+  46 swift    wanted2/trenta_zeri                          seme 7     pensa stop      366 token    1.7/s giusta    
+  47 swift    wanted2/trenta_zeri                          seme 813   pensa stop      382 token    1.7/s giusta    
+  48 swift    wanted2/trenta_zeri                          seme 2026  pensa stop      371 token    1.8/s giusta    
+swift {'answers': 48, 'graded': 48, 'correct': 48, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 1.41, 'tokens_total': 5247}
+   {'ripetizioni_volute': '48/48'}
+stato: 0 (3 = tempo finito, da riprendere)
