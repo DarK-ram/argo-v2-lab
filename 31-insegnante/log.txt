@@ -117,3 +117,6 @@ strato 36:    84 s,  907.4 token/s, in tutto  3259 s, stato 1.910
 strato 37:    85 s,  889.7 token/s, in tutto  3344 s, stato 2.042
 strato 38:    85 s,  892.5 token/s, in tutto  3429 s, stato 2.373
 strato 39:    78 s,  967.5 token/s, in tutto  3507 s, stato 3.421
+fatto: 69069 token, perdita media 1.3014, 4059 s
+4.4G	/home/runner/work/argo-v2-lab/argo-v2-lab/_work/keep/teacher
+/dev/root       145G   64G   81G  44% /
