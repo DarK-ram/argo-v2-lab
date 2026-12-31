@@ -100,3 +100,28 @@ total 17775008
   21 argo1    sfida-validazione/conta_cifre/3              seme 813   pensa stop      589 token    2.1/s sbagliata 
   22 argo1    sfida-validazione/successioni/3              seme 813   pensa stop      319 token    2.2/s giusta    
   23 argo1    sfida-validazione/conta_cifre/1              seme 813   pensa stop      812 token    2.1/s giusta    
+  24 argo1    sfida-validazione/integrali_razionali/1      seme 813   pensa stop      288 token    2.2/s giusta    
+  25 argo1    sfida-validazione/integrali_razionali/5      seme 813   pensa stop      219 token    2.3/s giusta    
+  26 argo1    sfida-validazione/conta_cifre/5              seme 813   pensa stop      994 token    2.2/s giusta    
+  27 argo1    sfida-validazione/traccia_codice/1           seme 813   pensa stop      212 token    2.2/s giusta    
+  28 argo1    sfida-validazione/traccia_codice/3           seme 813   pensa stop      207 token    2.2/s giusta    
+  29 argo1    sfida-validazione/traccia_codice/5           seme 813   pensa stop      355 token    2.3/s giusta    
+  30 argo1    sfida-validazione/poligoni/1                 seme 813   pensa stop      782 token    2.2/s giusta    
+  31 argo1    sfida-validazione/fila_logica/1              seme 813   pensa stop      349 token    2.1/s giusta    
+  32 argo1    sfida-validazione/tavole_di_verita/1         seme 813   pensa stop      112 token    1.9/s giusta    
+  33 argo1    sfida-validazione/poligoni/5                 seme 813   pensa stop      966 token    2.2/s giusta    
+  34 argo1    sfida-validazione/tavole_di_verita/3         seme 813   pensa stop      262 token    2.0/s giusta    
+  35 argo1    sfida-validazione/resti/3                    seme 813   pensa stop      136 token    2.2/s giusta    
+  36 argo1    sfida-validazione/fila_logica/3              seme 813   pensa stop      598 token    2.1/s giusta    
+  37 argo1    sfida-validazione/integrali_razionali/3      seme 813   pensa stop     1138 token    2.2/s sbagliata 
+  38 argo1    sfida-validazione/fila_logica/5              seme 813   pensa stop      714 token    2.1/s giusta    
+  39 argo1    sfida-validazione/resti/5                    seme 813   pensa stop      340 token    2.3/s giusta    
+  40 argo1    sfida-validazione/percentuali/1              seme 813   pensa stop      301 token    2.3/s giusta    
+  41 argo1    sfida-validazione/tavole_di_verita/5         seme 813   pensa stop      810 token    2.5/s sbagliata 
+  42 argo1    sfida-validazione/resti/1                    seme 813   pensa stop      981 token    2.8/s giusta    LOOP thinking_consecutive,thinking_paragraphs
+  43 argo1    sfida-validazione/percentuali/5              seme 813   pensa stop      754 token    3.4/s sbagliata 
+  44 argo1    sfida-validazione/percentuali/3              seme 813   pensa stop      897 token    3.2/s giusta    
+  45 argo1    sfida-validazione/poligoni/3                 seme 813   pensa stop     3238 token    3.7/s sbagliata LOOP thinking_circling,thinking_paragraphs
+argo1 {'answers': 45, 'graded': 45, 'correct': 35, 'loops': 2, 'loop_kinds': {'thinking_circling': 1, 'thinking_consecutive': 1, 'thinking_paragraphs': 2}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 2.23, 'tokens_total': 22012}
+   {'prodotti': '3/3', 'sistemi_tre': '3/3', 'conta_multipli': '1/3', 'potenze_modulo': '0/3', 'posti_a_sedere': '3/3', 'urna': '3/3', 'successioni': '3/3', 'conta_cifre': '2/3', 'integrali_razionali': '2/3', 'traccia_codice': '3/3', 'poligoni': '2/3', 'fila_logica': '3/3', 'tavole_di_verita': '2/3', 'resti': '3/3', 'percentuali': '2/3'}
+stato: 0 (3 = tempo finito, da riprendere)
