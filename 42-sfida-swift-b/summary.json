@@ -1,0 +1,43 @@
+{
+ "models": {
+  "swift": {
+   "answers": 45,
+   "graded": 45,
+   "correct": 40,
+   "accuracy": 0.8889,
+   "by_family": {
+    "sistemi_tre": "3/3",
+    "prodotti": "3/3",
+    "conta_multipli": "2/3",
+    "potenze_modulo": "2/3",
+    "posti_a_sedere": "3/3",
+    "urna": "3/3",
+    "conta_cifre": "2/3",
+    "successioni": "3/3",
+    "integrali_razionali": "2/3",
+    "traccia_codice": "3/3",
+    "fila_logica": "3/3",
+    "poligoni": "2/3",
+    "tavole_di_verita": "3/3",
+    "resti": "3/3",
+    "percentuali": "3/3"
+   },
+   "loops": 0,
+   "loop_kinds": {},
+   "engine_stopped": 0,
+   "premature": 0,
+   "hit_limit": 0,
+   "errors": 0,
+   "tokens_per_second_median": 1.4,
+   "first_token_ms_median": 7087.6,
+   "tokens_total": 19085,
+   "wall_s_total": 13359.0,
+   "seconds_per_correct": 333.97,
+   "thinking_chars_mean": 644.8,
+   "peak_memory_mb": null,
+   "rss_peak_mb": 13942.8,
+   "experts_read": 131450
+  }
+ },
+ "paired": {}
+}
