@@ -46,3 +46,35 @@ presi i risultati di 43-giri-argo1: 8 file
  152/170 argo1      4773 s
  160/170 argo1      5306 s
  168/170 argo1      5929 s
+ 170/170 argo1      6135 s
+{
+ "models": {
+  "argo1": {
+   "naturale": {
+    "runs": 62,
+    "cases": 31,
+    "exits": 0.0968,
+    "stuck": 0.9032,
+    "closes_thoughts": 0.0323,
+    "tokens_mean": 377.2
+   },
+   "indotto": {
+    "runs": 108,
+    "cases": 54,
+    "exits": 0.8889,
+    "stuck": 0.1111,
+    "closes_thoughts": 0.4537,
+    "tokens_mean": 250.3
+   },
+   "tutte": {
+    "runs": 170,
+    "cases": 85,
+    "exits": 0.6,
+    "stuck": 0.4,
+    "closes_thoughts": 0.3,
+    "tokens_mean": 296.6
+   }
+  }
+ },
+ "paired": {}
+}
