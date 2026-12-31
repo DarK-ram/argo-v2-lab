@@ -1,0 +1,21 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 171 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V45 96-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:36 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:36 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:35 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 15:36 swift-qwen4-35b.zdram
+presi i risultati di 20-calibra: 13 file
+ffc2299114217db15fc609b9e8686f39d4944305d36b9b4f37c156bccedc1187
+candidato c16l1 = Swift + 32:r16_l1,34:r16_l1,35:r16_l1,36:r16_l1,37:r16_l1,38:r16_l1,39:r16_l1
+ffc2299114217db15fc609b9e8686f39d4944305d36b9b4f37c156bccedc1187  /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-c16l1.zdram
+53773440 byte
+non conosco la misura node
