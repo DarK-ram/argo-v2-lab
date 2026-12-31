@@ -1,0 +1,153 @@
+# 🐍 Gioco del Serpente con Mele e Punti
+
+Ecco un gioco completo del serpente in HTML, CSS e JavaScript. Salva il codice in un file `snake.html` e aprilo nel browser!
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Serpente con Mele</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: green;
+        }
+        #punti {
+            font-size: 20px;
+            margin: 10px;
+        }
+        #gioco {
+            display: grid;
+            margin: auto;
+        }
+        .cella {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #ddd;
+        }
+        .serpente {
+            background-color: green;
+        }
+        .mela {
+            background-color: red;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐍 Il Serpente 🍎</h1>
+    <div id="punti">Punti: 0</div>
+    <div id="gioco"></div>
+    <button onclick="ricomincia()">Ricomincia</button>
+
+    <script>
+        const dimensione = 20; // dimensione della griglia
+        let serpente = [10, 10]; // posizione iniziale (x, y)
+        let direzione = "destra";
+        let mela = [];
+        let punti = 0;
+        let intervallo;
+
+        function creaGriglia() {
+            const gioco = document.getElementById("gioco");
+            gioco.innerHTML = "";
+            for (let y = 0; y < dimensione; y++) {
+                for (let x = 0; x < dimensione; x++) {
+                    const cella = document.createElement("div");
+                    cella.classList.add("cella");
+                    cella.id = `cella-${x}-${y}`;
+                    gioco.appendChild(cella);
+                }
+            }
+        }
+
+        function posizionaMela() {
+            mela = [Math.floor(Math.random() * dimensione), Math.floor(Math.random() * dimensione)];
+            document.getElementById(`cella-${mela[0]}-${mela[1]}`).classList.add("mela");
+        }
+
+        function muoviSerpente() {
+            let testa = serpente[0];
+            let nuovaTesta;
+
+            if (direzione === "destra") nuovaTesta = [testa[0] + 1, testa[1]];
+            else if (direzione === "sinistra") nuovaTesta = [testa[0] - 1, testa[1]];
+            else if (direzione === "su") nuovaTesta = [testa[0], testa[1] - 1];
+            else if (direzione === "giù") nuovaTesta = [testa[0], testa[1] + 1];
+
+            // Controlla se ha mangiato la mela
+            if (nuovaTesta[0] === mela[0] && nuovaTesta[1] === mela[1]) {
+                punti++;
+                document.getElementById("punti").textContent = "Punti: " + punti;
+                posizionaMela();
+            } else {
+                serpente.pop(); // rimuove la coda
+            }
+
+            serpente.unshift(nuovaTesta); // aggiunge la nuova testa
+            aggiornaSerpente();
+        }
+
+        function aggiornaSerpente() {
+            // Pulisce le celle precedenti
+            for (let parte of serpente.slice(1)) {
+                document.getElementById(`cella-${parte[0]}-${parte[1]}`).classList.remove("serpente");
+            }
+            // Aggiorna la posizione del serpente
+            for (let parte of serpente) {
+                document.getElementById(`cella-${parte[0]}-${parte[1]}`).classList.add("serpente");
+            }
+        }
+
+        function cambiaDirezione(event) {
+            if (event.key === "ArrowUp" && direzione !== "giù") direzione = "su";
+            if (event.key === "ArrowDown" && direzione !== "su") direzione = "giù";
+            if (event.key === "ArrowLeft" && direzione !== "destra") direzione = "sinistra";
+            if (event.key === "ArrowRight" && direzione !== "sinistra") direzione = "destra";
+        }
+
+        function ricomincia() {
+            serpente = [10, 10];
+            direzione = "destra";
+            punti = 0;
+            document.getElementById("punti").textContent = "Punti: 0";
+            clearInterval(intervallo);
+            creaGriglia();
+            posizionaMela();
+            intervallo = setInterval(muoviSerpente, 200);
+        }
+
+        // Avvia il gioco
+        creaGriglia();
+        posizionaMela();
+        intervallo = setInterval(muoviSerpente, 200);
+        document.addEventListener("keydown", cambiaDirezione);
+    </script>
+</body>
+</html>
+```
+
+## 🎮 Come funziona:
+
+- **Frecce della tastiera** (↑ ↓ ← →) per controllare il serpente
+- **🍎 La mela** appare in una posizione casuale
+- **Ogni mela mangiata** vale 1 punto
+- **Il pulsante "Ricomincia"** resetta il gioco
+
+## ⚠️ Miglioramenti possibili:
+
+- Aggiungere un limite di scontri (se il serpente tocca i bordi o sé stesso, il gioco finisce)
+- Aumentare la velocità man mano che i punti aumentano
+- Aggiungere un punteggio massimo (high score)
+
+Vuoi che aggiunga una di queste funzionalità? 😊

@@ -85,3 +85,18 @@ total 17775008
    6 argo1    snake                                        seme 2026        stop     1909 token    3.7/s giusta    
    7 argo1    snake                                        seme 813         stop     2015 token    3.7/s sbagliata 
    8 argo1    snake                                        seme 12          stop     2008 token    3.7/s sbagliata 
+   9 argo1    snake                                        seme 7     pensa stop     1351 token    3.8/s -         
+  10 argo1    snake                                        seme 2026  pensa stop     1286 token    3.8/s giusta    
+  11 argo1    snake                                        seme 16          stop     1592 token    3.6/s giusta    
+  12 argo1    snake                                        seme 813   pensa stop     1595 token    3.6/s -         
+  13 argo1    snake                                        seme 12    pensa stop     1376 token    3.7/s sbagliata 
+  14 argo1    snake                                        seme 11    pensa stop     1646 token    3.8/s sbagliata 
+  15 argo1    snake                                        seme 17          stop     2053 token    3.8/s sbagliata 
+  16 argo1    snake                                        seme 13    pensa stop     1726 token    3.9/s sbagliata 
+  17 argo1    snake                                        seme 15    pensa stop     1208 token    4.8/s giusta    
+  18 argo1    snake                                        seme 14    pensa stop     1305 token    4.9/s sbagliata 
+  19 argo1    snake                                        seme 17    pensa stop     1245 token    5.9/s sbagliata 
+  20 argo1    snake                                        seme 16    pensa stop     1457 token    6.1/s sbagliata 
+argo1 {'answers': 20, 'graded': 18, 'correct': 5, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 3.73, 'tokens_total': 32377}
+   {'serpente': '5/18'}
+stato: 0 (3 = tempo finito, da riprendere)

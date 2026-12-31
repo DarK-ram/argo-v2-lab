@@ -1,0 +1,135 @@
+# 🐍 Gioco del Serpente con Mele
+
+Ecco un gioco completo del serpente con sistema di punti! Salva il codice come `serpente.html` e aprilo nel browser.
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Serpente con Mele</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        #gioco {
+            display: grid;
+            margin: auto;
+        }
+        .cella {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #ddd;
+        }
+        .serpente {
+            background-color: green;
+        }
+        .mela {
+            background-color: red;
+        }
+        #punti {
+            font-size: 20px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐍 Il Gioco del Serpente</h1>
+    <div id="punti">Punti: 0</div>
+    <div id="gioco"></div>
+    <button onclick="ricomincia()">Ricomincia</button>
+
+    <script>
+        let dimensione = 20;
+        let serpente = [10, 10]; // posizione iniziale
+        let direzione = "destra";
+        let mela = [];
+        let punti = 0;
+        let intervallo;
+
+        function creaGioco() {
+            let gioco = document.getElementById("gioco");
+            for (let i = 0; i < dimensione * dimensione; i++) {
+                let cella = document.createElement("div");
+                cella.classList.add("cella");
+                gioco.appendChild(cella);
+            }
+            generaMela();
+            aggiornaGioco();
+            intervallo = setInterval(muoviSerpente, 200);
+        }
+
+        function generaMela() {
+            mela = Math.floor(Math.random() * (dimensione * dimensione));
+        }
+
+        function muoviSerpente() {
+            let testa = serpente[0];
+            let nuovaPosizione;
+
+            if (direzione === "destra") nuovaPosizione = testa + 1;
+            else if (direzione === "sinistra") nuovaPosizione = testa - 1;
+            else if (direzione === "su") nuovaPosizione = testa - dimensione;
+            else if (direzione === "giù") nuovaPosizione = testa + dimensione;
+
+            // Controlla se ha mangiato la mela
+            if (nuovaPosizione === mela) {
+                punti++;
+                document.getElementById("punti").textContent = "Punti: " + punti;
+                generaMela();
+            } else {
+                serpente.pop();
+            }
+
+            serpente.unshift(nuovaPosizione);
+            aggiornaGioco();
+        }
+
+        function aggiornaGioco() {
+            let celle = document.querySelectorAll(".cella");
+            celle.forEach(cella => cella.classList.remove("serpente", "mela"));
+            serpente.forEach(pos => celle[pos].classList.add("serpente"));
+            celle[mela].classList.add("mela");
+        }
+
+        function ricomincia() {
+            clearInterval(intervallo);
+            serpente = [10, 10];
+            direzione = "destra";
+            punti = 0;
+            document.getElementById("punti").textContent = "Punti: 0";
+            generaMela();
+            intervallo = setInterval(muoviSerpente, 200);
+        }
+
+        // Controlli con le frecce
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "ArrowUp" && direzione !== "su") direzione = "su";
+            if (evento.key === "ArrowDown" && direzione !== "giù") direzione = "giù";
+            if (evento.key === "ArrowLeft" && direzione !== "sinistra") direzione = "sinistra";
+            if (evento.key === "ArrowRight" && direzione !== "destra") direzione = "destra";
+        });
+
+        creaGioco();
+    </script>
+</body>
+</html>
+```
+
+## 🎮 Come funziona:
+
+- **Frecce della tastiera** (↑ ↓ ← →) per controllare il serpente
+- **🍎 La mela rossa** aumenta il punteggio di 1 punto ogni volta che la mangi
+- **Ricomincia** per ricominciare la partita
+
+## ⚠️ Miglioramenti possibili:
+
+Vuoi che aggiunga altre funzionalità? Posso aggiungere:
+- **Game over** quando il serpente si tocca o esce dai bordi
+- **Velocità crescente** man mano che mangi mele
+- ** grafica più bella** con colori e animazioni
+
+Fammi sapere! 😊

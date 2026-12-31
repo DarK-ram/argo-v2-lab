@@ -1,0 +1,272 @@
+# 🐍 Snake Game con Mele e Punti
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .score-board {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .high-score {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #ff6a00;
+        }
+
+        canvas {
+            border: 2px solid #333;
+            background: #2a2a2a;
+        }
+
+        .game-info {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .speed-info {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #4caf50;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .game-over {
+            color: red;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🐍 Snake Game</h1>
+        <div class="score-board">Punti: <span id="score">0</span></div>
+        <div class="high-score">Record: <span id="highScore">0</span></div>
+        <div class="speed-info">Velocità: <span id="speed">1</span></div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="game-info" id="gameInfo">
+            Usa le frecce per muoverti!
+        </div>
+        <button id="restartBtn" onclick="restartGame()">Ricomincia</button>
+        <div class="game-over" id="gameOver"></div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const gridSize = 20;
+        const tileSize = canvas.width / gridSize;
+
+        let snake = [];
+        let food = {};
+        let direction = 'right';
+        let score = 0;
+        let highScore = 0;
+        let speed = 1;
+        let gameInterval;
+        let gameRunning = true;
+
+        // Inizializza il serpente
+        function initSnake() {
+            snake = [
+                { x: 10, y: 10 },
+                { x: 9, y: 10 },
+                { x: 8, y: 10 }
+            ];
+        }
+
+        // Genera una nuova mela
+        function generateFood() {
+            food = {
+                x: Math.floor(Math.random() * gridSize),
+                y: Math.floor(Math.random() * gridSize)
+            };
+        }
+
+        // Disegna il gioco
+        function draw() {
+            ctx.fillStyle = '#2a2a2a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Disegna il serpente
+            snake.forEach((segment, index) => {
+                if (index === 0) {
+                    ctx.fillStyle = '#4caf50'; // Testa
+                } else {
+                    ctx.fillStyle = '#333'; // Corpo
+                }
+                ctx.fillRect(segment.x * tileSize, segment.y * tileSize, tileSize, tileSize);
+            });
+
+            // Disegna la mela
+            ctx.fillStyle = 'red';
+            ctx.fillRect(food.x * tileSize, food.y * tileSize, tileSize, tileSize);
+        }
+
+        // Muovi il serpente
+        function moveSnake() {
+            let head = { x: snake[0].x, y: snake[0].y };
+
+            switch (direction) {
+                case 'up':
+                    head.y--;
+                    break;
+                case 'down':
+                    head.y++;
+                    break;
+                case 'left':
+                    head.x--;
+                    break;
+                case 'right':
+                    head.x++;
+                    break;
+            }
+
+            // Controlla se ha mangiato la mela
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                document.getElementById('score').textContent = score;
+                if (score > highScore) {
+                    highScore = score;
+                    document.getElementById('highScore').textContent = highScore;
+                }
+                // Aumenta la velocità ogni 5 punti
+                if (score % 5 === 0) {
+                    speed++;
+                    document.getElementById('speed').textContent = speed;
+                    clearInterval(gameInterval);
+                    gameInterval = setInterval(moveSnake, 200 / speed);
+                }
+                generateFood();
+                snake.unshift(head);
+            } else {
+                snake.unshift(head);
+                snake.pop();
+            }
+
+            // Controlla se è uscito dai confini
+            if (head.x < 0 || head.x >= gridSize || head.y < 0 || head.y >= gridSize) {
+                gameOver();
+                return;
+            }
+
+            // Controlla se si è morso la coda
+            for (let segment of snake) {
+                if (segment.x === head.x && segment.y === head.y) {
+                    gameOver();
+                    return;
+                }
+            }
+
+            draw();
+        }
+
+        // Game Over
+        function gameOver() {
+            gameRunning = false;
+            clearInterval(gameInterval);
+            document.getElementById('gameOver').textContent = '🔴 Game Over! Punti: ' + score;
+            document.getElementById('restartBtn').style.display = 'block';
+        }
+
+        // Ricomincia il gioco
+        function restartGame() {
+            score = 0;
+            speed = 1;
+            direction = 'right';
+            document.getElementById('score').textContent = score;
+            document.getElementById('speed').textContent = speed;
+            document.getElementById('gameOver').textContent = '';
+            document.getElementById('restartBtn').style.display = 'none';
+            initSnake();
+            generateFood();
+            gameInterval = setInterval(moveSnake, 200 / speed);
+            gameRunning = true;
+        }
+
+        // Controlli
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowUp':
+                    if (direction !== 'down') direction = 'up';
+                    break;
+                case 'ArrowDown':
+                    if (direction !== 'up') direction = 'down';
+                    break;
+                case 'ArrowLeft':
+                    if (direction !== 'right') direction = 'left';
+                    break;
+                case 'ArrowRight':
+                    if (direction !== 'left') direction = 'right';
+                    break;
+            }
+        });
+
+        // Avvia il gioco
+        initSnake();
+        generateFood();
+        gameInterval = setInterval(moveSnake, 200 / speed);
+    </script>
+</body>
+</html>
+```
+
+## 🎮 Caratteristiche del gioco:
+
+| Funzionalità | Descrizione |
+|---|---|
+| **🐍 Serpente** | Si muove con le frecce della tastiera |
+| **🍎 Mele** | Generano punti quando mangiate |
+| **📊 Punti** | Ogni mela vale 1 punto |
+| **🚀 Velocità** | Aumenta ogni 5 punti |
+| **🏆 Record** | Memorizza il punteggio più alto |
+| **🔴 Game Over** | Se esce dai confini o si morde la coda |
+
+## Come giocare:
+1. **Copia il codice** in un file HTML
+2. **Aprilo** nel browser
+3. **Usa le frecce** per muovere il serpente
+4. **Mangia le mele** per fare punti!
+
+Buon divertimento! 🎮🐍
