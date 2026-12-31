@@ -49,3 +49,10 @@ prompt uguali a quelli registrati dal motore: 40 su 40
 1600 passate, 22759 token, 17.6 token/s, 7 in corso, 0 in attesa
 1650 passate, 23109 token, 17.7 token/s, 7 in corso, 0 in attesa
 164 prove da 56 risposte: {'pensiero': 29, 'risposta': 73, 'codice': 62}; sha256 e3254f898a45d504eb078384eebaabcc48ecb35c85e1e278f79c191fd1d6acd5
+pubblicato 40-indotti
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52959658979
+avviato indotti-base
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52959661541
+avviato indotti-swift
+https://github.com/DarK-ram/argo-v2-lab/actions/runs/52959664070
+avviato indotti-argo1
