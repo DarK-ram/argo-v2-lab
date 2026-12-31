@@ -39,3 +39,7 @@ eval/lunga/19/12           8 blocchi,   5167 s
 eval/lunga/23/12           8 blocchi,   5554 s
 eval/lunga/39/12           8 blocchi,   5951 s
 eval/lunga/47/12           8 blocchi,   6136 s
+eval/lunga/59/12           8 blocchi,   6515 s
+eval/lunga/63/11           8 blocchi,    167 s
+eval/lunga/11/11           8 blocchi,    369 s
+eval/lunga/51/11           8 blocchi,    543 s
