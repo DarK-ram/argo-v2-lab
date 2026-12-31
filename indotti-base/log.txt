@@ -13,3 +13,7 @@ total 17674964
 presi i risultati di 40-indotti: 5 file
   16 base       231 s
   34 base       475 s
+  52 base       717 s
+  70 base      1014 s
+  88 base      1275 s
+ 104 base      1506 s
