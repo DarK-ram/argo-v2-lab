@@ -116,3 +116,7 @@ total 17775008
   37 argo1    giri/39                                      seme 7     pensa stop     1532 token    4.1/s -         
   38 argo1    giri/23                                      seme 7     pensa length   8192 token    3.7/s -         
   39 argo1    giri/37                                      seme 7     pensa stop     2587 token    4.4/s -         
+  40 argo1    giri/36                                      seme 7     pensa stop     7287 token    6.2/s -         LOOP thinking_paragraphs,thinking_blocks
+argo1 {'answers': 40, 'graded': 0, 'correct': 0, 'loops': 9, 'loop_kinds': {'paragraphs': 1, 'restart': 1, 'thinking_blocks': 8, 'thinking_paragraphs': 8}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 3, 'errors': 0, 'tokens_per_second_median': 3.38, 'tokens_total': 136352}
+   {}
+stato: 0 (3 = tempo finito, da riprendere)
