@@ -106,3 +106,14 @@ strato 28:    85 s,  895.2 token/s, in tutto  2607 s, stato 0.873
 strato 29:    81 s,  939.0 token/s, in tutto  2688 s, stato 1.083
 scaricato model-00028-of-00033.safetensors: 3.22 GB in 16 s
 strato 30:    84 s,  898.5 token/s, in tutto  2772 s, stato 1.091
+strato 31:    74 s, 1029.3 token/s, in tutto  2846 s, stato 1.132
+scaricato model-00029-of-00033.safetensors: 3.22 GB in 17 s
+strato 32:    83 s,  913.9 token/s, in tutto  2929 s, stato 1.156
+strato 33:    82 s,  920.2 token/s, in tutto  3011 s, stato 1.546
+scaricato model-00030-of-00033.safetensors: 3.22 GB in 11 s
+strato 34:    87 s,  869.2 token/s, in tutto  3099 s, stato 1.567
+strato 35:    76 s,  991.1 token/s, in tutto  3175 s, stato 1.595
+strato 36:    84 s,  907.4 token/s, in tutto  3259 s, stato 1.910
+strato 37:    85 s,  889.7 token/s, in tutto  3344 s, stato 2.042
+strato 38:    85 s,  892.5 token/s, in tutto  3429 s, stato 2.373
+strato 39:    78 s,  967.5 token/s, in tutto  3507 s, stato 3.421
