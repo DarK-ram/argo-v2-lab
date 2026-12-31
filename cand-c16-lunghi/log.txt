@@ -46,3 +46,4 @@ presi i risultati di 43-giri-argo1: 8 file
  128/170 c16        6575 s
  136/170 c16        7324 s
  144/170 c16        8195 s
+ 152/170 c16        9186 s
