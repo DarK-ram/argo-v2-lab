@@ -79,3 +79,12 @@ total 17775008
  "together": 1
 }   1 argo1    giri/05                                      seme 2026  pensa stop     1590 token    3.4/s -         
    2 argo1    giri/04                                      seme 2026  pensa stop     2124 token    3.3/s -         LOOP thinking_paragraphs,thinking_blocks
+   3 argo1    giri/03                                      seme 2026  pensa stop     2239 token    3.3/s -         LOOP thinking_paragraphs,thinking_blocks
+   4 argo1    giri/07                                      seme 2026  pensa stop     2861 token    3.4/s -         
+   5 argo1    giri/01                                      seme 2026  pensa stop     2913 token    3.3/s -         
+   6 argo1    giri/02                                      seme 2026  pensa stop     3177 token    3.3/s -         
+   7 argo1    giri/00                                      seme 2026  pensa stop     3442 token    3.3/s -         
+   8 argo1    giri/08                                      seme 2026  pensa stop     2844 token    3.3/s -         
+   9 argo1    giri/06                                      seme 2026  pensa stop     4549 token    3.4/s -         
+  10 argo1    giri/11                                      seme 2026  pensa stop     1807 token    3.2/s -         
+  11 argo1    giri/10                                      seme 2026  pensa stop     2702 token    3.2/s -         
