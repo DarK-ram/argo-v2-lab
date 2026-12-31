@@ -349,15 +349,20 @@ def fit2(a):
     (out / 'fit2.json').write_text(json.dumps(report, indent=1))
 
 
-def build(spec, roots, model, path):
-    """Un file sottile: Swift piu' le parti nominate. spec: gruppi uniti da "+", ognuno "cartella@39:nome,38:nome*0.5"; senza
-    cartella vale la prima di roots. roots: {nome: cartella con parts-N.npz}."""
+def collect(spec, roots):
+    """Le parti nominate da una spec: gruppi uniti da "+", ognuno "cartella@39:nome,38:nome*0.5"; senza cartella vale la prima
+    di roots. roots: {nome: cartella con parts-N.npz}. Piu' parti per la stessa matrice si mettono una dopo l'altra."""
     more = {}
     for group in spec.split('+'):
         name, _, part = group.rpartition('@')
         for k, p in calibrate.spec_parts(roots[name or next(iter(roots))], part).items():
             more[k] = more[k].join(p) if k in more else p
-    return zdthin.merge(zdthin.read(model), more).write(path, overwrite=True)
+    return more
+
+
+def build(spec, roots, model, path):
+    """Un file sottile: Swift piu' le parti nominate."""
+    return zdthin.merge(zdthin.read(model), collect(spec, roots)).write(path, overwrite=True)
 
 
 # ---------------------------------------------------------------------------------------------------- evaluate
@@ -599,7 +604,7 @@ def evaluate2(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    p.add_argument('what', choices=('generate', 'replay', 'replay2', 'fit', 'fit2', 'evaluate', 'evaluate2', 'build'))
+    p.add_argument('what', choices=('generate', 'replay', 'replay2', 'fit', 'fit2', 'evaluate', 'evaluate2', 'build', 'parts'))
     p.add_argument('--model'), p.add_argument('--out'), p.add_argument('--data'), p.add_argument('--stats'), p.add_argument('--parts'), p.add_argument('--short-parts')
     p.add_argument('--shard', default='0/1'), p.add_argument('--seeds', default='11,12'), p.add_argument('--limit', type=int, default=3000), p.add_argument('--batch', type=int, default=16)
     p.add_argument('--temperature', type=float, default=.2), p.add_argument('--layers', default='32,34,35,36,37,38,39'), p.add_argument('--copies', type=int, default=4)
@@ -609,7 +614,8 @@ if __name__ == '__main__':
     p.add_argument('--cases'), p.add_argument('--spec')
     p.add_argument('--toy', action='store_true')
     a = p.parse_args()
-    if a.what == 'build':  # un candidato da piu' cartelle di parti: --roots nome=cartella,... --spec nome@39:k2+altro@38:r16_l10
-        print(build(a.spec, dict(item.split('=', 1) for item in a.roots.split(',')), a.model, a.out))
+    if a.what in ('build', 'parts'):  # un candidato da piu' cartelle di parti: --roots nome=cartella,... --spec nome@39:k2+altro@38:r16_l10
+        roots = dict(item.split('=', 1) for item in a.roots.split(','))
+        print(build(a.spec, roots, a.model, a.out) if a.what == 'build' else zdthin.save_parts(a.out, collect(a.spec, roots)))  # parts: solo le direzioni nuove, per build.py
     else:
         dict(generate=generate, replay=replay, replay2=replay2, fit=fit_all, fit2=fit2, evaluate=evaluate, evaluate2=evaluate2)[a.what](a)
