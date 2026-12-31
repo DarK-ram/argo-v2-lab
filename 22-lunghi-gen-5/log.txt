@@ -97,3 +97,4 @@ pubblicato 22-lunghi-gen-5
   6 fit/lunga/10/12             1908 token, 12 blocchi,   4535 s
   7 fit/lunga/18/12             1939 token, 12 blocchi,   5508 s
   8 fit/lunga/34/12             2042 token, 12 blocchi,   6537 s
+  9 fit/lunga/38/12             2045 token, 12 blocchi,   7714 s
