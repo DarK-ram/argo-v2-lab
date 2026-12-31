@@ -23,6 +23,11 @@ if [ -f "$lab" ]; then
 else
     echo; echo "== motore di ricerca: saltato, manca $lab (lab/build_lab.sh)"
 fi
+if python3 -c "import torch, safetensors" 2> /dev/null; then
+    step "insegnante a 16 bit contro il codice di riferimento" python3 -W ignore tests/test_teacher.py "$repo"
+else
+    echo; echo "== insegnante a 16 bit: saltato (servono torch e safetensors)"
+fi
 cd "$kit/bench"
 step "rilevatori di loop" python3 -m unittest -q tests/test_loops.py
 step "esercizi verificabili" python3 mathgen.py check

@@ -310,7 +310,7 @@ def candidate(parts_dir, swift, spec, target):
         name, _, scale = name.partition('*')
         d = np.load(Path(parts_dir) / f'parts-{l}.npz')
         p = zdthin.Part(d[f'{name}/D'], d[f'{name}/U'], d[f'{name}/unit'] * float(scale or 1), d[f'{name}/base'] * float(scale or 1))
-        more[int(l), 1] = p
+        more[int(l), 1] = more[int(l), 1].join(p) if (int(l), 1) in more else p  # piu' parti per lo stesso strato si sommano
     thin = zdthin.merge(zdthin.read(swift), more)
     return thin.write(target, overwrite=True)
 

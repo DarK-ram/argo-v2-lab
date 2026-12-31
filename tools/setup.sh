@@ -17,6 +17,8 @@ ARGO1_SHA=9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
 BASE_URL=https://huggingface.co/zerodram/Qwen4-35B-A3B-ZeroDRAM/resolve/main/qwen4-35b.zdram
 SWIFT_URL=https://huggingface.co/zerodram/Swift-Qwen4-35B-A3B-ZeroDRAM/resolve/3f1b98d66cb0e89b05db649bba4953a24b99d08b/swift-qwen4-35b.zdram
 SIDE_URL=https://github.com/zerodram/zerodram/releases/download/v4.0.0
+SWIFT64_URL=https://huggingface.co/zerodram/Swift-Qwen4-35B-A3B-ZeroDRAM/resolve/1fda8db7876184c59cd202595b8d7b6af94359ae/rank-64/swift-qwen4-35b.zdram
+SWIFT64_SHA=6fa9f13ae51211f46f215dce6979b94b7f9231d82a8c9e5f6715c420213ae6f6
 
 fetch() { # URL FILE SHA256: scarica se manca, controlla l'impronta
     if [ ! -f "$2" ]; then
@@ -56,6 +58,9 @@ for what in "$@"; do
         fetch $SIDE_URL/qwen4-35b.sieve "$M/qwen4-35b.sieve" ""
         ;;
     swift) fetch $SWIFT_URL "$M/swift-qwen4-35b.zdram" $SWIFT_SHA ;;
+    swift64) fetch $SWIFT64_URL "$M/swift64-qwen4-35b.zdram" $SWIFT64_SHA ;;   # la stessa differenza con 64 direzioni per matrice
+    torch) python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install -q safetensors ;;   # solo CPU
+    room) sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost 2> /dev/null || true ;;
     argo1)
         if [ ! -f "$M/qwen4-35b-argo.zdram" ]; then
             python3 "$ROOT/v1/ricostruisci.py" "$M/swift-qwen4-35b.zdram" "$ROOT/v1/correzione.bin" "$M/qwen4-35b-argo.zdram" | tee -a "$OUT/setup.txt"

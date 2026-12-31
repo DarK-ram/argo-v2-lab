@@ -142,3 +142,31 @@ def restoration(SLL, SN, CxD, mean, rank=16, lam=10., shrink=1e-3, scale=1.):
                     loop_fit=float(np.einsum('ij,ij->', SLL @ W, W) + 2 * np.einsum('ij,ij->', CxD, W)))
         out.append((Part.make(D, U, -(mean @ D)), info))
     return out if np.ndim(rank) else out[0]
+
+
+def regression(S, C, mean, shift, ranks, shrink=1e-2, constant=True):
+    """Regressione di rango ridotto per portare i risultati di una matrice verso quelli di un insegnante: e = t - o e' cio' che manca
+    ai risultati o per essere quelli dell'insegnante t, e si cerca e ~ shift + (x - mean) W con W di rango r.
+
+    S [k, k]: covarianza degli ingressi; C [k, n]: covarianza tra ingressi ed e; shift [n]: la media di e. La soluzione piena e'
+    W = S^-1 C; quella di rango r tiene le r direzioni che spiegano piu' errore. shrink: quanto della media degli autovalori si
+    aggiunge alla diagonale di S. Con constant la parte ha una direzione in piu', senza ingressi, che aggiunge shift.
+    Per ogni rango restituisce (Part, info): `change` e' di quanto cambia E|e - shift - (x - mean) W|^2 (negativo: meno errore)."""
+    k = len(S)
+    L = np.linalg.cholesky(S + shrink * np.trace(S) / k * np.eye(k))
+    A = np.linalg.solve(L, C)  # L^-1 C
+    w, Q = np.linalg.eigh(A.T @ A)  # le direzioni delle uscite, dalla matrice piu' piccola
+    order = np.argsort(w)[::-1]
+    sv, Q = np.sqrt(np.maximum(w[order], 0)), Q[:, order]
+    out = []
+    for want in np.atleast_1d(ranks):
+        r = min(int(want), int((sv > sv[0] * 1e-9).sum()))
+        D = np.linalg.solve(L.T, A @ Q[:, :r] / sv[:r])  # L^-T P_r
+        U = sv[:r, None] * Q[:, :r].T
+        W = D @ U
+        info = dict(rank=r, shrink=shrink, constant=bool(constant), singular=sv[:40].tolist(), change=float(np.einsum('ij,ij->', S @ W, W) - 2 * np.einsum('ij,ij->', C, W)))
+        base = -(mean @ D)
+        if constant:
+            D, U, base = np.c_[D, np.zeros((k, 1))], np.r_[U, np.asarray(shift, 'd')[None]], np.r_[base, 1.]
+        out.append((Part.make(D, U, base), info))
+    return out if np.ndim(ranks) else out[0]

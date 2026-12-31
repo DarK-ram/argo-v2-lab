@@ -72,6 +72,31 @@ class Steering(unittest.TestCase):
         self.assertGreater(fit.kl(a, -a), .1)
 
 
+class Regression(unittest.TestCase):
+    def test_finds_a_planted_correction_and_its_shift(self):
+        rng = np.random.default_rng(5)
+        k, n, r, rows = 80, 64, 5, 6000
+        X = rng.normal(size=(rows, 12)) @ rng.normal(size=(12, k)) + .3 * rng.normal(size=(rows, k)) + rng.normal(size=k)
+        W = rng.normal(size=(k, r)) @ rng.normal(size=(r, n)) * .1
+        shift = rng.normal(size=n)
+        E = shift + (X - X.mean(0)) @ W + .05 * rng.normal(size=(rows, n))
+        mu, eb = X.mean(0), E.mean(0)
+        S, C = (X - mu).T @ (X - mu) / rows, (X - mu).T @ (E - eb) / rows
+        (p5, i5), (p2, i2) = fit.regression(S, C, mu, eb, [5, 2], shrink=1e-4)
+        self.assertEqual(p5.rank, 6)  # cinque direzioni e la costante
+        Xn = rng.normal(size=(500, 12)) @ rng.normal(size=(12, k))  # altri ingressi, un'altra distribuzione
+        want = shift + (Xn - mu) @ W
+        left = lambda p: float(((p.apply(Xn) - want)**2).sum() / (want**2).sum())
+        self.assertLess(left(p5), 2e-3)
+        self.assertGreater(left(p2), left(p5) * 5)  # con meno direzioni resta piu' errore
+        self.assertLess(i5['change'], i2['change'])
+        total = float(((E - eb)**2).sum() / rows)
+        self.assertLess(abs(-i5['change'] / total - 1), .02)  # spiega quasi tutto l'errore che non e' rumore
+        plain, _ = fit.regression(S, C, mu, eb, 5, shrink=1e-4, constant=False)
+        self.assertEqual(plain.rank, 5)
+        self.assertLess(float(np.abs(plain.apply(Xn) + shift - p5.apply(Xn)).max()), .05)
+
+
 if __name__ == '__main__':
     unittest.main()
 
