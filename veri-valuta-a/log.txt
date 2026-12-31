@@ -104,3 +104,14 @@ naturale/swift/giri/36/813                1530 token,   2096 s
 naturale/swift/giri/35/813                3372 token,   2152 s
 naturale/swift/giri/27/813                4991 token,   2237 s
 naturale/argo1/giri/11/813                1767 token,   2267 s
+naturale/argo1/giri/03/813                1496 token,   2293 s
+naturale/argo1/giri/20/813                1438 token,   2317 s
+naturale/argo1/giri/26/813                1516 token,   2342 s
+naturale/argo1/giri/15/813                3174 token,   2393 s
+naturale/argo1/giri/27/813                2922 token,   2441 s
+naturale/argo1/giri/36/813                2616 token,   2484 s
+naturale/argo1/giri/37/813                1852 token,   2515 s
+candidato      giro, P(chiude) a 0 8 16 32 48 token             | P(riscrive) a 0 16 48     | normale: KL  KL95 stesso | pensieri: P(chiude) prima premature | chiusura vera
+swift           0.000  0.000  0.000  0.000  0.000 |  0.922  0.984  0.958 |  0.000  0.000  1.000 |  0.002  0.002  0.000 |  0.706
+k39_1           0.000  0.000  0.000  0.000  0.000 |  0.917  0.983  0.956 |  0.000  0.000  0.998 |  0.002  0.002  0.000 |  0.703
+k39_2           0.000  0.000  0.000  0.000  0.000 |  0.912  0.981  0.954 |  0.000  0.001  0.997 |  0.002  0.002  0.000 |  0.705
