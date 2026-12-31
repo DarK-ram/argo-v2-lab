@@ -1,2 +1,2 @@
-runner: 4 core, 15 GB, disco libero 85G,  Intel(R) Xeon(R) 6973P-C
+runner: 4 core, 15 GB, disco libero 85G,  AMD EPYC 9V45 96-Core Processor
 total 0
