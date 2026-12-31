@@ -83,3 +83,17 @@ total 17674964
    9 base     sfida-validazione/conta_multipli/3           seme 813   pensa stop      417 token    1.6/s giusta    
   10 base     sfida-validazione/conta_multipli/5           seme 813   pensa stop      381 token    1.6/s giusta    
   11 base     sfida-validazione/posti_a_sedere/5           seme 813   pensa stop      139 token    1.6/s giusta    
+  12 base     sfida-validazione/posti_a_sedere/1           seme 813   pensa stop      183 token    1.3/s giusta    
+  13 base     sfida-validazione/urna/1                     seme 813   pensa stop      167 token    1.6/s giusta    
+  14 base     sfida-validazione/posti_a_sedere/3           seme 813   pensa stop      305 token    1.4/s giusta    
+  15 base     sfida-validazione/urna/3                     seme 813   pensa stop      166 token    1.5/s giusta    
+  16 base     sfida-validazione/conta_cifre/1              seme 813   pensa stop      642 token    1.5/s giusta    
+  17 base     sfida-validazione/successioni/1              seme 813   pensa stop      142 token    1.3/s giusta    
+  18 base     sfida-validazione/successioni/5              seme 813   pensa stop      164 token    1.3/s giusta    
+  19 base     sfida-validazione/urna/5                     seme 813   pensa stop      238 token    1.3/s giusta    
+  20 base     sfida-validazione/successioni/3              seme 813   pensa stop      319 token    1.4/s giusta    
+  21 base     sfida-validazione/integrali_razionali/1      seme 813   pensa stop      296 token    1.7/s giusta    
+  22 base     sfida-validazione/conta_cifre/3              seme 813   pensa stop     1265 token    1.5/s giusta    
+  23 base     sfida-validazione/poligoni/1                 seme 813   pensa stop      833 token    1.6/s giusta    
+  24 base     sfida-validazione/integrali_razionali/5      seme 813   pensa stop      338 token    1.6/s giusta    
+  25 base     sfida-validazione/potenze_modulo/3           seme 813   pensa stop     2100 token    1.4/s giusta    
