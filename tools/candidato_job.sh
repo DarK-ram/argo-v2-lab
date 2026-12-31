@@ -1,0 +1,26 @@
+#!/bin/bash
+# Costruisce un candidato (Swift piu' le parti scelte) e lo misura con la generazione, con le stesse impostazioni usate
+# per Qwen4, Swift e Argo v1.
+#
+#   tools/candidato_job.sh NOME SPEC COSA
+#     SPEC  "39:r16_l10,38:r16_l10*0.5"  parti stimate da 20-calibra (strato:variante[*scala])
+#     COSA  indotti | serpente | sfida-a | sfida-b | sfida-c | giri | primi-senza | primi-pensa | volute
+set -euo pipefail
+name=$1 spec=$2 what=$3
+file=qwen4-35b-$name.zdram
+tools/results.sh "${CAL:-20-calibra}" "$WORK/cal"
+python3 "$KIT/calibrate.py" candidate --parts "$WORK/cal/parts" --model "$M/swift-qwen4-35b.zdram" --spec "$spec" --target "$M/$file"
+{ echo "candidato $name = Swift + $spec"; sha256sum "$M/$file"; stat -c '%s byte' "$M/$file"; } | tee -a "$OUT/setup.txt"
+mkdir -p "$WORK/keep" && cp "$M/$file" "$WORK/keep/"   # il file intero resta nell'artefatto keep-...
+case $what in
+indotti)     tools/indotti_job.sh "$name" "$file" ;;
+serpente)    PARALLEL=8 tools/bench_job.sh "$name" "$file" snake 813,7,2026,11,12,13,14,15,16,17 both ;;
+sfida-a)     PARALLEL=8 SHARD=0/2 tools/bench_job.sh "$name" "$file" sfida:validazione 813 yes ;;
+sfida-b)     PARALLEL=8 SHARD=1/2 tools/bench_job.sh "$name" "$file" sfida:validazione 813 yes ;;
+sfida-c)     PARALLEL=8 SHARD=0/1 tools/bench_job.sh "$name" "$file" sfida:validazione 813,7 no ;;
+giri)        PARALLEL=8 tools/bench_job.sh "$name" "$file" giri 813 yes ;;
+primi-senza) PARALLEL=8 tools/bench_job.sh "$name" "$file" math:validazione,code:validazione,wanted 813,7,2026 no ;;
+primi-pensa) PARALLEL=8 tools/bench_job.sh "$name" "$file" math:validazione,code:validazione,wanted 813,7 yes ;;
+volute)      PARALLEL=8 tools/bench_job.sh "$name" "$file" wanted,loops 813,7,2026 both ;;
+*) echo "non conosco la misura $what"; exit 2 ;;
+esac

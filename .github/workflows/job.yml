@@ -10,6 +10,12 @@ on:
       job:
         description: 'nome di un file in jobs/, senza .sh'
         required: true
+      args:
+        description: 'argomenti per il lavoro, separati da spazi (facoltativi)'
+        required: false
+      label:
+        description: 'nome della cartella dei risultati, se diverso dal lavoro (facoltativo)'
+        required: false
 permissions:
   contents: write
   actions: write   # un lavoro puo' avviarne altri con `gh workflow run` (quelli in jobs/ il cui nome non comincia con una cifra)
@@ -50,7 +56,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
-      JOB_NAME: ${{ matrix.job }}
+      JOB_FILE: ${{ matrix.job }}
+      JOB_NAME: ${{ github.event.inputs.label || matrix.job }}
+      JOB_ARGS: ${{ github.event.inputs.args }}
       PYTHONUTF8: 1
     steps:
       - uses: actions/checkout@v7
@@ -62,13 +70,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          [[ "$JOB_NAME" =~ ^[A-Za-z0-9._-]+$ && "$JOB_FILE" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "nome non valido"; exit 2; }
           mkdir -p "out/$JOB_NAME"
           export JOB_T0=$(date +%s)
+          read -ra job_args <<< "${JOB_ARGS:-}"   # parole separate da spazi, passate cosi' come sono: nessuna viene eseguita
           # ogni quarto d'ora i risultati parziali vanno nel ramo results: un lavoro interrotto non perde quello che ha fatto
           (while sleep 900; do bash tools/publish.sh "$JOB_NAME" "out/$JOB_NAME" > /dev/null 2>&1 || true; done) &
           pub=$!
           trap 'kill $pub 2> /dev/null || true' EXIT
-          bash "jobs/$JOB_NAME.sh" 2>&1 | tee "out/$JOB_NAME/log.txt"
+          bash "jobs/$JOB_FILE.sh" "${job_args[@]}" 2>&1 | tee "out/$JOB_NAME/log.txt"
       - name: Risultati nel ramo results
         if: always()
         env:
@@ -77,13 +87,13 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: out-${{ matrix.job }}
-          path: out/${{ matrix.job }}
+          name: out-${{ github.event.inputs.label || matrix.job }}
+          path: out/${{ github.event.inputs.label || matrix.job }}
           retention-days: 14
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: keep-${{ matrix.job }}
+          name: keep-${{ github.event.inputs.label || matrix.job }}
           path: _work/keep
           if-no-files-found: ignore
           compression-level: 1
