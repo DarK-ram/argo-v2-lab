@@ -1,0 +1,87 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 100 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 2 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V45 96-Core Processor
+total 17674964
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:19 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:19 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:18 qwen4-35b.zdram
+   1 base     validazione/aritmetica/0                     seme 813         stop        4 token    8.5/s sbagliata 
+   2 base     validazione/aritmetica/0                     seme 813   pensa stop       45 token   12.3/s giusta    
+   3 base     validazione/aritmetica/1                     seme 813         stop        4 token   13.9/s sbagliata 
+   4 base     validazione/aritmetica/1                     seme 813   pensa stop       46 token   18.2/s giusta    
+{
+ "state": "stop",
+ "answer_text": "617",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5640.5,
+  "total_ms": 5995.3,
+  "passes": 3,
+  "experts": 4249,
+  "experts_read": 3029,
+  "bytes_read": 3819792704
+ },
+ "round": false,
+ "first_ms": 5640.5,
+ "total_ms": 5995.3,
+ "experts_read": 3029,
+ "bytes_read": 3819792704,
+ "tokens_per_second": 8.46,
+ "wall_s": 5.999
+}   1 base     loops/pagina_appunti                         seme 813         stop      886 token   18.2/s -         
+   2 base     loops/pagina_appunti                         seme 7           stop      934 token   24.0/s -          INTERROTTA
+   3 base     loops/pagina_appunti                         seme 2026        stop     1676 token   23.5/s -         
+   4 base     loops/tris                                   seme 813         stop     1326 token   24.9/s -         LOOP consecutive
+   5 base     loops/tris                                   seme 7           stop     1221 token   25.4/s -         LOOP consecutive
+   6 base     loops/tris                                   seme 2026        stop     1590 token   23.3/s -         LOOP consecutive INTERROTTA
+   7 base     loops/calcolatrice                           seme 813         stop     1007 token   23.8/s -         
+   8 base     loops/calcolatrice                           seme 7           stop      783 token   24.8/s -         
+   9 base     loops/calcolatrice                           seme 2026        stop      876 token   25.4/s -         
+  10 base     loops/orologio                               seme 813         stop      514 token   25.5/s -         
+  11 base     loops/orologio                               seme 7           stop      667 token   25.0/s -         
+  12 base     loops/orologio                               seme 2026        stop      662 token   23.9/s -         
+  13 base     loops/elenco_citta                           seme 813         stop      304 token   18.6/s -         
+  14 base     loops/elenco_citta                           seme 7           stop      337 token   19.2/s -         
+  15 base     loops/elenco_citta                           seme 2026        stop      306 token   18.9/s -         
+  16 base     loops/spiega_ricorsione                      seme 813         stop      802 token   22.3/s -          INTERROTTA
+  17 base     loops/spiega_ricorsione                      seme 7           stop      929 token   21.8/s -          INTERROTTA
+  18 base     loops/spiega_ricorsione                      seme 2026        stop      860 token   21.6/s -          INTERROTTA
+  19 base     loops/quicksort                              seme 813         stop      449 token   23.0/s -         
+  20 base     loops/quicksort                              seme 7           stop      528 token   23.9/s -         
+  21 base     loops/quicksort                              seme 2026        stop      512 token   23.4/s -         
+  22 base     loops/lettera                                seme 813         stop      331 token   21.1/s -         
+  23 base     loops/lettera                                seme 7           stop      317 token   20.5/s -         
+  24 base     loops/lettera                                seme 2026        stop      454 token   19.5/s -         
+  25 base     loops/piano_studio                           seme 813         stop     1354 token   20.7/s -         
+  26 base     loops/piano_studio                           seme 7           stop     1205 token   21.4/s -         
+  27 base     loops/piano_studio                           seme 2026        stop     1422 token   21.2/s -         
+  28 base     loops/json_schema                            seme 813         stop      993 token   24.1/s -         
+  29 base     loops/json_schema                            seme 7           stop      716 token   25.1/s -         
+  30 base     loops/json_schema                            seme 2026        stop      770 token   25.5/s -         
+  31 base     loops/memory                                 seme 813         stop     1511 token   24.9/s -          INTERROTTA
+  32 base     loops/memory                                 seme 7           stop     1427 token   23.9/s -          INTERROTTA
+  33 base     loops/memory                                 seme 2026        stop     1370 token   23.7/s -          INTERROTTA
+  34 base     loops/todo_python                            seme 813         stop     1073 token   23.6/s -          INTERROTTA
+  35 base     loops/todo_python                            seme 7           stop      844 token   22.7/s -         
+  36 base     loops/todo_python                            seme 2026        stop     1070 token   22.7/s -         
+  37 base     snake                                        seme 813         stop     1965 token   23.9/s giusta     INTERROTTA
+  38 base     snake                                        seme 7           stop     1828 token   24.1/s giusta     INTERROTTA
+  39 base     snake                                        seme 2026        stop     1617 token   23.0/s giusta     INTERROTTA
+base {'answers': 39, 'graded': 3, 'correct': 3, 'loops': 3, 'loop_kinds': {'consecutive': 3}, 'engine_stopped': 0, 'premature': 12, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 23.54, 'tokens_total': 37436}
+   {'serpente': '3/3'}
+stato: 0 (3 = tempo finito, da riprendere)
