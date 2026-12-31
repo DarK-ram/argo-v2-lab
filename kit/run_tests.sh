@@ -27,6 +27,7 @@ else
 fi
 if python3 -c "import torch, safetensors" 2> /dev/null; then
     step "insegnante a 16 bit contro il codice di riferimento" python3 -W ignore tests/test_teacher.py "$repo"
+    step "addestramento delle direzioni: gradiente strato per strato e perdita che scende" python3 -W ignore tests/test_train.py "$repo"
 else
     echo; echo "== insegnante a 16 bit: saltato (servono torch e safetensors)"
 fi
