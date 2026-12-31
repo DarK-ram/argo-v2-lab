@@ -31,3 +31,8 @@ presi i risultati di 40-indotti: 5 file
  174 c16       1893 s
  192 c16       2086 s
  210 c16       2281 s
+ 228 c16       2461 s
+ 246 c16       2654 s
+ 262 c16       2821 s
+ 280 c16       3020 s
+ 298 c16       3200 s
