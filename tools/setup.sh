@@ -33,8 +33,8 @@ fetch() { # URL FILE SHA256: scarica se manca, controlla l'impronta
     fi
 }
 
-for what in "$@"; do
-    case $what in
+for setup_piece in "$@"; do
+    case $setup_piece in
     std)
         if [ ! -x "$WORK/std/zerodram" ]; then
             [ -d "$REPO/.git" ] || git clone -q https://github.com/zerodram/zerodram.git "$REPO"
@@ -69,7 +69,7 @@ for what in "$@"; do
         [ "$got" = $ARGO1_SHA ] || { echo "Argo v1 ricostruito ha un'altra impronta: $got" | tee -a "$OUT/setup.txt"; exit 1; }
         ;;
     node) (cd "$KIT/bench" && npm install --no-audit --no-fund --silent) ;;
-    *) echo "setup: non conosco $what"; exit 2 ;;
+    *) echo "setup: non conosco $setup_piece"; exit 2 ;;
     esac
 done
 { echo "runner: $(nproc) core, $(free -g | awk '/Mem:/{print $2}') GB, disco libero $(df -h "$WORK" | awk 'NR==2{print $4}'), $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)"; ls -l "$M"; } | tee -a "$OUT/setup.txt"
