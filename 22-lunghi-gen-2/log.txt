@@ -1,0 +1,20 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 138 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 4 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 0 s
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 7763 64-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 13:57 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 13:57 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 13:56 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 13:57 swift-qwen4-35b.zdram
+50 passate, 800 token, 6.0 token/s, 16 in corso, 0 in attesa
+100 passate, 1600 token, 7.3 token/s, 16 in corso, 0 in attesa
+150 passate, 2400 token, 7.9 token/s, 16 in corso, 0 in attesa
+200 passate, 3200 token, 8.3 token/s, 16 in corso, 0 in attesa
+250 passate, 4000 token, 8.5 token/s, 16 in corso, 0 in attesa
