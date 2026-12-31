@@ -133,5 +133,51 @@
   "spec": "file:qwen4-35b-argo.zdram",
   "sha256": "9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c",
   "bytes": 51424832
+ },
+ "L39": {
+  "exit_all": {
+   "points": 336,
+   "scenarios": 111,
+   "continues": 0.31845238095238093,
+   "resumes": 0.6904761904761905,
+   "lp_cont": -2.9484014436931028,
+   "lp_next": -0.9197911120215247,
+   "kl_from_clean": 0.8303743367812105
+  },
+  "exit_thought": {
+   "points": 240,
+   "scenarios": 79,
+   "continues": 0.3,
+   "resumes": 0.65,
+   "lp_cont": -3.050515455951252,
+   "lp_next": -1.0570091356336657,
+   "kl_from_clean": 0.9353129777831946
+  },
+  "exit_answer": {
+   "points": 96,
+   "scenarios": 32,
+   "continues": 0.3645833333333333,
+   "resumes": 0.7916666666666666,
+   "lp_cont": -2.6931164130477305,
+   "lp_next": -0.5767460529911718,
+   "kl_from_clean": 0.568027734276251
+  },
+  "normal": {
+   "points": 1120,
+   "kl_mean": 9.534768438254373e-05,
+   "kl_p95": 0.0005661206436972735,
+   "same_first": 0.9982179029524475,
+   "same_first_sampled": 0.9991071428571429
+  },
+  "wanted": {
+   "points": 193,
+   "kl_mean": 1.0944178506194368e-05,
+   "kl_p95": 2.1978065280821532e-05,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  },
+  "spec": "39:r16_l10",
+  "sha256": "d2c3e411eb92a360ffd9d1b62a3f0441d5ae3c2aaf0370311310a77a9d5bf743",
+  "bytes": 51412608
  }
 }
