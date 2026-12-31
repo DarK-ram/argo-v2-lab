@@ -124,6 +124,26 @@ class Kinds(unittest.TestCase):
         thrice = loops.analyse('114', thinking='\n\n'.join([other[0], step, other[1], step, other[2], step]))
         self.assertIn('thinking_paragraphs', thrice['loop_kinds'])
         self.assertTrue(loops.analyse('\n\n'.join([other[0], step, other[1], step]))['paragraphs']['found'])  # in una risposta bastano due
+        # battute corte e righe di formule che tornano uguali non sono paragrafi ripetuti
+        talk = '\n\n'.join(['**GINO:** No.', '**LINA:** Ma dove vai?', '**GINO:** No.', '**LINA:** Allora resto.', '**GINO:** No.'])
+        self.assertFalse(loops.analyse(talk)['paragraphs']['found'])
+
+    def test_blocks(self):
+        draft = ['function uguali(a, b) {', '  if (a === b) return true;', '  if (Number.isNaN(a) && Number.isNaN(b)) return true;', '  return false;', '}']
+        note = lambda k: [f'Nota numero {k}: controllo un caso diverso dagli altri, il numero {k * 7}.']
+        twice = '\n'.join(note(1) + draft + note(2) + draft + note(3))
+        self.assertFalse(loops.blocks(twice)['found'])  # una bozza e la bella copia
+        thrice = '\n'.join(note(1) + draft + note(2) + draft + note(3) + draft)
+        b = loops.blocks(thrice)
+        self.assertTrue(b['found'] and b['most'] == 3 and b['covered'] == 15)
+        self.assertIn('thinking_blocks', loops.analyse('ok', thinking=thrice)['loop_kinds'])
+        cycle = '\n'.join(['Hmm, actually, I realize I should reconsider.', 'OK, final: 1.'] * 5)
+        self.assertTrue(loops.blocks(cycle)['found'])
+        self.assertFalse(loops.blocks('\n'.join(['Hmm, actually, I realize I should reconsider.', 'OK, final: 1.'] * 2))['found'])
+        table = '\n'.join(f'| {k} | {k * k} | {k ** 3} |' for k in range(1, 40))  # righe tutte diverse
+        self.assertFalse(loops.blocks(table)['found'])
+        zeros = '\n'.join(['[0, 0, 0, 0, 0, 0],'] * 6)  # una matrice di zeri voluta: poche righe corte
+        self.assertFalse(loops.blocks(zeros)['found'])
 
     @unittest.skipUnless(SNAKE, 'ARGO_V1_SNAKE non indicato')
     def test_argo_v1_snake_answer(self):

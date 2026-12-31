@@ -3,8 +3,8 @@ una risposta corta non e' migliore di una lunga, quindi accanto a ogni rilevator
 risposte finite troppo presto.
 
 Tipi distinti, come nella richiesta: token o parola ripetuti (`runs`), frasi ripetute di seguito (`consecutive`), righe di codice
-duplicate (`code_lines`), paragrafi interi ripetuti (`paragraphs`), ragionamento che gira in tondo (`circling`, con la stessa regola
-del motore di ZeroDRAM), risposta che ricomincia dopo essere finita (`restart`), ripetizione con altre parole (`paraphrase`, solo un
+duplicate (`code_lines`), paragrafi interi ripetuti (`paragraphs`), blocchi di righe ripetuti nei pensieri (`blocks`), testo che
+gira in tondo (`circling`, con la stessa regola del motore di ZeroDRAM ma sulle parole), risposta che ricomincia dopo essere finita (`restart`), ripetizione con altre parole (`paraphrase`, solo un
 indizio lessicale) e ridondanza complessiva (`compression`).
 
     python3 loops.py FILE.txt        # stampa l'analisi in JSON
@@ -21,6 +21,11 @@ FENCE = re.compile(r'^[ \t]*```', re.MULTILINE)
 
 def words(text):
     return WORD.findall(text.lower())
+
+
+def alpha(text):
+    """Quante parole vere (almeno due lettere) ci sono: segni, numeri e sigle di una lettera non contano."""
+    return len(re.findall(r'[^\W\d_]{2,}', text))
 
 
 def runs(text, least=8):
@@ -81,18 +86,42 @@ def circling(text, least=200, share=3):
 
 
 def paragraphs(text, least_words=8, least_times=2):
-    """Paragrafi (fuori dal codice) che compaiono piu' volte, uguali a parte spazi e maiuscole. `least_times`: quante volte lo
-    stesso paragrafo deve comparire per contare. In una risposta bastano due; nei pensieri rifare un conto una volta e' una
-    verifica, non un giro a vuoto, e ne servono tre."""
+    """Paragrafi (fuori dal codice) che compaiono piu' volte, uguali a parte spazi e maiuscole. Conta un paragrafo con almeno
+    `least_words` parole vere: una battuta di dialogo ("Gino: No."), la riga finale di una dimostrazione o una formula possono
+    tornare uguali senza che sia un difetto. `least_times`: quante volte deve comparire. In una risposta bastano due; nei pensieri
+    rifare un conto una volta e' una verifica, non un giro a vuoto, e ne servono tre."""
     seen, first = {}, {}
     for p in re.split(r'\n\s*\n', outside_code(text)):
-        key = ' '.join(words(p))
-        if len(key.split()) < least_words:
+        if alpha(p) < least_words:
             continue
+        key = ' '.join(words(p))
         seen[key] = seen.get(key, 0) + 1
         first.setdefault(key, p.strip()[:160])
     repeated = [first[k] for k, n in seen.items() if n >= least_times]
     return dict(found=bool(repeated), count=len(repeated), most=max(seen.values(), default=0), examples=repeated[:3])
+
+
+def blocks(text, window=3, least_chars=40, times=3, least_lines=9):
+    """Blocchi di righe ripetuti, codice compreso: una finestra di `window` righe consecutive (almeno `least_chars` caratteri in
+    tutto) che compare almeno `times` volte. Conta quando le righe coperte da finestre cosi' sono almeno `least_lines`: tre copie
+    di un blocco di tre righe, o cinque giri di un ciclo di due. E' la forma dei giri a vuoto nei pensieri: la stessa bozza
+    riscritta piu' volte, lo stesso conto rifatto, lo stesso elenco di alternative ripercorso. Due copie non bastano: una bozza
+    e la sua bella copia sono lavoro normale."""
+    lines = [re.sub(r'\s+', ' ', l.strip().lower()) for l in text.splitlines()]
+    lines = [l for l in lines if l]
+    where = {}
+    for i in range(len(lines) - window + 1):
+        w = tuple(lines[i:i + window])
+        if sum(map(len, w)) >= least_chars:
+            where.setdefault(w, []).append(i)
+    covered, most, example = set(), 0, ''
+    for w, at in where.items():
+        if len(at) >= times:
+            if len(at) > most:
+                most, example = len(at), ' / '.join(w)[:200]
+            for i in at:
+                covered.update(range(i, i + window))
+    return dict(found=len(covered) >= least_lines, lines=len(lines), covered=len(covered), most=most, example=example)
 
 
 def code_blocks(text):
@@ -209,10 +238,13 @@ def analyse(text, thinking='', state='stop', limit=None, tokens=None, needs_code
              circling=circling(text, 400, 8), paraphrase=paraphrase(text), compression=compression(text), premature=premature(text, state, needs_code),
              words=len(words(text)), thinking_words=len(words(thinking)))
     if thinking:
-        r['thinking'] = dict(consecutive=consecutive(thinking), circling=circling(thinking, 200, 3), paragraphs=paragraphs(thinking, least_times=3), paraphrase=paraphrase(thinking))
+        r['thinking'] = dict(consecutive=consecutive(thinking), circling=circling(thinking, 200, 3), paragraphs=paragraphs(thinking, least_times=3), blocks=blocks(thinking),
+                             paraphrase=paraphrase(thinking))
     r['engine_stopped_loop'] = bool(state == 'length' and limit and tokens is not None and tokens < limit)
     kinds = [k for k in ('runs', 'consecutive', 'paragraphs', 'code_lines', 'restart', 'circling') if r[k]['found']]
-    kinds += ['thinking_' + k for k in ('consecutive', 'circling', 'paragraphs') if thinking and r['thinking'][k]['found']]
+    # Nei pensieri `circling` resta solo come indizio: sulle parole scatta anche dove il motore, che conta i token, non scatta
+    # (un'espressione regolare con lo stesso pezzo quattro volte), e non vede i cicli lunghi. Decidono le ripetizioni vere.
+    kinds += ['thinking_' + k for k in ('consecutive', 'paragraphs', 'blocks') if thinking and r['thinking'][k]['found']]
     if r['engine_stopped_loop']:
         kinds.append('engine_stopped')
     r['loop_kinds'] = kinds
