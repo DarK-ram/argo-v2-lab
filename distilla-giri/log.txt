@@ -25,3 +25,4 @@ gx-02.npy
 gx-03.npy
 gx-04.npy
 4.4G	/home/runner/work/argo-v2-lab/argo-v2-lab/_work/keep/teacher
+swift            KL 0.2554 (mediana 0.0009), stesso primo token 0.903, loop: continua 0.339 riprende 0.679 (insegnante 0.348 / 0.652)
