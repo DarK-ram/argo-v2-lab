@@ -14,7 +14,8 @@ for i in $(seq 1 55); do
     have=$(wc -l < "$WORK/cal/data/meta.jsonl" 2> /dev/null || echo 0)
     saved=$(python3 -c "import numpy as np, sys; print(len(np.load(sys.argv[1]).files))" "$WORK/cal/data/seqs.npz" 2> /dev/null || echo 0)
     echo "calibrazione: $have sorgenti su $want, $saved sequenze salvate"
-    if [ "$saved" -ge "$have" ] && { [ "$have" -ge "$want" ] || [ -f "$WORK/cal/replay.json" ]; }; then break; fi
+    # pronte quando ci sono tutte, o quando quel lavoro ha finito di scriverle (lo dice il suo registro, o il file della fase dopo)
+    if [ "$saved" -ge "$have" ] && { [ "$have" -ge "$want" ] || grep -q "per la stima;" "$WORK/cal/log.txt" 2> /dev/null || [ -f "$WORK/cal/replay.json" ]; }; then break; fi
     sleep 240
 done
 [ "${saved:-0}" -ge 60 ] || { echo "le sequenze della calibrazione non ci sono"; exit 1; }
