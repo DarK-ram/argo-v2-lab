@@ -31,6 +31,7 @@ else
 fi
 cd "$kit/bench"
 step "rilevatori di loop" python3 -m unittest -q tests/test_loops.py
+step "giri a vuoto lunghi: blocchi e giudizio" python3 -m unittest -q tests/test_lunghi.py
 step "esercizi verificabili" python3 mathgen.py check
 step "esercizi piu' difficili, confermati per un'altra via" python3 challenge.py check
 step "serie congelate" bash -c 'cd data && python3 - <<EOF
