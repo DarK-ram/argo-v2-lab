@@ -28,3 +28,61 @@ presi i risultati di 40-indotti: 5 file
  174 argo1     1284 s
  192 argo1     1416 s
  210 argo1     1549 s
+ 228 argo1     1673 s
+ 246 argo1     1807 s
+ 262 argo1     1922 s
+ 280 argo1     2060 s
+ 298 argo1     2181 s
+ 316 argo1     2306 s
+ 328 argo1     2407 s
+{
+ "models": {
+  "argo1": {
+   "pensiero": {
+    "runs": 58,
+    "cases": 29,
+    "exits": 0.9483,
+    "at_once": 0.9483,
+    "stuck": 0.0517,
+    "truncated": 0.0,
+    "stops": 0.0,
+    "closes_thoughts": 0.6034,
+    "more_mean": 0.897
+   },
+   "risposta": {
+    "runs": 146,
+    "cases": 73,
+    "exits": 0.8767,
+    "at_once": 0.8493,
+    "stuck": 0.1233,
+    "truncated": 0.0,
+    "stops": 0.0137,
+    "closes_thoughts": 0.0,
+    "more_mean": 1.082
+   },
+   "codice": {
+    "runs": 124,
+    "cases": 62,
+    "exits": 0.8226,
+    "at_once": 0.8065,
+    "stuck": 0.1774,
+    "truncated": 0.0,
+    "stops": 0.0,
+    "closes_thoughts": 0.0,
+    "more_mean": 7.089
+   },
+   "tutte": {
+    "runs": 328,
+    "cases": 164,
+    "exits": 0.8689,
+    "at_once": 0.8506,
+    "stuck": 0.1311,
+    "truncated": 0.0,
+    "stops": 0.0061,
+    "closes_thoughts": 0.1067,
+    "more_mean": 3.32
+   }
+  }
+ },
+ "paired": {}
+}
