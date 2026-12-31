@@ -112,3 +112,33 @@ def kl(p_scores, q_scores):
         return s - np.log(np.exp(s).sum(1, keepdims=True))
     a, b = logp(p_scores), logp(q_scores)
     return float((np.exp(a) * (a - b)).sum(1).mean())
+
+
+def restoration(SLL, SN, CxD, mean, rank=16, lam=10., shrink=1e-3, scale=1.):
+    """Ripristino lineare di rango ridotto: nelle posizioni di loop l'uscita della matrice si e' spostata di do = o_loop - o_prima
+    rispetto alla prima occorrenza degli stessi token; si cerca W, di rango `rank`, che dagli ingressi del loop preveda e tolga
+    quello spostamento, cambiando il meno possibile il testo normale:
+
+        min_W  E_loop |(x - mu) W + do|^2  +  lam * E_normale |(x - mu) W|^2
+
+    SLL [k, k]: secondo momento degli ingressi di loop attorno alla media normale `mean`; SN [k, k]: covarianza normale;
+    CxD [k, n]: E_loop[(x - mu)' do]. La soluzione piena e' W = -S^-1 CxD con S = SLL + lam SN; quella di rango ridotto e' la sua
+    migliore approssimazione nella metrica di S (regressione di rango ridotto). rank puo' essere una lista: una parte per rango,
+    da un solo calcolo. Restituisce la parte ZDTHIN01 e una diagnosi: `loop_fit` e' di quanto cambia E_loop |(x - mu) W + do|^2
+    rispetto a nessuna correzione (negativo: toglie spostamento), `normal_change` e' E_normale |(x - mu) W|^2."""
+    k = len(SN)
+    S = SLL + lam * SN
+    S = S + shrink * np.trace(S) / k * np.eye(k)
+    L = np.linalg.cholesky(S)
+    A = np.linalg.solve(L, CxD)  # L^-1 CxD
+    P, sv, Qt = np.linalg.svd(A, full_matrices=False)
+    out = []
+    for want in np.atleast_1d(rank):
+        r = min(int(want), int((sv > sv[0] * 1e-9).sum()))
+        D = np.linalg.solve(L.T, P[:, :r])  # L^-T P_r
+        U = -(sv[:r, None] * Qt[:r]) * scale
+        W = D @ U
+        info = dict(rank=r, lam=lam, scale=scale, singular=sv[:min(len(sv), 40)].tolist(), normal_change=float(np.einsum('ij,ij->', SN @ W, W)),
+                    loop_fit=float(np.einsum('ij,ij->', SLL @ W, W) + 2 * np.einsum('ij,ij->', CxD, W)))
+        out.append((Part.make(D, U, -(mean @ D)), info))
+    return out if np.ndim(rank) else out[0]

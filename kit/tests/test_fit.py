@@ -74,3 +74,40 @@ class Steering(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Restoration(unittest.TestCase):
+    def test_undoes_a_planted_shift_and_spares_normal_text(self):
+        """Nei loop gli ingressi si spostano lungo poche direzioni, in proporzione a una grandezza nascosta; l'uscita si sposta di
+        conseguenza. La correzione deve togliere gran parte dello spostamento anche in loop mai visti e cambiare poco il resto."""
+        rng = np.random.default_rng(5)
+        k, n, hidden = 80, 64, 3
+        A = rng.normal(size=(k, k)) * np.exp(rng.normal(0, .4, k)) / k**.5
+        M = rng.normal(size=(k, n)) / k**.5
+        P = np.linalg.qr(rng.normal(size=(k, hidden)))[0].T * 3
+        mean = rng.normal(size=k)
+
+        def data(rows):
+            first = rng.normal(size=(rows, k)) @ A.T + mean          # la prima occorrenza: testo normale
+            z = 1 + .3 * rng.normal(size=(rows, hidden))             # quanto e' "ripetizione"
+            loop = first + z @ P + .05 * rng.normal(size=(rows, k))  # gli stessi token, alla terza ripetizione
+            return first, loop, (loop - first) @ M
+
+        XN = rng.normal(size=(8000, k)) @ A.T + mean
+        first, loop, do = data(3000)
+        mu, SN = fit.moments(XN)
+        SLL = (loop - mu).T @ (loop - mu) / len(loop)
+        CxD = (loop - mu).T @ do / len(loop)
+        part, info = fit.restoration(SLL, SN, CxD, mu, rank=4, lam=3.)
+        self.assertLess(info['loop_fit'], 0)
+        first2, loop2, do2 = data(2000)  # loop nuovi
+        left = do2 + part.apply(loop2)
+        self.assertLess((left**2).sum() / (do2**2).sum(), .25)
+        XV = rng.normal(size=(4000, k)) @ A.T + mean
+        change = (part.apply(XV)**2).sum(1).mean()
+        self.assertLess(change / ((XV @ M - (XV @ M).mean(0))**2).sum(1).mean(), .12)
+        self.assertLess(abs(change - info['normal_change']) / info['normal_change'], .35)
+        # piu' peso al testo normale: meno disturbo, meno ripristino
+        careful, more = fit.restoration(SLL, SN, CxD, mu, rank=4, lam=300.)
+        self.assertLess(more['normal_change'], info['normal_change'])
+        self.assertGreater(((do2 + careful.apply(loop2))**2).sum(), (left**2).sum())

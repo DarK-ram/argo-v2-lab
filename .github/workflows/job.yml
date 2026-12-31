@@ -12,6 +12,7 @@ on:
         required: true
 permissions:
   contents: write
+  actions: write   # un lavoro puo' avviarne altri con `gh workflow run` (quelli in jobs/ il cui nome non comincia con una cifra)
 defaults:
   run:
     shell: bash
@@ -32,9 +33,9 @@ jobs:
           if [ -n "$ONE" ]; then
             names="$ONE"
           elif git cat-file -e "$BEFORE^{commit}" 2> /dev/null; then
-            names=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\(.*\)\.sh$|\1|p')
+            names=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\([0-9][^/]*\)\.sh$|\1|p')
           else
-            names=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\(.*\)\.sh$|\1|p')
+            names=$(git show --name-only --diff-filter=AM --format= "$GITHUB_SHA" -- jobs/ | sed -n 's|^jobs/\([0-9][^/]*\)\.sh$|\1|p')
           fi
           echo "matrix=$(printf '%s\n' $names | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -58,8 +59,15 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -q numpy sympy
       - name: Lavoro
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "out/$JOB_NAME"
+          export JOB_T0=$(date +%s)
+          # ogni quarto d'ora i risultati parziali vanno nel ramo results: un lavoro interrotto non perde quello che ha fatto
+          (while sleep 900; do bash tools/publish.sh "$JOB_NAME" "out/$JOB_NAME" > /dev/null 2>&1 || true; done) &
+          pub=$!
+          trap 'kill $pub 2> /dev/null || true' EXIT
           bash "jobs/$JOB_NAME.sh" 2>&1 | tee "out/$JOB_NAME/log.txt"
       - name: Risultati nel ramo results
         if: always()
@@ -71,4 +79,12 @@ jobs:
         with:
           name: out-${{ matrix.job }}
           path: out/${{ matrix.job }}
+          retention-days: 14
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: keep-${{ matrix.job }}
+          path: _work/keep
+          if-no-files-found: ignore
+          compression-level: 1
           retention-days: 14
