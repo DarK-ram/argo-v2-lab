@@ -1,0 +1,14 @@
+zerodram 4.0.7
+qwen4-35b.zdram: 17761206272 byte in 116 s
+qwen4-35b.scout: 240058368 byte in 1 s
+qwen4-35b.sieve: 97894400 byte in 1 s
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V45 96-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:33 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:33 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:33 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 15:33 swift-qwen4-35b.zdram
+candidato c16 = Swift + 32:r16_l10,34:r16_l10,35:r16_l10,36:r16_l10,37:r16_l10,38:r16_l10,39:r16_l10
+e0fcb5cd21b6a995931eb5f94082a4f4ff4f53393baeeb25d3d77c35d55716ec  /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-c16.zdram
+53773440 byte
