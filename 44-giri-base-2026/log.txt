@@ -87,3 +87,4 @@ total 17674964
   13 base     giri/16                                      seme 2026  pensa stop     1039 token    1.5/s -         
   14 base     giri/11                                      seme 2026  pensa stop     4199 token    1.4/s -         
   15 base     giri/14                                      seme 2026  pensa stop     3016 token    1.5/s -         
+  16 base     giri/17                                      seme 2026  pensa stop     2287 token    1.5/s -         
