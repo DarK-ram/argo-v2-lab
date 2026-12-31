@@ -1,0 +1,78 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 389 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 0 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 71G,  Intel(R) Xeon(R) 6975P-C
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 13:43 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 13:43 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 13:42 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 13:43 swift-qwen4-35b.zdram
+   1 swift    validazione/aritmetica/0                     seme 813         stop        4 token    6.5/s sbagliata 
+   2 swift    validazione/aritmetica/0                     seme 813   pensa stop       37 token   12.4/s giusta    
+   3 swift    validazione/aritmetica/1                     seme 813         stop        4 token    8.0/s sbagliata 
+   4 swift    validazione/aritmetica/1                     seme 813   pensa stop       46 token   16.9/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 4970.5,
+  "total_ms": 5432.0,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3336,
+  "bytes_read": 4152449856
+ },
+ "round": false,
+ "first_ms": 4970.5,
+ "total_ms": 5432.0,
+ "experts_read": 3336,
+ "bytes_read": 4152449856,
+ "tokens_per_second": 6.5,
+ "wall_s": 5.433,
+ "answer": "625",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "625",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 8537.8,
+ "rss_peak_mb": 8537.8,
+ "model": "swift",
+ "file": "swift-qwen4-35b.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}
