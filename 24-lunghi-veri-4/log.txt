@@ -24,3 +24,11 @@ presi i risultati di 22-lunghi-gen-4: 4 file
   8 fit/lunga/22/11            letti  2211 token: q     0 p     0 g  2166 k 1,    321 s
   9 fit/lunga/58/11            letti  2822 token: q     0 p     0 g  2772 k 1,    403 s
  10 fit/lunga/38/11            letti  2983 token: q     0 p     0 g  2933 k 1,    487 s
+ 11 fit/lunga/02/11            letti  3048 token: q    56 p  2936 g     0 k 0,    596 s
+ 12 fit/lunga/14/11            letti  3041 token: q     0 p     0 g  2992 k 1,    686 s
+ 13 fit/lunga/18/11            letti  3048 token: q     0 p     0 g  2992 k 1,    783 s
+ 14 fit/lunga/26/11            letti  3043 token: q   134 p  2858 g     0 k 0,    891 s
+ 15 fit/lunga/42/11            letti  3052 token: q     0 p     0 g  2992 k 1,    980 s
+ 16 fit/lunga/54/11            letti  3058 token: q     0 p     0 g  2992 k 0,   1069 s
+{'sources': 16, 'natural': 2, 'clean': 14, 'closed': 13, 'q': 190, 'p': 5794, 'g': 28012, 't': 17450, 'k': 13}
+1.4G	/home/runner/work/argo-v2-lab/argo-v2-lab/_work/keep/stats2
