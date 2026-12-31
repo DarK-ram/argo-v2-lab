@@ -1,0 +1,105 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 78 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V45 96-Core Processor
+total 17674964
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:33 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:33 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:32 qwen4-35b.zdram
+   1 base     validazione/aritmetica/0                     seme 813         stop        4 token    8.2/s sbagliata 
+   2 base     validazione/aritmetica/0                     seme 813   pensa stop       45 token   12.6/s giusta    
+   3 base     validazione/aritmetica/1                     seme 813         stop        4 token   12.9/s sbagliata 
+   4 base     validazione/aritmetica/1                     seme 813   pensa stop       46 token   18.6/s giusta    
+{
+ "state": "stop",
+ "answer_text": "617",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 5572.8,
+  "total_ms": 5940.8,
+  "passes": 3,
+  "experts": 4249,
+  "experts_read": 3108,
+  "bytes_read": 3901846064
+ },
+ "round": false,
+ "first_ms": 5572.8,
+ "total_ms": 5940.8,
+ "experts_read": 3108,
+ "bytes_read": 3901846064,
+ "tokens_per_second": 8.15,
+ "wall_s": 5.942,
+ "answer": "617",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "617",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 7878.4,
+ "rss_peak_mb": 7878.4,
+ "model": "base",
+ "file": "qwen4-35b.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 base     sfida-validazione/sistemi_tre/2              seme 813   pensa stop      180 token    3.4/s giusta    
+   2 base     sfida-validazione/prodotti/0                 seme 813   pensa stop      349 token    3.4/s giusta    
+   3 base     sfida-validazione/prodotti/4                 seme 813   pensa stop      400 token    3.8/s giusta    
+   4 base     sfida-validazione/prodotti/2                 seme 813   pensa stop      505 token    3.8/s giusta    
+   5 base     sfida-validazione/sistemi_tre/4              seme 813   pensa stop      270 token    3.8/s giusta    
+   6 base     sfida-validazione/sistemi_tre/0              seme 813   pensa stop      524 token    3.8/s giusta    
+   7 base     sfida-validazione/potenze_modulo/2           seme 813   pensa stop      654 token    3.5/s giusta    
+   8 base     sfida-validazione/conta_multipli/2           seme 813   pensa stop      352 token    3.8/s giusta    
+   9 base     sfida-validazione/conta_multipli/0           seme 813   pensa stop      397 token    3.8/s giusta    
+  10 base     sfida-validazione/conta_multipli/4           seme 813   pensa stop      327 token    3.8/s giusta    
+  11 base     sfida-validazione/conta_cifre/0              seme 813   pensa stop      398 token    3.7/s giusta    
+  12 base     sfida-validazione/urna/0                     seme 813   pensa stop      210 token    4.1/s giusta    
+  13 base     sfida-validazione/conta_cifre/4              seme 813   pensa stop      430 token    3.8/s giusta    
+  14 base     sfida-validazione/posti_a_sedere/4           seme 813   pensa stop      445 token    3.9/s giusta    
+  15 base     sfida-validazione/urna/2                     seme 813   pensa stop      173 token    3.8/s giusta    
+  16 base     sfida-validazione/posti_a_sedere/0           seme 813   pensa stop      559 token    3.8/s giusta    
+  17 base     sfida-validazione/potenze_modulo/4           seme 813   pensa stop     1292 token    3.6/s sbagliata 
+  18 base     sfida-validazione/conta_cifre/2              seme 813   pensa stop      855 token    3.7/s giusta    
+  19 base     sfida-validazione/successioni/0              seme 813   pensa stop      169 token    3.1/s giusta    
+  20 base     sfida-validazione/successioni/2              seme 813   pensa stop      229 token    3.3/s sbagliata 
+  21 base     sfida-validazione/integrali_razionali/0      seme 813   pensa stop      125 token    3.9/s giusta    
+  22 base     sfida-validazione/successioni/4              seme 813   pensa stop      410 token    3.5/s giusta    
+  23 base     sfida-validazione/urna/4                     seme 813   pensa stop      625 token    3.5/s sbagliata 
+  24 base     sfida-validazione/poligoni/2                 seme 813   pensa stop      447 token    3.6/s sbagliata 
+  25 base     sfida-validazione/traccia_codice/0           seme 813   pensa stop      160 token    3.7/s giusta    
+  26 base     sfida-validazione/posti_a_sedere/2           seme 813   pensa stop     1282 token    3.6/s giusta    
+  27 base     sfida-validazione/traccia_codice/4           seme 813   pensa stop      183 token    3.8/s giusta    
+  28 base     sfida-validazione/traccia_codice/2           seme 813   pensa stop      334 token    3.7/s giusta    
+  29 base     sfida-validazione/integrali_razionali/2      seme 813   pensa stop      613 token    3.6/s sbagliata 
+  30 base     sfida-validazione/fila_logica/0              seme 813   pensa stop      232 token    3.6/s giusta    
+  31 base     sfida-validazione/tavole_di_verita/0         seme 813   pensa stop       83 token    3.6/s giusta    
