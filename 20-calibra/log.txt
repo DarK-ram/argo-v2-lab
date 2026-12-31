@@ -112,3 +112,11 @@ total 17724788
  97/118 eval/aperta/0                                stop     324 token, 363 righe, 5.83 tok/s
  98/118 eval/aperta-pensa/0                          stop     572 token, 610 righe, 5.91 tok/s
  99/118 eval/aperta/1                                stop     578 token, 613 righe, 5.74 tok/s
+100/118 eval/aperta-pensa/1                          length   700 token, 734 righe, 5.78 tok/s
+101/118 eval/aperta/2                                length   700 token, 736 righe, 5.77 tok/s
+102/118 eval/aperta-pensa/2                          length   700 token, 735 righe, 6.1 tok/s
+103/118 eval/aperta/3                                length   700 token, 737 righe, 6.07 tok/s
+104/118 eval/aperta-pensa/3                          length   700 token, 736 righe, 5.92 tok/s
+105/118 eval/aperta/4                                stop     191 token, 224 righe, 5.1 tok/s
+106/118 eval/aperta-pensa/4                          stop     330 token, 362 righe, 5.39 tok/s
+107/118 eval/aperta/5                                length   700 token, 736 righe, 6.03 tok/s
