@@ -1,0 +1,275 @@
+# 🐍 Snake Game con Mele e Punti
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2d2d2d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .score-board {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .high-score {
+            color: #ff00ff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        canvas {
+            border: 2px solid #000;
+            background: #f0f0f0;
+        }
+
+        .game-area {
+            position: relative;
+        }
+
+        #gameCanvas {
+            display: block;
+        }
+
+        .btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #333;
+        }
+
+        /* Stile per il serpente */
+        .snake-body {
+            background-color: #00ff00;
+        }
+
+        .snake-head {
+            background-color: #009900;
+        }
+
+        /* Stile per la mela */
+        .apple {
+            background-color: red;
+            border-radius: 50%;
+        }
+
+        /* Animazione mela */
+        .apple-animation {
+            animation: 0.5s ease-in-out;
+        }
+
+        /* Stile per il messaggio di game over */
+        .game-over {
+            color: red;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🐍 Snake Game</h1>
+        <div class="score-board">Punti: <span id="score">0</span></div>
+        <div class="high-score">Record: <span id="highScore">0</span></div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <button id="startBtn" class="btn">Inizia Gioco</button>
+        <div id="gameOverMessage" class="game-over"></div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const highScoreElement = document.getElementById('highScore');
+        const gameOverMessage = document.getElementById('gameOverMessage');
+        const startBtn = document.getElementById('startBtn');
+
+        let snake = [];
+        let apple = {};
+        let direction = 'right';
+        let score = 0;
+        let highScore = 0;
+        let gameLoop;
+        let gameSpeed = 100; // Velocità del gioco (in millisecondi)
+
+        // Funzione per creare il serpente
+        function createSnake() {
+            snake = [
+                { x: 50, y: 50 }, // Testa del serpente
+                { x: 40, y: 50 }, // Corpo del serpente
+                { x: 30, y: 50 }  // coda del serpente
+            ];
+        }
+
+        // Funzione per creare la mela
+        function createApple() {
+            apple = {
+                x: Math.floor(Math.random() * (canvas.width / 10)) * 10,
+                y: Math.floor(Math.random() * (canvas.height / 10)) * 10
+            };
+        }
+
+        // Funzione per disegnare il serpente
+        function drawSnake() {
+            ctx.fillStyle = 'green';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x, segment.y, 10, 10);
+            });
+        }
+
+        // Funzione per disegnare la mela
+        function drawApple() {
+            ctx.fillStyle = 'red';
+            ctx.fillRect(apple.x, apple.y, 10, 10);
+        }
+
+        // Funzione per muovere il serpente
+        function moveSnake() {
+            let head = snake[0];
+            let newHead;
+
+            switch (direction) {
+                case 'right':
+                    newHead = { x: head.x + 10, y: head.y };
+                    break;
+                case 'left':
+                    newHead = { x: head.x - 10, y: head.y };
+                    break;
+                case 'up':
+                    newHead = { x: head.x, y: head.y - 10 };
+                    break;
+                case 'down':
+                    newHead = { x: head.x, y: head.y + 10 };
+                    break;
+            }
+
+            // Controlla se il serpente ha mangiato la mela
+            if (newHead.x === apple.x && newHead.y === apple.y) {
+                score++;
+                scoreElement.textContent = score;
+                if (score > highScore) {
+                    highScore = score;
+                    highScoreElement.textContent = highScore;
+                }
+                createApple();
+                snake.unshift(newHead); // Aggiungi la nuova testa
+            } else {
+                snake.unshift(newHead); // Aggiungi la nuova testa
+                snake.pop(); // Rimuovi la coda
+            }
+        }
+
+        // Funzione per controllare le collisioni
+        function checkCollision() {
+            const head = snake[0];
+            // Collisione con i bordi
+            if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+                gameOver();
+            }
+            // Collisione con il corpo del serpente
+            for (let i = 1; i < snake.length; i++) {
+                if (head.x === snake[i].x && head.y === snake[i].y) {
+                    gameOver();
+                }
+            }
+        }
+
+        // Funzione per terminare il gioco
+        function gameOver() {
+            clearInterval(gameLoop);
+            gameOverMessage.textContent = 'Game Over! Premi "Inizia Gioco" per ricominciare.';
+            score = 0;
+            scoreElement.textContent = score;
+            direction = 'right';
+            createSnake();
+            createApple();
+        }
+
+        // Funzione per gestire la direzione del serpente
+        function changeDirection(event) {
+            const keyPressed = event.key;
+            if (keyPressed === 'ArrowUp' && direction !== 'down') {
+                direction = 'up';
+            } else if (keyPressed === 'ArrowDown' && direction !== 'up') {
+                direction = 'down';
+            } else if (keyPressed === 'ArrowLeft' && direction !== 'right') {
+                direction = 'left';
+            } else if (keyPressed === 'ArrowRight' && direction !== 'left') {
+                direction = 'right';
+            }
+        }
+
+        // Funzione per avviare il gioco
+        function startGame() {
+            gameOverMessage.textContent = '';
+            createSnake();
+            createApple();
+            gameLoop = setInterval(() => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                moveSnake();
+                checkCollision();
+                drawSnake();
+                drawApple();
+            }, gameSpeed);
+        }
+
+        // Avvia il gioco al click del pulsante
+        startBtn.addEventListener('click', startGame);
+
+        // Gestisci il cambio di direzione
+        document.addEventListener('keydown', changeDirection);
+    </script>
+</body>
+</html>
+```
+
+## 🎮 Caratteristiche del Gioco
+
+| Funzionalità | Descrizione |
+|---|---|
+| **🐍 Serpente** | Si muove con le frecce della tastiera (↑ ↓ ← →) |
+| **🍎 Mele rosse** | Vengono generate casualmente, mangiarle fa aumentare i punti |
+| **📊 Punteggio** | Il punteggio viene aggiornato ogni volta che mangi una mela |
+| **🏆 Record** | Il record viene salvato e mostrato in alto |
+| **💥 Game Over** | Se il serpente tocca i bordi o se stesso, il gioco termina |
+| **🔁 Restart** | Premendo "Inizia Gioco" si ricomincia |
+
+## Come si gioca:
+1. **Copia il codice** in un file `.html`
+2. **Aprilo** nel browser
+3. Usa le **frecce della tastiera** per muovere il serpente
+4. **Mangia le mele rosse** per guadagnare punti! 🍎

@@ -79,3 +79,19 @@ total 17674964
    5 base     snake                                        seme 15          stop     1849 token    3.1/s giusta    
    6 base     snake                                        seme 11          stop     1852 token    3.1/s sbagliata 
    7 base     snake                                        seme 813         stop     1965 token    3.1/s giusta    
+   8 base     snake                                        seme 12          stop     2189 token    3.1/s giusta    
+   9 base     snake                                        seme 813   pensa stop     1417 token    2.9/s giusta    
+  10 base     snake                                        seme 16          stop     1675 token    2.9/s sbagliata 
+  11 base     snake                                        seme 11    pensa stop     1572 token    3.0/s sbagliata 
+  12 base     snake                                        seme 7     pensa stop     1624 token    3.0/s sbagliata 
+  13 base     snake                                        seme 12    pensa stop     1668 token    2.9/s giusta    
+  14 base     snake                                        seme 2026  pensa stop     1777 token    3.0/s sbagliata 
+  15 base     snake                                        seme 17          stop     1985 token    3.0/s sbagliata 
+  16 base     snake                                        seme 13    pensa stop     1676 token    3.0/s sbagliata 
+  17 base     snake                                        seme 15    pensa stop     1413 token    4.4/s sbagliata 
+  18 base     snake                                        seme 14    pensa stop     1614 token    4.3/s sbagliata 
+  19 base     snake                                        seme 17    pensa stop     1537 token    4.9/s sbagliata 
+  20 base     snake                                        seme 16    pensa stop     1717 token    5.1/s sbagliata 
+base {'answers': 20, 'graded': 20, 'correct': 7, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 3.07, 'tokens_total': 34489}
+   {'serpente': '7/20'}
+stato: 0 (3 = tempo finito, da riprendere)

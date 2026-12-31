@@ -1,0 +1,263 @@
+# 🐍 Snake Game con Mele e Punti
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .score-board {
+            margin: 15px 0;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .high-score {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #ffd000;
+        }
+
+        canvas {
+            border: 2px solid #333;
+            background: #f0f0f0;
+        }
+
+        .game-board {
+            display: grid;
+            margin: auto;
+        }
+
+        .cell {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .snake-head {
+            background-color: #4CAF50;
+        }
+
+        .snake-body {
+            background-color: #45b7a0;
+        }
+
+        .apple {
+            background-color: red;
+        }
+
+        .empty {
+            background-color: #f9f9f9;
+        }
+
+        .btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #45b7a0;
+        }
+
+        .game-over {
+            color: red;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🐍 Snake Game</h1>
+        <div class="score-board">Punti: <span id="score">0</span></div>
+        <div class="high-score">Record: <span id="highScore">0</span></div>
+        <div id="gameBoard"></div>
+        <button class="btn" onclick="startGame()">Inizia Gioco</button>
+        <div id="gameOver" class="game-over"></div>
+    </div>
+
+    <script>
+        const boardSize = 20;
+        let snake = [];
+        let applePosition = {};
+        let score = 0;
+        let highScore = 0;
+        let direction = 'right';
+        let gameInterval;
+        let gameActive = false;
+
+        function createBoard() {
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            for (let i = 0; i < boardSize * boardSize; i++) {
+                const cell = document.createElement('div');
+                cell.classList = 'cell';
+                cell.id = `cell-${i}`;
+                gameBoard.appendChild(cell);
+            }
+        }
+
+        function startGame() {
+            snake = [{ x: 0, y: 0 }];
+            direction = 'right';
+            score = 0;
+            gameActive = true;
+            document.getElementById('score').textContent = score;
+            document.getElementById('gameOver').textContent = '';
+            generateApple();
+            gameInterval = setInterval(moveSnake, 150);
+        }
+
+        function generateApple() {
+            applePosition = {
+                x: Math.floor(Math.random() * boardSize),
+                y: Math.floor(Math.random() * boardSize)
+            };
+            // Assicurati che la mela non sia sul serpente
+            while (snake.some(segment => segment.x === applePosition.x && segment.y === applePosition.y)) {
+                applePosition = {
+                    x: Math.floor(Math.random() * boardSize),
+                    y: Math.floor(Math.random() * boardSize)
+                };
+            }
+        }
+
+        function moveSnake() {
+            const head = snake[snake.length - 1];
+            let newHead = { x: head.x, y: head.y };
+
+            switch (direction) {
+                case 'right':
+                    newHead.x++;
+                    break;
+                case 'left':
+                    newHead.x--;
+                    break;
+                case 'up':
+                    newHead.y--;
+                    break;
+                case 'down':
+                    newHead.y++;
+                    break;
+            }
+
+            // Controlla se il serpente esce dai confini
+            if (newHead.x < 0 || newHead.x >= boardSize || newHead.y < 0 || newHead.y >= boardSize) {
+                gameOver();
+                return;
+            }
+
+            // Controlla se il serpente si morde in coda
+            if (snake.some(segment => segment.x === newHead.x && segment.y === newHead.y)) {
+                gameOver();
+                return;
+            }
+
+            snake.push(newHead);
+
+            // Controlla se il serpente ha mangiato la mela
+            if (newHead.x === applePosition.x && newHead.y === applePosition.y) {
+                score++;
+                document.getElementById('score').textContent = score;
+                if (score > highScore) {
+                    highScore = score;
+                    document.getElementById('highScore').textContent = highScore;
+                }
+                generateApple();
+            } else {
+                snake.shift();
+            }
+
+            updateBoard();
+        }
+
+        function updateBoard() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => cell.classList = 'empty');
+
+            // Posiziona il serpente
+            snake.forEach((segment, index) => {
+                const cellId = segment.y * boardSize + segment.x;
+                const cell = document.getElementById(`cell-${cellId}`);
+                cell.classList = index === snake.length - 1 ? 'snake-head' : 'snake-body';
+            });
+
+            // Posiziona la mela
+            const appleCellId = applePosition.y * boardSize + applePosition.x;
+            const appleCell = document.getElementById(`cell-${appleCellId}`);
+            appleCell.classList = 'apple';
+        }
+
+        function gameOver() {
+            gameActive = false;
+            clearInterval(gameInterval);
+            document.getElementById('gameOver').textContent = 'Game Over! Hai fatto ' + score + ' punti.';
+        }
+
+        // Controlli direzionali
+        document.addEventListener('keydown', (event) => {
+            if (!gameActive) return;
+
+            if (event.key === 'ArrowUp' && direction !== 'up') {
+                direction = 'up';
+            } else if (event.key === 'ArrowDown' && direction !== 'down') {
+                direction = 'down';
+            } else if (event.key === 'ArrowLeft' && direction !== 'left') {
+                direction = 'left';
+            } else if (event.key === 'ArrowRight' && direction !== 'right') {
+                direction = 'right';
+            }
+        });
+
+        createBoard();
+    </script>
+</body>
+</html>
+```
+
+## 🎮 Come Giocare
+
+| Azione | Descrizione |
+|--------|-------------|
+| **Frecce** | ← ↑ ↓ → per muovere il serpente |
+| **Mela rossa** | Il serpente la mangia e guadagna **1 punto** |
+| **Record** | Il punteggio massimo viene salvato |
+
+## 📋 Caratteristiche del gioco
+
+- 🐍 **Serpente** che si muove con le frecce della tastiera
+- 🍎 **Mela** che appare in posizioni casuali
+- 📊 **Punteggio** che aumenta ogni volta che mangi la mela
+- 🏆 **Record** che tiene traccia del punteggio più alto
+- ❌ **Game Over** se il serpente esce dai confini o si morde in coda
+- 🔄 Il serpente **si allunga** quando mangia la mela
+
+Copia il codice in un file HTML e aprilo nel browser per giocare! 🎮
