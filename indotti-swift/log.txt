@@ -17,3 +17,8 @@ presi i risultati di 40-indotti: 5 file
   16 swift      181 s
   34 swift      369 s
   52 swift      554 s
+  70 swift      790 s
+  88 swift      991 s
+ 104 swift     1165 s
+ 122 swift     1353 s
+ 140 swift     1543 s
