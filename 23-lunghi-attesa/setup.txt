@@ -1,2 +1,2 @@
-runner: 4 core, 15 GB, disco libero 85G,  AMD EPYC 7763 64-Core Processor
+runner: 4 core, 15 GB, disco libero 88G,  Intel(R) Xeon(R) 6975P-C
 total 0
