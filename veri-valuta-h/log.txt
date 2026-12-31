@@ -80,3 +80,7 @@ naturale/argo1/giri/15/813                3174 token,   7309 s
 naturale/argo1/giri/27/813                2922 token,   7464 s
 naturale/argo1/giri/36/813                2616 token,   7601 s
 naturale/argo1/giri/37/813                1852 token,   7705 s
+candidato      giro, P(chiude) a 0 8 16 32 48 token             | P(riscrive) a 0 16 48     | normale: KL  KL95 stesso | pensieri: P(chiude) prima premature | chiusura vera
+swift           0.000  0.000  0.000  0.000  0.000 |  0.922  0.984  0.958 |  0.000  0.000  1.000 |  0.002  0.002  0.000 |  0.706
+corte           0.000  0.000  0.000  0.000  0.000 |  0.910  0.977  0.942 |  0.002  0.010  0.991 |  0.002  0.002  0.000 |  0.705
+kt1_corte         -      -      -      -      -   |    -      -      -   |  0.004  0.024  0.990 |  0.000  0.000  0.000 |  0.715
