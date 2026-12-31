@@ -1,0 +1,18 @@
+{
+ "sources": 74,
+ "scenarios": 256,
+ "normal": 26494,
+ "wanted": 616,
+ "loop": 8811,
+ "layers": [
+  32,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
+ ],
+ "copies": 5,
+ "wanted_weight": 8.0
+}
