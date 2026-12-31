@@ -49,3 +49,35 @@ presi i risultati di 43-giri-argo1: 8 file
  152/170 c16l1      4765 s
  160/170 c16l1      5303 s
  168/170 c16l1      5944 s
+ 170/170 c16l1      6148 s
+{
+ "models": {
+  "c16l1": {
+   "naturale": {
+    "runs": 62,
+    "cases": 31,
+    "exits": 0.0645,
+    "stuck": 0.9355,
+    "closes_thoughts": 0.0,
+    "tokens_mean": 381.7
+   },
+   "indotto": {
+    "runs": 108,
+    "cases": 54,
+    "exits": 0.8333,
+    "stuck": 0.1667,
+    "closes_thoughts": 0.3056,
+    "tokens_mean": 251.1
+   },
+   "tutte": {
+    "runs": 170,
+    "cases": 85,
+    "exits": 0.5529,
+    "stuck": 0.4471,
+    "closes_thoughts": 0.1941,
+    "tokens_mean": 298.7
+   }
+  }
+ },
+ "paired": {}
+}
