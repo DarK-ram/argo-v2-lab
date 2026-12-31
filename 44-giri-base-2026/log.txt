@@ -110,3 +110,8 @@ total 17674964
   36 base     giri/31                                      seme 2026  pensa stop     3847 token    1.5/s -         
   37 base     giri/38                                      seme 2026  pensa stop     2172 token    1.7/s -         
   38 base     giri/39                                      seme 2026  pensa stop     2008 token    1.8/s -         
+  39 base     giri/36                                      seme 2026  pensa stop     3416 token    1.9/s -         LOOP thinking_paragraphs,thinking_blocks
+  40 base     giri/37                                      seme 2026  pensa stop     3864 token    2.1/s -         LOOP thinking_paragraphs,thinking_blocks
+base {'answers': 40, 'graded': 0, 'correct': 0, 'loops': 12, 'loop_kinds': {'thinking_blocks': 10, 'thinking_paragraphs': 10}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 3, 'errors': 0, 'tokens_per_second_median': 1.47, 'tokens_total': 134834}
+   {}
+stato: 0 (3 = tempo finito, da riprendere)
