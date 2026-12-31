@@ -97,3 +97,12 @@ total 17775008
   18 argo1    giri/11                                      seme 7     pensa stop     7003 token    3.4/s -         
   19 argo1    giri/21                                      seme 7     pensa stop     3053 token    3.3/s -         
   20 argo1    giri/14                                      seme 7     pensa stop     7375 token    3.4/s -         
+  21 argo1    giri/25                                      seme 7     pensa stop     1548 token    3.5/s -         
+  22 argo1    giri/12                                      seme 7     pensa length   8192 token    3.4/s -         
+  23 argo1    giri/22                                      seme 7     pensa stop     2896 token    3.5/s -         
+  24 argo1    giri/24                                      seme 7     pensa stop     2040 token    3.5/s -         
+  25 argo1    giri/30                                      seme 7     pensa stop      693 token    3.4/s -         
+  26 argo1    giri/29                                      seme 7     pensa stop     1012 token    3.4/s -         
+  27 argo1    giri/15                                      seme 7     pensa length   8192 token    3.4/s -         
+  28 argo1    giri/28                                      seme 7     pensa stop     1488 token    3.3/s -         
+  29 argo1    giri/33                                      seme 7     pensa stop     1087 token    3.3/s -         
