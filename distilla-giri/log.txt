@@ -234,3 +234,37 @@ blocco 1 (10-19): scelte {10: 'q31_s1', 11: 'q31_s1', 12: 'q31_s1', 13: 'q31_s1'
  34 fit/aperta/3                                   735 token,   360 s
  35 fit/aperta/4                                   470 token,   379 s
  36 fit/aperta-pensa/4                             707 token,   421 s
+ 37 fit/aperta/5                                   737 token,   463 s
+ 38 fit/aperta/6                                   737 token,   502 s
+ 39 fit/aperta-pensa/6                             736 token,   532 s
+ 40 fit/aperta/7                                   747 token,   560 s
+ 41 fit/aperta/8                                   464 token,   584 s
+ 42 fit/aperta-pensa/8                             733 token,   638 s
+ 43 fit/aperta/9                                   359 token,   653 s
+ 44 fit/aperta/10                                  235 token,   664 s
+ 45 fit/aperta-pensa/10                            492 token,   687 s
+ 46 fit/aperta/11                                  739 token,   714 s
+ 47 fit/aperta/12                                  739 token,   745 s
+ 48 fit/aperta-pensa/12                            738 token,   794 s
+ 49 fit/aperta/13                                  735 token,   834 s
+ 50 fit/aperta/14                                  738 token,   863 s
+ 51 fit/aperta-pensa/14                            737 token,   890 s
+ 52 fit/aperta/15                                  477 token,   908 s
+ 53 fit/aperta/16                                  660 token,   933 s
+ 54 fit/aperta-pensa/16                            738 token,   971 s
+ 55 fit/aperta/17                                  634 token,  1018 s
+ 56 fit/aperta/18                                  392 token,  1035 s
+ 57 fit/aperta-pensa/18                            733 token,  1066 s
+ 58 fit/aperta/19                                  739 token,  1095 s
+ 59 fit/aperta/20                                  735 token,  1123 s
+ 60 fit/aperta-pensa/20                            734 token,  1160 s
+ 61 fit/aperta/21                                  361 token,  1190 s
+ 62 fit/aperta/22                                  740 token,  1227 s
+ 63 fit/aperta-pensa/22                            739 token,  1254 s
+ 64 fit/aperta/23                                  736 token,  1283 s
+ 65 fit/voluta/0                                    67 token,  1287 s
+ 66 fit/voluta/1                                    77 token,  1304 s
+ 67 fit/voluta/2                                    87 token,  1309 s
+ 68 fit/voluta/3                                   237 token,  1319 s
+ 69 fit/voluta/4                                    66 token,  1323 s
+ 70 fit/voluta/5                                   140 token,  1329 s
