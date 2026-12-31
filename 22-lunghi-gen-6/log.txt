@@ -32,3 +32,38 @@ total 17724788
 850 passate, 13600 token, 24.2 token/s, 16 in corso, 0 in attesa
 900 passate, 14400 token, 24.2 token/s, 16 in corso, 0 in attesa
 950 passate, 15200 token, 24.2 token/s, 16 in corso, 0 in attesa
+1000 passate, 16000 token, 24.2 token/s, 16 in corso, 0 in attesa
+  1/16 eval/lunga/63/11           stop    1004 token, pensieri chiusi a 538
+1050 passate, 16754 token, 24.2 token/s, 15 in corso, 0 in attesa
+1100 passate, 17504 token, 24.1 token/s, 15 in corso, 0 in attesa
+1150 passate, 18254 token, 24.1 token/s, 15 in corso, 0 in attesa
+1200 passate, 19004 token, 24.0 token/s, 15 in corso, 0 in attesa
+1250 passate, 19754 token, 24.0 token/s, 15 in corso, 0 in attesa
+1300 passate, 20504 token, 23.9 token/s, 15 in corso, 0 in attesa
+1350 passate, 21254 token, 23.9 token/s, 15 in corso, 0 in attesa
+1400 passate, 22004 token, 23.9 token/s, 15 in corso, 0 in attesa
+  2/16 eval/lunga/11/11           stop    1435 token, pensieri chiusi a 911
+1450 passate, 22739 token, 23.8 token/s, 14 in corso, 0 in attesa
+1500 passate, 23439 token, 23.7 token/s, 14 in corso, 0 in attesa
+  3/16 eval/lunga/51/11           stop    1535 token, pensieri chiusi a 1053
+1550 passate, 24124 token, 23.7 token/s, 13 in corso, 0 in attesa
+1600 passate, 24774 token, 23.6 token/s, 13 in corso, 0 in attesa
+1650 passate, 25424 token, 23.5 token/s, 13 in corso, 0 in attesa
+1700 passate, 26074 token, 23.4 token/s, 13 in corso, 0 in attesa
+1750 passate, 26724 token, 23.3 token/s, 13 in corso, 0 in attesa
+  4/16 eval/lunga/07/11           stop    1789 token, pensieri chiusi a 1071
+1800 passate, 27363 token, 23.2 token/s, 12 in corso, 0 in attesa
+1850 passate, 27963 token, 23.1 token/s, 12 in corso, 0 in attesa
+1900 passate, 28563 token, 23.1 token/s, 12 in corso, 0 in attesa
+1950 passate, 29163 token, 23.0 token/s, 12 in corso, 0 in attesa
+2000 passate, 29763 token, 22.9 token/s, 12 in corso, 0 in attesa
+2050 passate, 30363 token, 22.9 token/s, 12 in corso, 0 in attesa
+2100 passate, 30963 token, 22.8 token/s, 12 in corso, 0 in attesa
+2150 passate, 31563 token, 22.7 token/s, 12 in corso, 0 in attesa
+  5/16 eval/lunga/55/11           stop    2171 token, pensieri chiusi a 1021
+2200 passate, 32134 token, 22.7 token/s, 11 in corso, 0 in attesa
+  6/16 eval/lunga/35/11           stop    2230 token, pensieri chiusi a 851
+2250 passate, 32664 token, 22.6 token/s, 10 in corso, 0 in attesa
+2300 passate, 33164 token, 22.5 token/s, 10 in corso, 0 in attesa
+2350 passate, 33664 token, 22.4 token/s, 10 in corso, 0 in attesa
+2400 passate, 34164 token, 22.3 token/s, 10 in corso, 0 in attesa
