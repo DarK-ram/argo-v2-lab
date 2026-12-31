@@ -1,0 +1,40 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 82 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 0 s
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17724788
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:50 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:50 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:49 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 10:50 swift-qwen4-35b.zdram
+  1/118 fit/calibrazione/aritmetica/0                stop      19 token, 62 righe, 4.07 tok/s
+  2/118 fit/calibrazione/aritmetica/2                stop      51 token, 99 righe, 5.63 tok/s
+  3/118 fit/calibrazione/aritmetica/4                stop      62 token, 104 righe, 5.84 tok/s
+  4/118 fit/calibrazione/frazioni/0                  stop      19 token, 72 righe, 5.08 tok/s
+  5/118 fit/calibrazione/frazioni/2                  stop      38 token, 92 righe, 5.7 tok/s
+  6/118 fit/calibrazione/frazioni/4                  stop      80 token, 135 righe, 5.56 tok/s
+  7/118 fit/calibrazione/equazioni_lineari/0         stop      25 token, 71 righe, 5.08 tok/s
+  8/118 fit/calibrazione/equazioni_lineari/2         stop      51 token, 101 righe, 5.15 tok/s
+  9/118 fit/calibrazione/equazioni_lineari/4         stop      43 token, 93 righe, 5.0 tok/s
+ 10/118 fit/calibrazione/equazioni_quadratiche/0     stop      44 token, 100 righe, 5.65 tok/s
+ 11/118 fit/calibrazione/equazioni_quadratiche/2     stop      43 token, 99 righe, 5.46 tok/s
+ 12/118 fit/calibrazione/equazioni_quadratiche/4     stop      60 token, 119 righe, 5.99 tok/s
+ 13/118 fit/calibrazione/sistemi/0                   stop      71 token, 133 righe, 5.24 tok/s
+ 14/118 fit/calibrazione/sistemi/2                   stop      50 token, 107 righe, 4.82 tok/s
+ 15/118 fit/calibrazione/sistemi/4                   stop      91 token, 152 righe, 5.24 tok/s
+ 16/118 fit/calibrazione/geometria/0                 stop       6 token, 63 righe, 3.1 tok/s
+ 17/118 fit/calibrazione/geometria/2                 stop      41 token, 103 righe, 4.59 tok/s
+ 18/118 fit/calibrazione/geometria/4                 stop      41 token, 103 righe, 5.0 tok/s
+ 19/118 fit/calibrazione/probabilita/0               stop      24 token, 97 righe, 4.5 tok/s
+ 20/118 fit/calibrazione/probabilita/2               stop      41 token, 119 righe, 5.18 tok/s
+ 21/118 fit/calibrazione/probabilita/4               stop      36 token, 114 righe, 4.74 tok/s
+ 22/118 fit/calibrazione/derivate/0                  stop      54 token, 106 righe, 5.38 tok/s
+ 23/118 fit/calibrazione/derivate/2                  stop      53 token, 106 righe, 4.99 tok/s
+ 24/118 fit/calibrazione/derivate/4                  stop      67 token, 119 righe, 5.71 tok/s
+ 25/118 fit/calibrazione/integrali/0                 stop     139 token, 204 righe, 7.26 tok/s
