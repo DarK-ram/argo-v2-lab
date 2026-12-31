@@ -72,4 +72,6 @@ total 17674964
  "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
  "expected": "629",
  "together": 1
-}
+}   1 base     giri/05                                      seme 7     pensa stop     1251 token    2.6/s -         
+   2 base     giri/07                                      seme 7     pensa stop     1495 token    2.7/s -         
+   3 base     giri/04                                      seme 7     pensa stop     1302 token    2.2/s -         
