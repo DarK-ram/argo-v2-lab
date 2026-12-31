@@ -21,3 +21,10 @@ presi i risultati di 40-indotti: 5 file
   52 argo1      379 s
   70 argo1      537 s
   88 argo1      672 s
+ 104 argo1      791 s
+ 122 argo1      915 s
+ 140 argo1     1045 s
+ 158 argo1     1170 s
+ 174 argo1     1284 s
+ 192 argo1     1416 s
+ 210 argo1     1549 s
