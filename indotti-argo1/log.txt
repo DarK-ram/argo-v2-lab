@@ -1,0 +1,23 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 83 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 2 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V45 96-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 11:56 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:55 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:55 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:55 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 11:56 swift-qwen4-35b.zdram
+presi i risultati di 40-indotti: 5 file
+  16 argo1      128 s
+  34 argo1      255 s
+  52 argo1      379 s
+  70 argo1      537 s
+  88 argo1      672 s
