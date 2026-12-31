@@ -8,4 +8,3 @@ tools/results.sh lunghi-fit "$WORK/lf"
 tools/results.sh 20-calibra "$WORK/cal"
 python3 "$KIT/longcal.py" evaluate --model "$M/swift-qwen4-35b.zdram" --data "$WORK/lf/eval" --parts "$WORK/lf/parts" --short-parts "$WORK/cal/parts" --out "$OUT" \
     --per-source 8 --candidates "${1:?candidati}" --budget-s 16500
-rm -f "$OUT"/rows-*.json
