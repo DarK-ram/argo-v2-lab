@@ -29,3 +29,13 @@ total 17724788
 650 passate, 10300 token, 8.6 token/s, 15 in corso, 0 in attesa
 700 passate, 11050 token, 8.6 token/s, 15 in corso, 0 in attesa
 750 passate, 11800 token, 8.7 token/s, 15 in corso, 0 in attesa
+800 passate, 12550 token, 8.7 token/s, 15 in corso, 0 in attesa
+850 passate, 13300 token, 8.7 token/s, 15 in corso, 0 in attesa
+900 passate, 14050 token, 8.7 token/s, 15 in corso, 0 in attesa
+950 passate, 14800 token, 8.7 token/s, 15 in corso, 0 in attesa
+1000 passate, 15550 token, 8.7 token/s, 15 in corso, 0 in attesa
+1050 passate, 16300 token, 8.7 token/s, 15 in corso, 0 in attesa
+1100 passate, 17050 token, 8.7 token/s, 15 in corso, 0 in attesa
+1150 passate, 17800 token, 8.6 token/s, 15 in corso, 0 in attesa
+1200 passate, 18550 token, 8.6 token/s, 15 in corso, 0 in attesa
+1250 passate, 19300 token, 8.6 token/s, 15 in corso, 0 in attesa
