@@ -101,3 +101,8 @@ total 17674964
   27 base     giri/30                                      seme 813   pensa stop     1250 token    3.5/s -         
   28 base     giri/26                                      seme 813   pensa stop     4077 token    3.5/s -         LOOP paragraphs,thinking_consecutive,thinking_circling,thinking_paragraphs
   29 base     giri/33                                      seme 813   pensa stop     1102 token    3.5/s -         
+  30 base     giri/19                                      seme 813   pensa length   8192 token    3.4/s -         LOOP thinking_paragraphs
+  31 base     giri/34                                      seme 813   pensa stop     1928 token    3.4/s -         
+  32 base     giri/31                                      seme 813   pensa stop     3126 token    3.4/s -         
+  33 base     giri/23                                      seme 813   pensa length   8192 token    3.5/s -         
+  34 base     giri/27                                      seme 813   pensa stop     6825 token    3.5/s -         LOOP thinking_circling,thinking_paragraphs
