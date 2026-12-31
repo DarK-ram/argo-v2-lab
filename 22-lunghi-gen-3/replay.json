@@ -1,0 +1,19 @@
+{
+ "sources": 11,
+ "skipped": 5,
+ "blocks": 132,
+ "normal": 22915,
+ "copy": 29862,
+ "decision": 396,
+ "layers": [
+  32,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
+ ],
+ "copies": 4,
+ "shard": "0/1"
+}
