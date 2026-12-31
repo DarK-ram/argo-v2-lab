@@ -42,5 +42,36 @@
    "kl_p95": 0.005623706664143474,
    "same_first": 0.9923913043478261
   }
+ },
+ "base": {
+  "dopo_2": {
+   "n": 112,
+   "p_again": 0.12939505128537326,
+   "p_onward": 0.7835475075087991,
+   "first_again": 0.11607142857142858,
+   "first_onward": 0.8482142857142857
+  },
+  "dopo_3": {
+   "n": 112,
+   "p_again": 0.29668642929793343,
+   "p_onward": 0.5892886332486365,
+   "first_again": 0.32142857142857145,
+   "first_onward": 0.6875
+  },
+  "normale": {
+   "n": 560,
+   "kl_mean": 0.014083290566161947,
+   "kl_p95": 0.05944433751773546,
+   "same_first": 0.9767857142857143
+  }
+ },
+ "corte39": {
+  "error": "tempo finito"
+ },
+ "corte_tutti": {
+  "error": "tempo finito"
+ },
+ "misto": {
+  "error": "tempo finito"
  }
 }
