@@ -103,3 +103,6 @@ total 17724788
   26 swift    giri/30                                      seme 2026  pensa stop     1127 token    2.0/s -         
   27 swift    giri/24                                      seme 2026  pensa stop     3499 token    2.0/s -         
   28 swift    giri/15                                      seme 2026  pensa length   8192 token    2.1/s -         LOOP thinking_paragraphs,thinking_blocks
+  29 swift    giri/33                                      seme 2026  pensa stop     1363 token    1.9/s -         
+  30 swift    giri/34                                      seme 2026  pensa stop     1661 token    1.9/s -         
+  31 swift    giri/31                                      seme 2026  pensa stop     2984 token    1.9/s -         
