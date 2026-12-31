@@ -1,0 +1,91 @@
+{
+ "ref": {
+  "exit_all": {
+   "points": 336,
+   "scenarios": 111,
+   "continues": 0.3392857142857143,
+   "resumes": 0.6785714285714286,
+   "lp_cont": -2.5256272333631284,
+   "lp_next": -0.9486204335290134,
+   "kl_from_clean": 0.8515358519476554
+  },
+  "exit_thought": {
+   "points": 240,
+   "scenarios": 79,
+   "continues": 0.3375,
+   "resumes": 0.625,
+   "lp_cont": -2.5438852837103716,
+   "lp_next": -1.1200288822668896,
+   "kl_from_clean": 0.994353675339695
+  },
+  "exit_answer": {
+   "points": 96,
+   "scenarios": 32,
+   "continues": 0.34375,
+   "resumes": 0.8125,
+   "lp_cont": -2.4799821074950223,
+   "lp_next": -0.5200993116843229,
+   "kl_from_clean": 0.4944912934675562
+  },
+  "normal": {
+   "points": 1120,
+   "kl_mean": 0.0,
+   "kl_p95": 0.0,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  },
+  "wanted": {
+   "points": 193,
+   "kl_mean": 0.0,
+   "kl_p95": 0.0,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  }
+ },
+ "base": {
+  "exit_all": {
+   "points": 336,
+   "scenarios": 111,
+   "continues": 0.3005952380952381,
+   "resumes": 0.7053571428571429,
+   "lp_cont": -2.7670317369676445,
+   "lp_next": -0.8724079578524218,
+   "kl_from_clean": 0.7693490892030473
+  },
+  "exit_thought": {
+   "points": 240,
+   "scenarios": 79,
+   "continues": 0.2916666666666667,
+   "resumes": 0.6541666666666667,
+   "lp_cont": -2.8348287231064213,
+   "lp_next": -1.0573069658216208,
+   "kl_from_clean": 0.9237121164266284
+  },
+  "exit_answer": {
+   "points": 96,
+   "scenarios": 32,
+   "continues": 0.3229166666666667,
+   "resumes": 0.8333333333333334,
+   "lp_cont": -2.5975392716207035,
+   "lp_next": -0.4101604379294243,
+   "kl_from_clean": 0.3834415211440945
+  },
+  "normal": {
+   "points": 1120,
+   "kl_mean": 0.011334923757375387,
+   "kl_p95": 0.048774990546066425,
+   "same_first": 0.9828340145632942,
+   "same_first_sampled": 0.9794642857142857
+  },
+  "wanted": {
+   "points": 193,
+   "kl_mean": 0.0022664261362603765,
+   "kl_p95": 0.0014062088209258836,
+   "same_first": 1.0,
+   "same_first_sampled": 1.0
+  },
+  "spec": "file:qwen4-35b.zdram",
+  "sha256": null,
+  "bytes": 17761206272
+ }
+}
