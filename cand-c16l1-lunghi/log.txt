@@ -1,21 +1,33 @@
 zerodram 4.0.7
 scarico qwen4-35b.zdram
-qwen4-35b.zdram: 17761206272 byte in 171 s
+qwen4-35b.zdram: 17761206272 byte in 126 s
 scarico qwen4-35b.scout
-qwen4-35b.scout: 240058368 byte in 1 s
+qwen4-35b.scout: 240058368 byte in 2 s
 scarico qwen4-35b.sieve
-qwen4-35b.sieve: 97894400 byte in 0 s
+qwen4-35b.sieve: 97894400 byte in 1 s
 scarico swift-qwen4-35b.zdram
 swift-qwen4-35b.zdram: 51019136 byte in 1 s
-runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V45 96-Core Processor
+runner: 4 core, 15 GB, disco libero 87G,  AMD EPYC 9V74 80-Core Processor
 total 17724788
--rw-r--r-- 1 runner runner   240058368 Dec 31 15:36 qwen4-35b.scout
--rw-r--r-- 1 runner runner    97894400 Dec 31 15:36 qwen4-35b.sieve
--rw-r--r-- 1 runner runner 17761206272 Dec 31 15:35 qwen4-35b.zdram
--rw-r--r-- 1 runner runner    51019136 Dec 31 15:36 swift-qwen4-35b.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:51 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:51 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:50 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 15:51 swift-qwen4-35b.zdram
 presi i risultati di 20-calibra: 13 file
 ffc2299114217db15fc609b9e8686f39d4944305d36b9b4f37c156bccedc1187
 candidato c16l1 = Swift + 32:r16_l1,34:r16_l1,35:r16_l1,36:r16_l1,37:r16_l1,38:r16_l1,39:r16_l1
 ffc2299114217db15fc609b9e8686f39d4944305d36b9b4f37c156bccedc1187  /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-c16l1.zdram
 53773440 byte
-non conosco la misura node
+presi i risultati di 43-giri-base: 8 file
+presi i risultati di 43-giri-swift: 8 file
+presi i risultati di 43-giri-argo1: 8 file
+85 prove: {'naturale': 31, 'indotto': 54}; contesto da 345 a 5886 token, in tutto 153244; sha256 9877ce9561d1861d9d32a9d3512a02be11463e8d03ca4838e1063e9810ce811d
+  naturale/base/giri/03/813 1017 token, blocco di 8 righe: - a: january 1901–1977? hmm, no.
+  naturale/base/giri/09/813 2304 token, blocco di 32 righe: il dolore si scioglie come ardore,
+  naturale/base/giri/04/813 3812 token, blocco di 22 righe: "...nessuno può insegnare..." i. then "la" l, "gioia" g — wait g alrea
+  naturale/base/giri/01/813 4349 token, blocco di 8 righe: - `\d{4}` matches `2024`
+  naturale/base/giri/12/813 3767 token, blocco di 34 righe: the trip with 10: ≥ 10. the trip with 7: ≥ 7.
+  naturale/base/giri/20/813 1735 token, blocco di 13 righe: - "qui ne prend pas le taureau par les cornes..."
+   8/170 c16l1       118 s
+  16/170 c16l1       234 s
+  24/170 c16l1       370 s
