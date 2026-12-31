@@ -1,0 +1,231 @@
+# 🐍 Snake Game con Mele e Punti
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Snake Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .score-board {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        canvas {
+            border: 2px solid #000;
+            background: #2a2a2a;
+        }
+
+        #gameOver {
+            color: red;
+            font-size: 24px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #restartBtn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>🐍 Snake Game</h1>
+    <div class="score-board">Punti: <span id="score">0</span></div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div id="gameOver">Game Over! 🎉</div>
+    <button id="restartBtn" onclick="restartGame()">Rigioca</button>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const gridSize = 20;
+    const tileSize = canvas.width / gridSize;
+
+    let snake = [];
+    let food = {};
+    let direction = 'right';
+    let score = 0;
+    let gameLoop;
+    let gameOver = false;
+
+    // Inizializza il serpente
+    function initSnake() {
+        snake = [
+            { x: 10, y: 10 },
+            { x: 9, y: 10 },
+            { x: 8, y: 10 }
+        ];
+    }
+
+    // Genera una nuova mela casuale
+    function generateFood() {
+        food = {
+            x: Math.floor(Math.random() * gridSize),
+            y: Math.floor(Math.random() * gridSize)
+        };
+    }
+
+    // Disegna tutto
+    function draw() {
+        ctx.fillStyle = '#2a2a2a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Disegna il serpente
+        snake.forEach((segment, index) => {
+            if (index === 0) {
+                ctx.fillStyle = '#00ff00'; // Testa
+            } else {
+                ctx.fillStyle = '#007500'; // Corpo
+            }
+            ctx.fillRect(segment.x * tileSize, segment.y * tileSize, tileSize, tileSize);
+        });
+
+        // Disegna la mela
+        ctx.fillStyle = 'red';
+        ctx.fillRect(food.x * tileSize, food.y * tileSize, tileSize, tileSize);
+    }
+
+    // Muovi il serpente
+    function moveSnake() {
+        let head = { ...snake[0] };
+
+        switch (direction) {
+            case 'up':
+                head.y--;
+                break;
+            case 'down':
+                head.y++;
+                break;
+            case 'left':
+                head.x--;
+                break;
+            case 'right':
+                head.x++;
+                break;
+        }
+
+        // Controlla se ha mangiato la mela
+        if (head.x === food.x && head.y === food.y) {
+            score++;
+            document.getElementById('score').textContent = score;
+            generateFood();
+            snake.unshift(head);
+        } else {
+            snake.unshift(head);
+            snake.pop();
+        }
+
+        // Controlla collisioni
+        if (
+            head.x < 0 || head.x >= gridSize ||
+            head.y < 0 || head.y >= gridSize ||
+            checkCollision(head)
+        ) {
+            gameOver = true;
+            clearInterval(gameLoop);
+            document.getElementById('gameOver').style.display = 'block';
+            document.getElementById('restartBtn').style.display = 'block';
+        }
+    }
+
+    // Controlla collisioni con se stesso
+    function checkCollision(head) {
+        for (let segment of snake) {
+            if (segment.x === head.x && segment.y === head.y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Controlla direzione
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' && direction !== 'up') direction = 'up';
+        if (e.key === 'ArrowDown' && direction !== 'down') direction = 'down';
+        if (e.key === 'ArrowLeft' && direction !== 'left') direction = 'left';
+        if (e.key === 'ArrowRight' && direction !== 'right') direction = 'right';
+    });
+
+    // Avvia il gioco
+    function startGame() {
+        initSnake();
+        generateFood();
+        gameLoop = setInterval(() => {
+            moveSnake();
+            draw();
+        }, 150);
+    }
+
+    // Riavvia il gioco
+    function restartGame() {
+        gameOver = false;
+        score = 0;
+        document.getElementById('score').textContent = score;
+        document.getElementById('gameOver').style.display = 'none';
+        document.getElementById('restartBtn').style.display = 'none';
+        direction = 'right';
+        startGame();
+    }
+
+    startGame();
+</script>
+
+</body>
+</html>
+```
+
+## 🎮 Come Giocare
+
+| Azione | Tasto |
+|--------|-------|
+| ⬆️ Su | `Freccia Su` |
+| ⬇️ Giù | `Freccia Giù` |
+| ⬅️ Sinistra | `Freccia Sinistra` |
+| ➡️ Destra | `Freccia Destra` |
+
+## 📋 Caratteristiche
+
+- **🐍 Serpente** che si muove con le frecce
+- **🍎 Mela rossa** casuale da mangiare
+- **📊 Punteggio** che aumenta ogni volta che mangi
+- **💥 Collisione** con i bordi o con se stesso = Game Over
+- **🔄 Tasto "Rigioca"** per ricominciare
+
+Copia il codice in un file `.html` e aprilo nel browser per giocare! 🎮
