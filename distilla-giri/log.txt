@@ -268,3 +268,63 @@ blocco 1 (10-19): scelte {10: 'q31_s1', 11: 'q31_s1', 12: 'q31_s1', 13: 'q31_s1'
  68 fit/voluta/3                                   237 token,  1319 s
  69 fit/voluta/4                                    66 token,  1323 s
  70 fit/voluta/5                                   140 token,  1329 s
+ 71 fit/voluta/6                                   142 token,  1336 s
+ 72 fit/voluta/7                                    62 token,  1340 s
+ 73 fit/voluta/8                                    80 token,  1344 s
+ 74 fit/voluta/9                                    57 token,  1348 s
+strato 20: errore/insegnante 0.1401, stessa dimensione (mediana) 0.912, spostamento medio 0.013 dell'errore; resta q31_s2:0.953 q63_s2:0.951 q31_s1:0.938 q63_s1:0.926 k:0.987
+strato 21: errore/insegnante 0.2379, stessa dimensione (mediana) 0.856, spostamento medio 0.009 dell'errore; resta q31_s2:1.003 q63_s2:1.014 q31_s1:0.980 q63_s1:0.979 k:0.992
+strato 22: errore/insegnante 0.1479, stessa dimensione (mediana) 0.896, spostamento medio 0.014 dell'errore; resta q31_s2:0.969 q63_s2:0.974 q31_s1:0.956 q63_s1:0.951 k:0.986
+strato 23: errore/insegnante 0.2385, stessa dimensione (mediana) 0.848, spostamento medio 0.007 dell'errore; resta q31_s2:0.974 q63_s2:0.979 q31_s1:0.963 q63_s1:0.958 k:0.994
+strato 24: errore/insegnante 0.1849, stessa dimensione (mediana) 0.872, spostamento medio 0.006 dell'errore; resta q31_s2:0.982 q63_s2:0.985 q31_s1:0.966 q63_s1:0.959 k:0.997
+strato 25: errore/insegnante 0.1614, stessa dimensione (mediana) 0.870, spostamento medio 0.007 dell'errore; resta q31_s2:0.984 q63_s2:0.993 q31_s1:0.970 q63_s1:0.968 k:0.995
+strato 26: errore/insegnante 0.1492, stessa dimensione (mediana) 0.901, spostamento medio 0.023 dell'errore; resta q31_s2:0.947 q63_s2:0.952 q31_s1:0.927 q63_s1:0.921 k:0.983
+strato 27: errore/insegnante 0.1605, stessa dimensione (mediana) 0.857, spostamento medio 0.005 dell'errore; resta q31_s2:0.993 q63_s2:1.007 q31_s1:0.966 q63_s1:0.964 k:0.995
+strato 28: errore/insegnante 0.2199, stessa dimensione (mediana) 0.837, spostamento medio 0.011 dell'errore; resta q31_s2:0.999 q63_s2:1.008 q31_s1:0.973 q63_s1:0.971 k:0.992
+strato 29: errore/insegnante 0.1893, stessa dimensione (mediana) 0.869, spostamento medio 0.013 dell'errore; resta q31_s2:0.941 q63_s2:0.943 q31_s1:0.925 q63_s1:0.917 k:0.984
+blocco 2 (20-29): scelte {20: 'q31_s1', 21: 'q31_s1', 22: 'q31_s1', 23: 'q31_s1', 24: 'q31_s1', 25: 'q31_s1', 26: 'q31_s1', 27: 'q31_s1', 28: 'q31_s1', 29: 'q31_s1'}, 4636 s
+  1 fit/calibrazione/aritmetica/2                   99 token,     5 s
+  2 fit/calibrazione/aritmetica/4                  104 token,     9 s
+  3 fit/calibrazione/frazioni/4                    135 token,    15 s
+  4 fit/calibrazione/equazioni_lineari/2           101 token,    20 s
+  5 fit/calibrazione/equazioni_lineari/4            93 token,    24 s
+  6 fit/calibrazione/equazioni_quadratiche/0       100 token,    33 s
+  7 fit/calibrazione/equazioni_quadratiche/2        99 token,    42 s
+  8 fit/calibrazione/equazioni_quadratiche/4       119 token,    47 s
+  9 fit/calibrazione/sistemi/0                     133 token,    54 s
+ 10 fit/calibrazione/sistemi/2                     107 token,    59 s
+ 11 fit/calibrazione/sistemi/4                     152 token,    66 s
+ 12 fit/calibrazione/geometria/2                   103 token,    77 s
+ 13 fit/calibrazione/geometria/4                   103 token,    82 s
+ 14 fit/calibrazione/probabilita/2                 119 token,    88 s
+ 15 fit/calibrazione/derivate/0                    106 token,    94 s
+ 16 fit/calibrazione/derivate/2                    106 token,   100 s
+ 17 fit/calibrazione/derivate/4                    119 token,   106 s
+ 18 fit/calibrazione/integrali/0                   204 token,   122 s
+ 19 fit/calibrazione/integrali/2                   184 token,   130 s
+ 20 fit/calibrazione/integrali/4                   237 token,   140 s
+ 21 fit/calibrazione/piu_passaggi/0                160 token,   148 s
+ 22 fit/calibrazione/piu_passaggi/2                127 token,   156 s
+ 23 fit/calibrazione/piu_passaggi/4                249 token,   166 s
+ 24 fit/calibrazione/logica_ordine/2               110 token,   171 s
+ 25 fit/calibrazione/logica_ordine/4               120 token,   177 s
+ 26 fit/calibrazione/logica_proposizioni/0         118 token,   184 s
+ 27 fit/calibrazione/logica_proposizioni/2         118 token,   190 s
+ 28 fit/calibrazione/logica_proposizioni/4         114 token,   196 s
+ 29 fit/aperta/0                                   537 token,   225 s
+ 30 fit/aperta-pensa/0                             740 token,   261 s
+ 31 fit/aperta/1                                   736 token,   305 s
+ 32 fit/aperta/2                                   651 token,   336 s
+ 33 fit/aperta-pensa/2                             735 token,   369 s
+ 34 fit/aperta/3                                   735 token,   409 s
+ 35 fit/aperta/4                                   470 token,   426 s
+ 36 fit/aperta-pensa/4                             707 token,   467 s
+ 37 fit/aperta/5                                   737 token,   503 s
+ 38 fit/aperta/6                                   737 token,   545 s
+ 39 fit/aperta-pensa/6                             736 token,   574 s
+ 40 fit/aperta/7                                   747 token,   603 s
+ 41 fit/aperta/8                                   464 token,   622 s
+ 42 fit/aperta-pensa/8                             733 token,   660 s
+ 43 fit/aperta/9                                   359 token,   675 s
+ 44 fit/aperta/10                                  235 token,   684 s
+ 45 fit/aperta-pensa/10                            492 token,   705 s
