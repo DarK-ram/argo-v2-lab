@@ -111,3 +111,7 @@ total 17674964
   37 base     giri/39                                      seme 7     pensa stop     1320 token    2.8/s -         
   38 base     giri/38                                      seme 7     pensa stop     2501 token    2.8/s -         
   39 base     giri/27                                      seme 7     pensa stop     7502 token    2.4/s -         LOOP thinking_paragraphs,thinking_blocks
+  40 base     giri/32                                      seme 7     pensa length   8192 token    3.2/s -         LOOP thinking_paragraphs,thinking_blocks
+base {'answers': 40, 'graded': 0, 'correct': 0, 'loops': 14, 'loop_kinds': {'circling': 1, 'engine_stopped': 1, 'paragraphs': 1, 'thinking_blocks': 13, 'thinking_consecutive': 1, 'thinking_paragraphs': 12}, 'engine_stopped': 1, 'premature': 0, 'hit_limit': 4, 'errors': 0, 'tokens_per_second_median': 2.23, 'tokens_total': 153071}
+   {}
+stato: 0 (3 = tempo finito, da riprendere)
