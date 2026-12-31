@@ -31,6 +31,7 @@ fi
 cd "$kit/bench"
 step "rilevatori di loop" python3 -m unittest -q tests/test_loops.py
 step "esercizi verificabili" python3 mathgen.py check
+step "esercizi piu' difficili, confermati per un'altra via" python3 challenge.py check
 step "serie congelate" bash -c 'cd data && python3 - <<EOF
 import hashlib, sys
 bad = [l for l in open("SHA256SUMS") if hashlib.sha256(open(l.split()[1], "rb").read()).hexdigest() != l.split()[0]]

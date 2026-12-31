@@ -54,6 +54,9 @@ def items(suite):
         kind, _, split = part.partition(':')
         if kind == 'math':
             out += [dict(i, kind='math', limit=64, think_limit=1536) for i in mathgen.make(split or 'validazione')]
+        elif kind == 'sfida':  # esercizi piu' difficili (challenge.py), dalle serie congelate; senza pensieri c'e' spazio per mostrare i conti
+            path = HERE / 'data' / f'sfida-{split or "validazione"}.jsonl'
+            out += [dict(json.loads(l), kind='math', limit=384, think_limit=4096) for l in open(path, encoding='utf-8')]
         elif kind == 'code':
             out += [dict(t, kind='code', limit=768, think_limit=2048) for t in codetasks.tasks(split or 'validazione')]
         elif kind == 'loops':

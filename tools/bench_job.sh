@@ -16,7 +16,7 @@ budget=${BUDGET_S:-17500}
 [ "$budget" -gt 60 ] || { echo "tempo finito prima di cominciare $name"; exit 0; }
 status=0
 python3 serve_bench.py --program "$ZD" --model "$M/$file" --name "$name" --suite "$suite" --seeds "$seeds" --think "$think" --temperature "$temperature" \
-    --budget-s "$budget" --parallel "${PARALLEL:-1}" --out "$OUT/$name.jsonl" || status=$?
+    --budget-s "$budget" --parallel "${PARALLEL:-1}" --shard "${SHARD:-0/1}" --out "$OUT/$name.jsonl" || status=$?
 [ $status = 0 ] || [ $status = 3 ] || exit $status
 python3 run_bench.py --summary "$OUT/$name.jsonl" > "$OUT/summary.json"
 python3 -c "
