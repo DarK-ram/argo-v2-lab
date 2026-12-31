@@ -62,3 +62,29 @@ total 17724788
 2150 passate, 31222 token, 14.0 token/s, 12 in corso, 0 in attesa
   5/16 fit/lunga/48/11            stop    2156 token, pensieri chiusi a 1628
 2200 passate, 31778 token, 13.9 token/s, 11 in corso, 0 in attesa
+2250 passate, 32328 token, 13.9 token/s, 11 in corso, 0 in attesa
+2300 passate, 32878 token, 13.9 token/s, 11 in corso, 0 in attesa
+2350 passate, 33428 token, 13.8 token/s, 11 in corso, 0 in attesa
+2400 passate, 33978 token, 13.8 token/s, 11 in corso, 0 in attesa
+2450 passate, 34528 token, 13.8 token/s, 11 in corso, 0 in attesa
+2500 passate, 35078 token, 13.7 token/s, 11 in corso, 0 in attesa
+2550 passate, 35628 token, 13.7 token/s, 11 in corso, 0 in attesa
+2600 passate, 36178 token, 13.7 token/s, 11 in corso, 0 in attesa
+2650 passate, 36728 token, 13.7 token/s, 11 in corso, 0 in attesa
+2700 passate, 37278 token, 13.6 token/s, 11 in corso, 0 in attesa
+2750 passate, 37828 token, 13.6 token/s, 11 in corso, 0 in attesa
+2800 passate, 38378 token, 13.6 token/s, 11 in corso, 0 in attesa
+2850 passate, 38928 token, 13.6 token/s, 11 in corso, 0 in attesa
+2900 passate, 39478 token, 13.5 token/s, 11 in corso, 0 in attesa
+  6/16 fit/lunga/40/11            stop    2947 token, pensieri chiusi a 1703
+2950 passate, 40025 token, 13.5 token/s, 10 in corso, 0 in attesa
+  7/16 fit/lunga/00/11            length  3000 token, pensieri chiusi a None
+  8/16 fit/lunga/04/11            length  3000 token, pensieri chiusi a None
+  9/16 fit/lunga/12/11            length  3000 token, pensieri chiusi a None
+ 10/16 fit/lunga/16/11            length  3000 token, pensieri chiusi a None
+ 11/16 fit/lunga/20/11            length  3000 token, pensieri chiusi a None
+ 12/16 fit/lunga/32/11            length  3000 token, pensieri chiusi a None
+ 13/16 fit/lunga/36/11            length  3000 token, pensieri chiusi a None
+ 14/16 fit/lunga/44/11            length  3000 token, pensieri chiusi a None
+ 15/16 fit/lunga/52/11            length  3000 token, pensieri chiusi a None
+ 16/16 fit/lunga/60/11            length  3000 token, pensieri chiusi a 1950
