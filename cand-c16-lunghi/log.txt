@@ -33,3 +33,6 @@ presi i risultati di 43-giri-argo1: 8 file
   24/170 c16         644 s
   32/170 c16         933 s
   40/170 c16        1191 s
+  48/170 c16        1533 s
+  56/170 c16        1849 s
+  64/170 c16        2169 s
