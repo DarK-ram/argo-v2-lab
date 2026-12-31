@@ -1,0 +1,28 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 46 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+scarico swift64-qwen4-35b.zdram
+swift64-qwen4-35b.zdram: 102034816 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+runner: 4 core, 15 GB, disco libero 86G,  AMD EPYC 7763 64-Core Processor
+total 17874656
+-rw-r--r-- 1 runner runner    51424832 Dec 31 11:17 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:17 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:17 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:16 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 11:17 swift-qwen4-35b.zdram
+-rw-r--r-- 1 runner runner   102034816 Dec 31 11:17 swift64-qwen4-35b.zdram
+calibrazione: 40 sorgenti su 118, 40 sequenze salvate
+calibrazione: 40 sorgenti su 118, 40 sequenze salvate
