@@ -1,0 +1,86 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 371 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 4 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 2 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 10:20 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:20 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:20 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:19 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 10:20 swift-qwen4-35b.zdram
++ for f in qwen4-35b swift-qwen4-35b qwen4-35b-argo
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram info /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b.zdram --json
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ for f in qwen4-35b swift-qwen4-35b qwen4-35b-argo
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram info /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ for f in qwen4-35b swift-qwen4-35b qwen4-35b-argo
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram info /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-argo.zdram --json
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ python3 /home/runner/work/argo-v2-lab/argo-v2-lab/kit/zdthin.py info /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram
++ python3 /home/runner/work/argo-v2-lab/argo-v2-lab/kit/zdthin.py info /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-argo.zdram
++ mkdir -p /home/runner/work/argo-v2-lab/argo-v2-lab/kit/lab/out
++ cp /home/runner/work/argo-v2-lab/argo-v2-lab/_work/lab/libzerodram.so /home/runner/work/argo-v2-lab/argo-v2-lab/kit/lab/out/
++ cd /home/runner/work/argo-v2-lab/argo-v2-lab/kit
+++ pwd
++ bash run_tests.sh /home/runner/work/argo-v2-lab/argo-v2-lab/_work/zerodram /home/runner/work/argo-v2-lab/argo-v2-lab/kit/../v1
++ echo 'exit 1'
++ tail -5 /home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/kit-tests.txt
+Node.js v22.23.5
+FALLITA
+
+ALCUNE PROVE SONO FALLITE
+exit 1
++ for f in qwen4-35b swift-qwen4-35b qwen4-35b-argo
++ echo 'Quanto fa 37 × 26? Rispondi solo con il numero.'
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b.zdram --json --seed 813 --temperature 0 --max-tokens 32
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ echo 'Quanto fa 18 + 24? Rispondi solo con il numero.'
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b.zdram --json --seed 813 --temperature 0 --max-tokens 400 --think
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ for f in qwen4-35b swift-qwen4-35b qwen4-35b-argo
++ echo 'Quanto fa 37 × 26? Rispondi solo con il numero.'
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json --seed 813 --temperature 0 --max-tokens 32
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ echo 'Quanto fa 18 + 24? Rispondi solo con il numero.'
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json --seed 813 --temperature 0 --max-tokens 400 --think
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ for f in qwen4-35b swift-qwen4-35b qwen4-35b-argo
++ echo 'Quanto fa 37 × 26? Rispondi solo con il numero.'
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-argo.zdram --json --seed 813 --temperature 0 --max-tokens 32
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ echo 'Quanto fa 18 + 24? Rispondi solo con il numero.'
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/qwen4-35b-argo.zdram --json --seed 813 --temperature 0 --max-tokens 400 --think
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ export ZD_CAPTURE_PARTS=39:4 ZD_CAPTURE_OUT=0
++ ZD_CAPTURE_PARTS=39:4
++ ZD_CAPTURE_OUT=0
++ for mode in plain think
++ rm -f /home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/prompt-plain.bin
++ echo 'Ciao, come va?'
+++ '[' plain = think ']'
++ ZD_CAPTURE=/home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/prompt-plain.bin
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/lab/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json --seed 1 --temperature 0 --max-tokens 24 --no-scout
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ for mode in plain think
++ rm -f /home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/prompt-think.bin
++ echo 'Ciao, come va?'
+++ '[' think = think ']'
+++ echo --think
++ ZD_CAPTURE=/home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/prompt-think.bin
++ /home/runner/work/argo-v2-lab/argo-v2-lab/_work/lab/zerodram run /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json --seed 1 --temperature 0 --max-tokens 24 --no-scout --think
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
++ unset ZD_CAPTURE_PARTS ZD_CAPTURE_OUT
++ python3 -
+{"python_chat": "system\nReasoning effort is set to off.\nuser\nCiao, come va?\nassistant\n<think></think>", "plain": "</think>Ciao,! come Tutto va bene, grazie! 😊 E tu, come va stai??", "think": "<think>The user is greeting me in Italian, asking how I'm doing. I should respond warmly in Italian,. asking</think>C", "special": {"<think>": [248068], "</think>": [248069], "<|im_end|>": [248046], "<|im_start|>": [248045], "<|endoftext|>": [248044], "```": [71093], "\n\n": [271]}}
++ rm -f /home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/prompt-plain.bin /home/runner/work/argo-v2-lab/argo-v2-lab/out/00-probe/prompt-think.bin
++ timeout 900 /home/runner/work/argo-v2-lab/argo-v2-lab/_work/std/zerodram bench /home/runner/work/argo-v2-lab/argo-v2-lab/_work/models/swift-qwen4-35b.zdram --json
++ tail -1
++ df -h /home/runner/work/argo-v2-lab/argo-v2-lab/_work
