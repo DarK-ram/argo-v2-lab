@@ -49,3 +49,7 @@ naturale/argo1/giri/15/813                3174 token,   2213 s
 naturale/argo1/giri/27/813                2922 token,   2258 s
 naturale/argo1/giri/36/813                2616 token,   2299 s
 naturale/argo1/giri/37/813                1852 token,   2329 s
+naturale/base/giri/03/813                 1017 token,   1066 s
+naturale/base/giri/09/813                 2304 token,   1101 s
+naturale/base/giri/04/813                 3812 token,   1162 s
+naturale/base/giri/01/813                 4349 token,   1231 s
