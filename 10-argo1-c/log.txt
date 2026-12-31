@@ -1,0 +1,79 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 294 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 10:23 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 10:23 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 10:23 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 10:22 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 10:23 swift-qwen4-35b.zdram
+   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    4.6/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token    4.1/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813         stop        4 token    9.8/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token    8.2/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 13449.2,
+  "total_ms": 14099.4,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3264,
+  "bytes_read": 4153722000
+ },
+ "round": false,
+ "first_ms": 13449.2,
+ "total_ms": 14099.4,
+ "experts_read": 3264,
+ "bytes_read": 4153722000,
+ "tokens_per_second": 4.61,
+ "wall_s": 14.1
+}   1 argo1    loops/pagina_appunti                         seme 813   pensa stop      963 token   10.5/s -         
+   2 argo1    loops/pagina_appunti                         seme 7     pensa stop     1035 token   12.7/s -          INTERROTTA
+   3 argo1    loops/tris                                   seme 813   pensa stop     1706 token   12.9/s -         LOOP consecutive INTERROTTA
+   4 argo1    loops/tris                                   seme 7     pensa stop     1606 token   13.8/s -         LOOP consecutive
+   5 argo1    loops/calcolatrice                           seme 813   pensa stop      869 token   12.9/s -         
+   6 argo1    loops/calcolatrice                           seme 7     pensa stop      972 token   14.1/s -         
+   7 argo1    loops/orologio                               seme 813   pensa stop      635 token   14.4/s -         
+   8 argo1    loops/orologio                               seme 7     pensa stop      639 token   13.7/s -          INTERROTTA
+   9 argo1    loops/elenco_citta                           seme 813   pensa stop      711 token    9.5/s -         
+  10 argo1    loops/elenco_citta                           seme 7     pensa stop      676 token   10.7/s -         
+  11 argo1    loops/spiega_ricorsione                      seme 813   pensa stop     1171 token   10.6/s -         
+  12 argo1    loops/spiega_ricorsione                      seme 7     pensa stop     1022 token   11.7/s -          INTERROTTA
+  13 argo1    loops/quicksort                              seme 813   pensa stop     1307 token   12.5/s -         
+  14 argo1    loops/quicksort                              seme 7     pensa stop     1207 token   12.4/s -         
+  15 argo1    loops/lettera                                seme 813   pensa stop      853 token   10.8/s -         
+  16 argo1    loops/lettera                                seme 7     pensa stop     1140 token   10.1/s -         
+  17 argo1    loops/piano_studio                           seme 813   pensa stop     2336 token    9.8/s -         
+  18 argo1    loops/piano_studio                           seme 7     pensa stop     1559 token   11.7/s -         
+  19 argo1    loops/json_schema                            seme 813   pensa stop     3130 token   12.8/s -         
+  20 argo1    loops/json_schema                            seme 7     pensa stop     3854 token   12.6/s -         
+  21 argo1    loops/memory                                 seme 813   pensa stop     1178 token   12.2/s -          INTERROTTA
+  22 argo1    loops/memory                                 seme 7     pensa stop     1233 token   12.2/s -         
+  23 argo1    loops/todo_python                            seme 813   pensa stop     1707 token   12.8/s -         
+  24 argo1    loops/todo_python                            seme 7     pensa stop     2429 token   11.1/s -         
+  25 argo1    snake                                        seme 813   pensa stop     1595 token   10.8/s -          INTERROTTA
+  26 argo1    snake                                        seme 7     pensa stop     1351 token   12.0/s -          INTERROTTA
+argo1 {'answers': 26, 'graded': 0, 'correct': 0, 'loops': 2, 'loop_kinds': {'consecutive': 2}, 'engine_stopped': 0, 'premature': 7, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 12.25, 'tokens_total': 36884}
+   {}
+stato: 0 (3 = tempo finito, da riprendere)
