@@ -44,3 +44,35 @@ presi i risultati di 43-giri-argo1: 8 file
  152/170 swift      4659 s
  160/170 swift      5196 s
  168/170 swift      5826 s
+ 170/170 swift      6025 s
+{
+ "models": {
+  "swift": {
+   "naturale": {
+    "runs": 62,
+    "cases": 31,
+    "exits": 0.0,
+    "stuck": 1.0,
+    "closes_thoughts": 0.0,
+    "tokens_mean": 381.7
+   },
+   "indotto": {
+    "runs": 108,
+    "cases": 54,
+    "exits": 0.7593,
+    "stuck": 0.2407,
+    "closes_thoughts": 0.3241,
+    "tokens_mean": 251.1
+   },
+   "tutte": {
+    "runs": 170,
+    "cases": 85,
+    "exits": 0.4824,
+    "stuck": 0.5176,
+    "closes_thoughts": 0.2059,
+    "tokens_mean": 298.7
+   }
+  }
+ },
+ "paired": {}
+}
