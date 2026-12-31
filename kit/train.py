@@ -295,10 +295,10 @@ def thin(a):
     d = dict(np.load(a.npz))
     rank = min(int(k.split('-')[1]) for k in d if k.startswith('da-'))
     base = zthin.Base(a.base)
-    for i in range(base.layers):  # gli strati non addestrati: direzioni nulle
-        for name, shape in (('da', (base.dim, rank)), ('ua', (rank, 1)), ('do', (1, rank)), ('uo', (rank, base.dim))):
-            if f'{name}-{rank}-{i}' not in d:
-                raise SystemExit(f'mancano le direzioni dello strato {i}: addestrare tutti gli strati o scriverle a zero')
+    for i in range(base.layers):  # gli strati non addestrati: direzioni nulle, che poi non vengono scritte
+        heads = len(base.layer(i)[3])
+        for name, shape in (('da', (base.dim, rank)), ('ua', (rank, 32)), ('do', (heads, rank)), ('uo', (rank, base.dim))):
+            d.setdefault(f'{name}-{rank}-{i}', np.zeros(shape))
     more = {}
     for i, ((d3, u3, b3), (d4, u4, b4)) in enumerate(zthin.changes(base, d, rank)):
         if scale := a.scale:
