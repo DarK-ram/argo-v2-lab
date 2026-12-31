@@ -1,0 +1,102 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 158 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 2 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 1 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+qwen4-35b-argo.zdram 51424832 9cc9f6d07fe70afbfd48c471404c21e60472b562bfe79f34057048a539d5e51c
+runner: 4 core, 15 GB, disco libero 68G,  AMD EPYC 9V74 80-Core Processor
+total 17775008
+-rw-r--r-- 1 runner runner    51424832 Dec 31 11:34 qwen4-35b-argo.zdram
+-rw-r--r-- 1 runner runner   240058368 Dec 31 11:34 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 11:34 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 11:33 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 11:34 swift-qwen4-35b.zdram
+   1 argo1    validazione/aritmetica/0                     seme 813         stop        4 token    4.2/s sbagliata 
+   2 argo1    validazione/aritmetica/0                     seme 813   pensa stop       37 token   10.3/s giusta    
+   3 argo1    validazione/aritmetica/1                     seme 813         stop        4 token    8.4/s sbagliata 
+   4 argo1    validazione/aritmetica/1                     seme 813   pensa stop       46 token   13.6/s giusta    
+{
+ "state": "stop",
+ "answer_text": "625",
+ "thoughts_text": "",
+ "tokens": 4,
+ "prompt_tokens": 49,
+ "usage": {
+  "prompt_tokens": 49,
+  "completion_tokens": 4,
+  "total_tokens": 53,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "zerodram": {
+  "first_ms": 7458.0,
+  "total_ms": 8181.0,
+  "passes": 3,
+  "experts": 4384,
+  "experts_read": 3416,
+  "bytes_read": 4325850256
+ },
+ "round": false,
+ "first_ms": 7458.0,
+ "total_ms": 8181.0,
+ "experts_read": 3416,
+ "bytes_read": 4325850256,
+ "tokens_per_second": 4.15,
+ "wall_s": 8.183,
+ "answer": "625",
+ "thinking_chars": 0,
+ "answer_chars": 3,
+ "loop": false,
+ "loop_kinds": [],
+ "premature": false,
+ "premature_why": [],
+ "engine_stopped_loop": false,
+ "hit_limit": false,
+ "compression": null,
+ "final": "625",
+ "final_from": "sola",
+ "correct": false,
+ "correct_strict": false,
+ "thinking_tokens": null,
+ "rss_mb": 7608.1,
+ "rss_peak_mb": 7608.1,
+ "model": "argo1",
+ "file": "qwen4-35b-argo.zdram",
+ "id": "validazione/aritmetica/0",
+ "kind": "math",
+ "family": "aritmetica",
+ "seed": 813,
+ "think": false,
+ "temperature": 0.2,
+ "memory_mb": 0,
+ "question": "Quanto fa 69 + 77 × 8 − 56? Rispondi solo con il numero.",
+ "expected": "629",
+ "together": 1
+}   1 argo1    sfida-validazione/prodotti/1                 seme 813   pensa stop       72 token    1.9/s giusta    
+   2 argo1    sfida-validazione/sistemi_tre/1              seme 813   pensa stop      157 token    2.5/s giusta    
+   3 argo1    sfida-validazione/prodotti/3                 seme 813   pensa stop      323 token    2.5/s giusta    
+   4 argo1    sfida-validazione/prodotti/5                 seme 813   pensa stop      337 token    2.3/s giusta    
+   5 argo1    sfida-validazione/sistemi_tre/5              seme 813   pensa stop      290 token    2.3/s giusta    
+   6 argo1    sfida-validazione/sistemi_tre/3              seme 813   pensa stop      394 token    2.3/s giusta    
+   7 argo1    sfida-validazione/conta_multipli/1           seme 813   pensa stop      244 token    2.3/s sbagliata 
+   8 argo1    sfida-validazione/conta_multipli/3           seme 813   pensa stop      288 token    2.3/s sbagliata 
+   9 argo1    sfida-validazione/potenze_modulo/5           seme 813   pensa stop      609 token    2.3/s sbagliata 
+  10 argo1    sfida-validazione/potenze_modulo/1           seme 813   pensa stop      620 token    2.3/s sbagliata 
+  11 argo1    sfida-validazione/conta_multipli/5           seme 813   pensa stop      327 token    2.3/s giusta    
+  12 argo1    sfida-validazione/posti_a_sedere/1           seme 813   pensa stop       98 token    1.9/s giusta    
+  13 argo1    sfida-validazione/potenze_modulo/3           seme 813   pensa stop      696 token    2.1/s sbagliata 
+  14 argo1    sfida-validazione/posti_a_sedere/5           seme 813   pensa stop      137 token    1.9/s giusta    
+  15 argo1    sfida-validazione/urna/1                     seme 813   pensa stop      132 token    2.1/s giusta    
+  16 argo1    sfida-validazione/urna/3                     seme 813   pensa stop      141 token    2.1/s giusta    
+  17 argo1    sfida-validazione/posti_a_sedere/3           seme 813   pensa stop      272 token    2.0/s giusta    
+  18 argo1    sfida-validazione/successioni/1              seme 813   pensa stop      138 token    2.1/s giusta    
+  19 argo1    sfida-validazione/urna/5                     seme 813   pensa stop      204 token    2.1/s giusta    
+  20 argo1    sfida-validazione/successioni/5              seme 813   pensa stop      160 token    2.0/s giusta    
+  21 argo1    sfida-validazione/conta_cifre/3              seme 813   pensa stop      589 token    2.1/s sbagliata 
+  22 argo1    sfida-validazione/successioni/3              seme 813   pensa stop      319 token    2.2/s giusta    
+  23 argo1    sfida-validazione/conta_cifre/1              seme 813   pensa stop      812 token    2.1/s giusta    
