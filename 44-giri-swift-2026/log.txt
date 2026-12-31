@@ -81,3 +81,7 @@ total 17724788
    4 swift    giri/07                                      seme 2026  pensa stop     2541 token    2.2/s -         
    5 swift    giri/00                                      seme 2026  pensa stop     2443 token    2.1/s -         
    6 swift    giri/06                                      seme 2026  pensa stop     2940 token    2.2/s -         
+   7 swift    giri/02                                      seme 2026  pensa stop     3525 token    2.2/s -         
+   8 swift    giri/09                                      seme 2026  pensa stop     2515 token    2.0/s -         
+   9 swift    giri/10                                      seme 2026  pensa stop     2296 token    1.9/s -         
+  10 swift    giri/13                                      seme 2026  pensa stop     2072 token    2.1/s -         
