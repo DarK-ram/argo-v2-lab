@@ -60,3 +60,31 @@ total 17724788
 1950 passate, 28153 token, 8.9 token/s, 10 in corso, 0 in attesa
   7/16 fit/lunga/29/11            stop    1956 token, pensieri chiusi a 826
 2000 passate, 28609 token, 8.9 token/s, 9 in corso, 0 in attesa
+2050 passate, 29059 token, 8.8 token/s, 9 in corso, 0 in attesa
+  8/16 fit/lunga/53/11            stop    2098 token, pensieri chiusi a 1254
+2100 passate, 29507 token, 8.8 token/s, 8 in corso, 0 in attesa
+2150 passate, 29907 token, 8.8 token/s, 8 in corso, 0 in attesa
+  9/16 fit/lunga/01/11            stop    2193 token, pensieri chiusi a 1397
+2200 passate, 30300 token, 8.8 token/s, 7 in corso, 0 in attesa
+2250 passate, 30650 token, 8.9 token/s, 7 in corso, 0 in attesa
+2300 passate, 31000 token, 8.9 token/s, 7 in corso, 0 in attesa
+2350 passate, 31350 token, 8.9 token/s, 7 in corso, 0 in attesa
+ 10/16 fit/lunga/09/11            stop    2395 token, pensieri chiusi a 2304
+2400 passate, 31695 token, 8.9 token/s, 6 in corso, 0 in attesa
+2450 passate, 31995 token, 8.9 token/s, 6 in corso, 0 in attesa
+2500 passate, 32295 token, 8.9 token/s, 6 in corso, 0 in attesa
+2550 passate, 32595 token, 8.9 token/s, 6 in corso, 0 in attesa
+2600 passate, 32895 token, 8.9 token/s, 6 in corso, 0 in attesa
+2650 passate, 33195 token, 8.9 token/s, 6 in corso, 0 in attesa
+ 11/16 fit/lunga/21/11            stop    2679 token, pensieri chiusi a 1452
+2700 passate, 33474 token, 8.9 token/s, 5 in corso, 0 in attesa
+2750 passate, 33724 token, 8.9 token/s, 5 in corso, 0 in attesa
+2800 passate, 33974 token, 8.9 token/s, 5 in corso, 0 in attesa
+2850 passate, 34224 token, 8.9 token/s, 5 in corso, 0 in attesa
+2900 passate, 34474 token, 8.9 token/s, 5 in corso, 0 in attesa
+2950 passate, 34724 token, 8.9 token/s, 5 in corso, 0 in attesa
+ 12/16 fit/lunga/37/11            length  3000 token, pensieri chiusi a None
+ 13/16 fit/lunga/41/11            length  3000 token, pensieri chiusi a None
+ 14/16 fit/lunga/45/11            length  3000 token, pensieri chiusi a 1169
+ 15/16 fit/lunga/49/11            length  3000 token, pensieri chiusi a None
+ 16/16 fit/lunga/61/11            length  3000 token, pensieri chiusi a None
