@@ -30,3 +30,11 @@ np.savez_compressed(out / 'seqs.npz', **seqs)
 print(len(seqs), 'sorgenti eval')
 PY
 du -sh "$OUT/parts" "$OUT/eval"
+
+bash tools/publish.sh "$JOB_NAME" "$OUT"
+# i candidati di partenza, in cinque lavori: strati singoli, pesi, piu' strati, confronti, ranghi
+gh workflow run job.yml --repo "$GITHUB_REPOSITORY" --ref main -f job=lunghi-valuta -f label=lunghi-valuta-a -f args='L39=39:d16_l10;L38=38:d16_l10;L37=37:d16_l10;L36=36:d16_l10;L35=35:d16_l10' && echo "avviato lunghi-valuta-a" || true
+gh workflow run job.yml --repo "$GITHUB_REPOSITORY" --ref main -f job=lunghi-valuta -f label=lunghi-valuta-b -f args='L34=34:d16_l10;L32=32:d16_l10;m39=39:m16_l10;c39=39:c16_l10;d39r32=39:d32_l10' && echo "avviato lunghi-valuta-b" || true
+gh workflow run job.yml --repo "$GITHUB_REPOSITORY" --ref main -f job=lunghi-valuta -f label=lunghi-valuta-c -f args='tutti_d=32:d16_l10,34:d16_l10,35:d16_l10,36:d16_l10,37:d16_l10,38:d16_l10,39:d16_l10;ultimi3_d=37:d16_l10,38:d16_l10,39:d16_l10;tutti_m=32:m16_l10,34:m16_l10,35:m16_l10,36:m16_l10,37:m16_l10,38:m16_l10,39:m16_l10;tutti_d_l100=32:d16_l100,34:d16_l100,35:d16_l100,36:d16_l100,37:d16_l100,38:d16_l100,39:d16_l100;tutti_d_l1=32:d16_l1,34:d16_l1,35:d16_l1,36:d16_l1,37:d16_l1,38:d16_l1,39:d16_l1' && echo "avviato lunghi-valuta-c" || true
+gh workflow run job.yml --repo "$GITHUB_REPOSITORY" --ref main -f job=lunghi-valuta -f label=lunghi-valuta-d -f args='argo1=file:qwen4-35b-argo.zdram;base=file:qwen4-35b.zdram;corte39=corte:39:r16_l10;corte_tutti=corte:32:r16_l10,34:r16_l10,35:r16_l10,36:r16_l10,37:r16_l10,38:r16_l10,39:r16_l10;misto=32:d16_l10,34:d16_l10,35:d16_l10,36:d16_l10,37:d16_l10,38:d16_l10,39:d16_l10+corte:32:r16_l10,34:r16_l10,35:r16_l10,36:r16_l10,37:r16_l10,38:r16_l10,39:r16_l10' && echo "avviato lunghi-valuta-d" || true
+gh workflow run job.yml --repo "$GITHUB_REPOSITORY" --ref main -f job=lunghi-valuta -f label=lunghi-valuta-e -f args='tutti_d8=32:d8_l10,34:d8_l10,35:d8_l10,36:d8_l10,37:d8_l10,38:d8_l10,39:d8_l10;tutti_d32=32:d32_l10,34:d32_l10,35:d32_l10,36:d32_l10,37:d32_l10,38:d32_l10,39:d32_l10;tutti_c=32:c16_l10,34:c16_l10,35:c16_l10,36:c16_l10,37:c16_l10,38:c16_l10,39:c16_l10;ultimi3_m=37:m16_l10,38:m16_l10,39:m16_l10;d39r8=39:d8_l10' && echo "avviato lunghi-valuta-e" || true
