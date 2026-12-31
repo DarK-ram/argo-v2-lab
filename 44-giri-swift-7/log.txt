@@ -113,3 +113,8 @@ total 17724788
   36 swift    giri/39                                      seme 7     pensa stop     1985 token    3.3/s -         
   37 swift    giri/23                                      seme 7     pensa length   8192 token    2.8/s -         
   38 swift    giri/36                                      seme 7     pensa stop     4325 token    3.3/s -         LOOP thinking_paragraphs,thinking_blocks
+  39 swift    giri/27                                      seme 7     pensa stop     7814 token    3.3/s -         LOOP thinking_paragraphs,thinking_blocks
+  40 swift    giri/37                                      seme 7     pensa stop     6134 token    5.0/s -         LOOP thinking_paragraphs,thinking_blocks
+swift {'answers': 40, 'graded': 0, 'correct': 0, 'loops': 12, 'loop_kinds': {'circling': 1, 'consecutive': 1, 'engine_stopped': 1, 'paragraphs': 2, 'thinking_blocks': 12, 'thinking_consecutive': 1, 'thinking_paragraphs': 11}, 'engine_stopped': 1, 'premature': 1, 'hit_limit': 2, 'errors': 0, 'tokens_per_second_median': 2.55, 'tokens_total': 141025}
+   {}
+stato: 0 (3 = tempo finito, da riprendere)
