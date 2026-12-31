@@ -44,3 +44,5 @@ presi i risultati di 43-giri-argo1: 8 file
  136/170 argo1      3814 s
  144/170 argo1      4247 s
  152/170 argo1      4773 s
+ 160/170 argo1      5306 s
+ 168/170 argo1      5929 s
