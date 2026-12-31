@@ -120,3 +120,23 @@ total 17724788
 105/118 eval/aperta/4                                stop     191 token, 224 righe, 5.1 tok/s
 106/118 eval/aperta-pensa/4                          stop     330 token, 362 righe, 5.39 tok/s
 107/118 eval/aperta/5                                length   700 token, 736 righe, 6.03 tok/s
+108/118 eval/aperta-pensa/5                          length   700 token, 735 righe, 6.3 tok/s
+109/118 eval/aperta/6                                stop     366 token, 398 righe, 5.67 tok/s
+110/118 eval/aperta-pensa/6                          length   700 token, 731 righe, 5.9 tok/s
+111/118 eval/aperta/7                                stop     600 token, 638 righe, 5.87 tok/s
+112/118 eval/aperta-pensa/7                          stop     565 token, 602 righe, 5.82 tok/s
+113/118 eval/voluta/0                                stop      36 token, 74 righe, 9.77 tok/s
+114/118 eval/voluta/1                                stop      48 token, 92 righe, 9.14 tok/s
+115/118 eval/voluta/2                                stop      96 token, 144 righe, 7.6 tok/s
+116/118 eval/voluta/3                                stop      20 token, 55 righe, 6.73 tok/s
+117/118 eval/voluta/4                                stop      41 token, 83 righe, 8.98 tok/s
+118/118 eval/voluta/5                                stop      20 token, 56 righe, 8.72 tok/s
+118 sorgenti; 82 per la stima; 34949 token scritti
+token registrati in piu' (scartati): [(0, 79), (1, 12), (2, 11), (3, 7), (4, 6), (5, 3)]
+righe - (prompt + token - 1): [(0, 118)]
+testo uguale a quello del programma: Counter({True: 90, False: 28}) ; stati: Counter({'stop': 86, 'length': 32})
+  1 fit/calibrazione/aritmetica/2                   99 token, scenari 4,     46 s
+  2 fit/calibrazione/aritmetica/4                  104 token, scenari 8,     92 s
+  3 fit/calibrazione/frazioni/4                    135 token, scenari 12,    140 s
+  4 fit/calibrazione/equazioni_lineari/2           101 token, scenari 16,    182 s
+  5 fit/calibrazione/equazioni_lineari/4            93 token, scenari 20,    209 s
