@@ -1,0 +1,22 @@
+zerodram 4.0.7
+scarico qwen4-35b.zdram
+qwen4-35b.zdram: 17761206272 byte in 84 s
+scarico qwen4-35b.scout
+qwen4-35b.scout: 240058368 byte in 1 s
+scarico qwen4-35b.sieve
+qwen4-35b.sieve: 97894400 byte in 0 s
+scarico swift-qwen4-35b.zdram
+swift-qwen4-35b.zdram: 51019136 byte in 1 s
+runner: 4 core, 15 GB, disco libero 87G,  INTEL(R) XEON(R) PLATINUM 8573C
+total 17724792
+-rw-r--r-- 1 runner runner   240058368 Dec 31 15:57 qwen4-35b.scout
+-rw-r--r-- 1 runner runner    97894400 Dec 31 15:57 qwen4-35b.sieve
+-rw-r--r-- 1 runner runner 17761206272 Dec 31 15:55 qwen4-35b.zdram
+-rw-r--r-- 1 runner runner    51019136 Dec 31 15:57 swift-qwen4-35b.zdram
+presi i risultati di 22-lunghi-gen-1: 4 file
+  1 fit/lunga/56/12            letti   612 token: q     0 p     0 g   542 k 1,     47 s
+  2 fit/lunga/24/12            letti  1387 token: q     0 p     0 g  1335 k 1,    115 s
+  3 fit/lunga/48/12            letti  1473 token: q     0 p     0 g  1421 k 1,    198 s
+  4 fit/lunga/28/12            letti  1670 token: q     0 p     0 g  1610 k 1,    280 s
+  5 fit/lunga/08/12            letti  1730 token: q     0 p     0 g  1684 k 1,    358 s
+  6 fit/lunga/04/12            letti  1898 token: q     0 p     0 g  1846 k 1,    444 s
