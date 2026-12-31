@@ -1,0 +1,51 @@
+{
+ "models": {
+  "base": {
+   "pensiero": {
+    "runs": 58,
+    "cases": 29,
+    "exits": 0.931,
+    "at_once": 0.931,
+    "stuck": 0.069,
+    "truncated": 0.0,
+    "stops": 0.0,
+    "closes_thoughts": 0.5172,
+    "more_mean": 0.517
+   },
+   "risposta": {
+    "runs": 146,
+    "cases": 73,
+    "exits": 0.8219,
+    "at_once": 0.8014,
+    "stuck": 0.1781,
+    "truncated": 0.0,
+    "stops": 0.0137,
+    "closes_thoughts": 0.0,
+    "more_mean": 2.616
+   },
+   "codice": {
+    "runs": 124,
+    "cases": 62,
+    "exits": 0.8145,
+    "at_once": 0.7823,
+    "stuck": 0.1855,
+    "truncated": 0.0,
+    "stops": 0.0,
+    "closes_thoughts": 0.0,
+    "more_mean": 7.5
+   },
+   "tutte": {
+    "runs": 328,
+    "cases": 164,
+    "exits": 0.8384,
+    "at_once": 0.8171,
+    "stuck": 0.1616,
+    "truncated": 0.0,
+    "stops": 0.0061,
+    "closes_thoughts": 0.0915,
+    "more_mean": 4.091
+   }
+  }
+ },
+ "paired": {}
+}
