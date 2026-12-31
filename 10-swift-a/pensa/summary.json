@@ -1,0 +1,45 @@
+{
+ "models": {
+  "swift": {
+   "answers": 180,
+   "graded": 180,
+   "correct": 168,
+   "accuracy": 0.9333,
+   "by_family": {
+    "aritmetica": "12/12",
+    "frazioni": "12/12",
+    "equazioni_lineari": "12/12",
+    "equazioni_quadratiche": "12/12",
+    "sistemi": "12/12",
+    "geometria": "12/12",
+    "probabilita": "11/12",
+    "derivate": "12/12",
+    "integrali": "4/12",
+    "piu_passaggi": "9/12",
+    "logica_ordine": "12/12",
+    "logica_proposizioni": "12/12",
+    "comprensione": "12/12",
+    "programmazione": "16/16",
+    "ripetizioni_volute": "8/8"
+   },
+   "loops": 7,
+   "loop_kinds": {
+    "restart": 7
+   },
+   "engine_stopped": 0,
+   "premature": 0,
+   "hit_limit": 0,
+   "errors": 0,
+   "tokens_per_second_median": 10.61,
+   "first_token_ms_median": 2392.3,
+   "tokens_total": 13335,
+   "wall_s_total": 1737.0,
+   "seconds_per_correct": 10.34,
+   "thinking_chars_mean": 128.6,
+   "peak_memory_mb": null,
+   "rss_peak_mb": 13457.0,
+   "experts_read": 10133
+  }
+ },
+ "paired": {}
+}

@@ -1,0 +1,3 @@
+zerodram: the weights (17761 MB) are large for this computer, so 8380 MB of its memory are used. --memory changes this
+swift-qwen4-35b
+http://127.0.0.1:57325  (chat page and /v1/chat/completions). Ctrl-C ends.
