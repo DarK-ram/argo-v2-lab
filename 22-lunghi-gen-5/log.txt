@@ -62,3 +62,29 @@ total 17724788
   8/16 fit/lunga/34/12            stop    1997 token, pensieri chiusi a 1041
 2000 passate, 26646 token, 8.3 token/s, 8 in corso, 0 in attesa
   9/16 fit/lunga/38/12            stop    2003 token, pensieri chiusi a 1309
+2050 passate, 26999 token, 8.3 token/s, 7 in corso, 0 in attesa
+2100 passate, 27349 token, 8.3 token/s, 7 in corso, 0 in attesa
+2150 passate, 27699 token, 8.3 token/s, 7 in corso, 0 in attesa
+2200 passate, 28049 token, 8.3 token/s, 7 in corso, 0 in attesa
+ 10/16 fit/lunga/22/12            stop    2207 token, pensieri chiusi a 1003
+2250 passate, 28356 token, 8.4 token/s, 6 in corso, 0 in attesa
+2300 passate, 28656 token, 8.4 token/s, 6 in corso, 0 in attesa
+2350 passate, 28956 token, 8.4 token/s, 6 in corso, 0 in attesa
+2400 passate, 29256 token, 8.4 token/s, 6 in corso, 0 in attesa
+ 11/16 fit/lunga/58/12            stop    2409 token, pensieri chiusi a 1379
+2450 passate, 29515 token, 8.4 token/s, 5 in corso, 0 in attesa
+2500 passate, 29765 token, 8.4 token/s, 5 in corso, 0 in attesa
+2550 passate, 30015 token, 8.4 token/s, 5 in corso, 0 in attesa
+2600 passate, 30265 token, 8.4 token/s, 5 in corso, 0 in attesa
+2650 passate, 30515 token, 8.4 token/s, 5 in corso, 0 in attesa
+2700 passate, 30765 token, 8.4 token/s, 5 in corso, 0 in attesa
+2750 passate, 31015 token, 8.4 token/s, 5 in corso, 0 in attesa
+2800 passate, 31265 token, 8.4 token/s, 5 in corso, 0 in attesa
+2850 passate, 31515 token, 8.4 token/s, 5 in corso, 0 in attesa
+2900 passate, 31765 token, 8.4 token/s, 5 in corso, 0 in attesa
+2950 passate, 32015 token, 8.4 token/s, 5 in corso, 0 in attesa
+ 12/16 fit/lunga/02/12            length  3000 token, pensieri chiusi a 2876
+ 13/16 fit/lunga/14/12            length  3000 token, pensieri chiusi a 2027
+ 14/16 fit/lunga/26/12            length  3000 token, pensieri chiusi a None
+ 15/16 fit/lunga/42/12            length  3000 token, pensieri chiusi a None
+ 16/16 fit/lunga/54/12            length  3000 token, pensieri chiusi a None
