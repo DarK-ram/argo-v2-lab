@@ -98,3 +98,7 @@ pubblicato 22-lunghi-gen-5
   7 fit/lunga/18/12             1939 token, 12 blocchi,   5508 s
   8 fit/lunga/34/12             2042 token, 12 blocchi,   6537 s
   9 fit/lunga/38/12             2045 token, 12 blocchi,   7714 s
+ 10 fit/lunga/22/12             2244 token, 12 blocchi,   9059 s
+tempo finito
+{'sources': 10, 'skipped': 0, 'blocks': 120, 'normal': 15234, 'copy': 23736, 'decision': 360}
+2.0G	/home/runner/work/argo-v2-lab/argo-v2-lab/_work/keep/stats
