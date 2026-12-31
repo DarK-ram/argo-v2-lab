@@ -121,3 +121,7 @@ total 17775008
   42 argo1    sfida-validazione/poligoni/4                 seme 813   pensa stop     1798 token    1.5/s giusta    
   43 argo1    sfida-validazione/percentuali/0              seme 813   pensa stop     1636 token    2.7/s giusta    
   44 argo1    sfida-validazione/potenze_modulo/4           seme 813   pensa length   4096 token    1.7/s sbagliata LOOP thinking_paragraphs
+  45 argo1    sfida-validazione/tavole_di_verita/2         seme 813   pensa length   4096 token    3.2/s sbagliata 
+argo1 {'answers': 45, 'graded': 45, 'correct': 35, 'loops': 2, 'loop_kinds': {'thinking_paragraphs': 2}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 2, 'errors': 0, 'tokens_per_second_median': 1.43, 'tokens_total': 27829}
+   {'prodotti': '3/3', 'sistemi_tre': '3/3', 'potenze_modulo': '1/3', 'conta_multipli': '3/3', 'urna': '2/3', 'posti_a_sedere': '3/3', 'conta_cifre': '2/3', 'successioni': '2/3', 'integrali_razionali': '2/3', 'traccia_codice': '3/3', 'poligoni': '2/3', 'fila_logica': '2/3', 'tavole_di_verita': '1/3', 'resti': '3/3', 'percentuali': '3/3'}
+stato: 0 (3 = tempo finito, da riprendere)
