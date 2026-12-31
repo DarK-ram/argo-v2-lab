@@ -83,3 +83,18 @@ total 17724788
    6 swift    snake                                        seme 15          stop     1781 token    3.3/s sbagliata 
    7 swift    snake                                        seme 813         stop     1971 token    3.3/s sbagliata 
    8 swift    snake                                        seme 13          stop     2040 token    3.3/s sbagliata 
+   9 swift    snake                                        seme 7     pensa stop     1273 token    3.3/s -         
+  10 swift    snake                                        seme 17          stop     1533 token    3.3/s giusta    
+  11 swift    snake                                        seme 813   pensa stop     1454 token    3.3/s -         
+  12 swift    snake                                        seme 11    pensa stop     1552 token    3.3/s sbagliata 
+  13 swift    snake                                        seme 12    pensa stop     1432 token    3.2/s sbagliata 
+  14 swift    snake                                        seme 13    pensa stop     1392 token    3.2/s sbagliata 
+  15 swift    snake                                        seme 2026  pensa stop     1684 token    3.2/s sbagliata 
+  16 swift    snake                                        seme 16          stop     2181 token    3.3/s giusta    
+  17 swift    snake                                        seme 16    pensa stop     1158 token    5.1/s sbagliata 
+  18 swift    snake                                        seme 15    pensa stop     1373 token    5.4/s sbagliata 
+  19 swift    snake                                        seme 14    pensa stop     1441 token    5.0/s sbagliata 
+  20 swift    snake                                        seme 17    pensa stop     1344 token    6.7/s sbagliata 
+swift {'answers': 20, 'graded': 18, 'correct': 3, 'loops': 0, 'loop_kinds': {}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 0, 'errors': 0, 'tokens_per_second_median': 3.3, 'tokens_total': 31837}
+   {'serpente': '3/18'}
+stato: 0 (3 = tempo finito, da riprendere)

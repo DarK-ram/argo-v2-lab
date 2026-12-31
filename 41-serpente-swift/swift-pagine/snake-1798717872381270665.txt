@@ -1,0 +1,141 @@
+# 🐍 Gioco del Serpente con Mele
+
+Ecco un gioco completo del serpente in HTML, CSS e JavaScript. Salva il codice in un file `snake.html` e aprilo nel browser!
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Serpente con Mele</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        #gameBoard {
+            display: grid;
+            margin: auto;
+        }
+        .cell {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #000;
+        }
+        .snake {
+            background-color: #00FF00;
+        }
+        .apple {
+            background-color: red;
+        }
+        #score {
+            font-size: 20px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐍 Il Gioco del Serpente</h1>
+    <div id="score">Punti: 0</div>
+    <div id="gameBoard"></div>
+    <button onclick="startGame()">Inizia Gioco</button>
+
+    <script>
+        const boardSize = 20;
+        let snake = [];
+        let apple = {};
+        let score = 0;
+        let direction = 'right';
+        let gameInterval;
+
+        function createBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            for (let i = 0; i < boardSize * boardSize; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('cell');
+                board.appendChild(cell);
+            }
+        }
+
+        function startGame() {
+            snake = [{ x: 0, y: 0 }];
+            score = 0;
+            direction = 'right';
+            generateApple();
+            gameInterval = setInterval(moveSnake, 200);
+        }
+
+        function generateApple() {
+            apple = {
+                x: Math.floor(Math.random() * boardSize),
+                y: Math.floor(Math.random() * boardSize)
+            };
+        }
+
+        function moveSnake() {
+            const head = snake[snake.length - 1];
+            let newHead = { x: head.x, y: head.y };
+
+            if (direction === 'right') newHead.x++;
+            if (direction === 'left') newHead.x--;
+            if (direction === 'up') newHead.y--;
+            if (direction === 'down') newHead.y++;
+
+            snake.push(newHead);
+
+            // Controlla se il serpente ha mangiato la mela
+            if (newHead.x === apple.x && newHead.y === apple.y) {
+                score++;
+                document.getElementById('score').textContent = `Punti: ${score}`;
+                generateApple();
+            } else {
+                snake.shift();
+            }
+
+            updateBoard();
+        }
+
+        function updateBoard() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => cell.classList.remove('snake', 'apple'));
+
+            snake.forEach(segment => {
+                const index = segment.y * boardSize + segment.x;
+                cells[index].classList.add('snake');
+            });
+
+            const appleIndex = apple.y * boardSize + apple.x;
+            cells[appleIndex].classList.add('apple');
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowUp' && direction !== 'down') direction = 'up';
+            if (event.key === 'ArrowDown' && direction !== 'up') direction = 'down';
+            if (event.key === 'ArrowLeft' && direction !== 'right') direction = 'left';
+            if (event.key === 'ArrowRight' && direction !== 'left') direction = 'right';
+        });
+
+        createBoard();
+    </script>
+</body>
+</html>
+```
+
+## 🎮 Come funziona:
+
+1. **Frecce direzionali**: Usa le frecce della tastiera per muovere il serpente (su, giù, sinistra, destra)
+2. **Mele rosse**: Il serpente deve mangiare le mele per guadagnare punti
+3. **Punti**: Ogni mela mangiata vale 1 punto
+
+## 📝 Caratteristiche:
+
+- ✅ Griglia di 20x20 celle
+- ✅ Serpente verde che si muove
+- ✅ Mele rosse casuali
+- ✅ Contatore di punti
+- ✅ Pulsante per iniziare il gioco
+
+Vuoi che aggiunga altre funzionalità come un livello di difficoltà, un record o suoni? 🎮
