@@ -22,3 +22,8 @@ presi i risultati di 40-indotti: 5 file
  104 swift     1165 s
  122 swift     1353 s
  140 swift     1543 s
+ 158 swift     1732 s
+ 174 swift     1899 s
+ 192 swift     2095 s
+ 210 swift     2289 s
+ 228 swift     2471 s
