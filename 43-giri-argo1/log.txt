@@ -85,3 +85,9 @@ total 17775008
    6 argo1    giri/02                                      seme 813   pensa stop     3200 token    2.6/s -         
    7 argo1    giri/04                                      seme 813   pensa stop     3395 token    2.6/s -         LOOP thinking_paragraphs
    8 argo1    giri/08                                      seme 813   pensa stop     2047 token    2.9/s -         
+   9 argo1    giri/10                                      seme 813   pensa stop     1804 token    2.3/s -         
+  10 argo1    giri/00                                      seme 813   pensa stop     4745 token    2.5/s -         LOOP thinking_paragraphs
+  11 argo1    giri/11                                      seme 813   pensa stop     2326 token    2.4/s -         LOOP thinking_consecutive,thinking_paragraphs
+  12 argo1    giri/16                                      seme 813   pensa stop     1355 token    2.4/s -         
+  13 argo1    giri/13                                      seme 813   pensa stop     2733 token    2.5/s -         
+  14 argo1    giri/17                                      seme 813   pensa stop     1124 token    2.3/s -         
