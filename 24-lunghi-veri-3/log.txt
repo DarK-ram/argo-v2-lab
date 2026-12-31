@@ -19,3 +19,10 @@ presi i risultati di 22-lunghi-gen-3: 4 file
   3 fit/lunga/17/12            letti  1247 token: q     0 p     0 g  1186 k 1,    199 s
   4 fit/lunga/25/12            letti  1577 token: q     0 p     0 g  1518 k 1,    277 s
   5 fit/lunga/53/12            letti  1960 token: q     0 p     0 g  1899 k 1,    371 s
+  6 fit/lunga/29/12            letti  1981 token: q     0 p     0 g  1919 k 1,    469 s
+  7 fit/lunga/13/12            letti  2058 token: q     0 p     0 g  1995 k 1,    567 s
+  8 fit/lunga/21/12            letti  2213 token: q     0 p     0 g  2156 k 1,    670 s
+  9 fit/lunga/57/12            letti  2243 token: q     0 p     0 g  2174 k 1,    767 s
+ 10 fit/lunga/01/12            letti  3045 token: q   283 p  2709 g     0 k 0,    947 s
+ 11 fit/lunga/09/12            letti  3050 token: q    87 p  2905 g     0 k 0,   1101 s
+ 12 fit/lunga/37/12            letti  3044 token: q  1841 p  1151 g     0 k 0,   1238 s
