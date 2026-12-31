@@ -108,3 +108,15 @@ total 17775008
   29 argo1    giri/12                                      seme 813   pensa length   8192 token    2.4/s -         
   30 argo1    giri/35                                      seme 813   pensa stop      997 token    2.5/s -         
   31 argo1    giri/33                                      seme 813   pensa stop     1160 token    2.4/s -         
+  32 argo1    giri/34                                      seme 813   pensa stop     1728 token    2.4/s -         
+  33 argo1    giri/38                                      seme 813   pensa stop     1289 token    2.4/s -         LOOP paragraphs
+  34 argo1    giri/31                                      seme 813   pensa stop     2826 token    2.2/s -         
+  35 argo1    giri/32                                      seme 813   pensa stop     2561 token    2.1/s -         LOOP paragraphs
+  36 argo1    giri/27                                      seme 813   pensa stop     5342 token    2.3/s -         LOOP thinking_paragraphs
+  37 argo1    giri/39                                      seme 813   pensa stop     1339 token    2.9/s -         
+  38 argo1    giri/23                                      seme 813   pensa length   8192 token    2.8/s -         
+  39 argo1    giri/36                                      seme 813   pensa stop     4829 token    3.4/s -         LOOP thinking_paragraphs
+  40 argo1    giri/37                                      seme 813   pensa stop     4220 token    3.9/s -         LOOP thinking_circling,thinking_paragraphs
+argo1 {'answers': 40, 'graded': 0, 'correct': 0, 'loops': 12, 'loop_kinds': {'paragraphs': 2, 'thinking_circling': 3, 'thinking_consecutive': 2, 'thinking_paragraphs': 9}, 'engine_stopped': 0, 'premature': 0, 'hit_limit': 3, 'errors': 0, 'tokens_per_second_median': 2.44, 'tokens_total': 116651}
+   {}
+stato: 0 (3 = tempo finito, da riprendere)
