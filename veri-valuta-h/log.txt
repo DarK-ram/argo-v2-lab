@@ -27,3 +27,8 @@ naturale/base/giri/20/813                 1735 token,   3989 s
 naturale/base/giri/22/813                 1666 token,   4072 s
 naturale/base/giri/15/813                 5587 token,   4353 s
 naturale/base/giri/26/813                 1683 token,   4438 s
+naturale/base/giri/19/813                 3903 token,   4638 s
+naturale/base/giri/27/813                 3205 token,   4803 s
+naturale/base/giri/36/813                 2332 token,   4921 s
+naturale/base/giri/37/813                 2087 token,   5027 s
+naturale/base/giri/32/813                 5189 token,   5289 s
